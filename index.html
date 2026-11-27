@@ -1,0 +1,2241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tryout TKA Kimia SMA/MA/SMK — 25 Soal · Rajib Pramono Hestu Widodo</title>
+<style>
+  :root{
+    --bg:#f1f5f9; --card:#fff; --ink:#0f172a; --muted:#64748b; --line:#e2e8f0;
+    --box:#eff6ff; --boxline:#bfdbfe; --boxink:#1e3a8a;
+    --rail:#a78bfa; --orange:#ea580c; --green:#16a34a; --red:#dc2626; --blue:#2563eb;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:15px;line-height:1.6}
+  .wrap{max-width:920px;margin:0 auto;padding:24px 16px 80px}
+
+  .masthead{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:18px 22px;text-align:center;margin-bottom:18px}
+  .masthead h1{margin:0;font-size:19px;letter-spacing:.01em}
+  .masthead p{margin:6px 0 0;font-size:13px;color:var(--muted)}
+
+  .panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-bottom:18px}
+  .panel h2{margin:0 0 10px;font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 26px;font-size:13.5px}
+  .meta b{font-weight:600}
+  .note{font-size:13px;color:var(--muted);margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+
+  .bar{position:sticky;top:0;z-index:20;background:#fff;border:1px solid var(--line);border-radius:10px;
+    padding:10px 16px;margin-bottom:18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    box-shadow:0 2px 8px rgba(15,23,42,.06)}
+  .timer{font-variant-numeric:tabular-nums;font-size:20px;font-weight:700;letter-spacing:.02em}
+  .timer.low{color:var(--red)}
+  .prog{font-size:13px;color:var(--muted);margin-left:auto}
+  button{font:inherit;font-weight:600;border-radius:8px;border:1px solid var(--line);
+    background:#fff;color:var(--ink);padding:7px 14px;cursor:pointer}
+  button:hover{background:#f8fafc}
+  button.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+  button.primary:hover{background:#1e293b}
+  button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+  .hier{background:var(--box);border:1px solid var(--boxline);border-radius:10px;padding:14px 18px;margin:26px 0 14px}
+  .hier .ttl{font-weight:700;font-size:13px;color:var(--boxink);margin-bottom:8px}
+  .hier dl{display:grid;grid-template-columns:110px 1fr;gap:4px 12px;margin:0;font-size:13px}
+  .hier dt{font-weight:600;color:var(--boxink)}
+  .hier dd{margin:0;color:#1e293b}
+
+  .q{background:#fff;border:1px solid var(--line);border-left:3px solid var(--rail);border-radius:8px;padding:18px 20px}
+  .qhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  .code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;color:#94a3b8}
+  .tag{font-size:11.5px;font-weight:700;color:var(--orange);background:#fff7ed;border:1px solid #fed7aa;
+    border-radius:4px;padding:2px 7px}
+  .stim p{margin:0 0 10px}
+  .stim table{border-collapse:collapse;margin:12px auto;font-size:13.5px;background:#fff}
+  .stim th,.stim td{border:1px solid #64748b;padding:5px 12px;text-align:center}
+  .stim th{background:#f1f5f9;font-weight:700}
+  .stim td.l,.stim th.l{text-align:left}
+  .eq{text-align:center;font-size:15px;margin:12px 0;letter-spacing:.01em}
+  .fig{margin:14px 0;text-align:center}
+  .fig svg{max-width:100%;height:auto}
+  .cap{font-size:12px;color:var(--muted);margin-top:4px}
+  .ask{margin:14px 0 12px;font-weight:500}
+  .hint{font-size:13px;color:var(--muted)}
+
+  .opts{display:grid;gap:8px}
+  .opt{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;
+    padding:11px 14px;cursor:pointer;background:#fff}
+  .opt:hover{background:#f8fafc}
+  .opt input{margin:3px 0 0;accent-color:var(--blue);flex:0 0 auto;width:16px;height:16px}
+  .opt.pick{border-color:var(--blue);background:#eff6ff}
+  .opt.ok{border-color:var(--green);background:#f0fdf4}
+  .opt.no{border-color:var(--red);background:#fef2f2}
+
+  table.bs{width:100%;border-collapse:collapse;font-size:14px}
+  table.bs th{background:#dbeafe;border:1px solid var(--boxline);padding:8px 12px;text-align:left;font-size:13px;color:var(--boxink)}
+  table.bs th.c{text-align:center;width:78px}
+  table.bs td{border:1px solid var(--line);padding:10px 12px;vertical-align:middle}
+  table.bs td.c{text-align:center}
+  table.bs tr.ok td{background:#f0fdf4}
+  table.bs tr.no td{background:#fef2f2}
+  table.bs input{accent-color:var(--blue);width:16px;height:16px}
+
+  .verdict{margin-top:12px;border-radius:8px;padding:11px 14px;font-size:13.5px;display:none}
+  .verdict.show{display:block}
+  .verdict.good{background:#f0fdf4;border:1px solid #bbf7d0}
+  .verdict.bad{background:#fef2f2;border:1px solid #fecaca}
+  .verdict b{display:block;margin-bottom:4px}
+
+  #score{display:none;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:20px 24px;margin:24px 0}
+  #score.show{display:block}
+  #score .big{font-size:34px;font-weight:800;letter-spacing:-.02em}
+  #score table{border-collapse:collapse;margin-top:14px;font-size:13px;width:100%}
+  #score th,#score td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  #score th{background:#f8fafc}
+
+
+  .masthead .by{margin:8px 0 0;font-size:13px;color:var(--ink)}
+  .masthead .by b{font-weight:700}
+  .credit{text-align:center;padding:13px 18px}
+  .credit p{margin:0;font-size:12.5px;color:var(--muted)}
+  .idrow{display:flex;gap:16px;flex-wrap:wrap}
+  .idrow label{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:4px;flex:1 1 220px}
+  .idrow input{font:inherit;font-size:14px;color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:7px 10px}
+  .idrow input:focus{outline:2px solid var(--blue);outline-offset:1px}
+
+  .rekbagi{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+  .rekbagi:first-of-type{margin-top:12px;padding-top:0;border-top:none}
+  .rekjud{margin:0 0 8px;font-size:14px;font-weight:800;display:flex;align-items:center;gap:8px}
+  .rekjud::before{content:'';width:10px;height:10px;border-radius:3px;display:inline-block}
+  .rekjud.ok::before{background:#16a34a}
+  .rekjud.no::before{background:#dc2626}
+  .rekjud.st::before{background:#2563eb}
+  .rekintro{margin:0 0 9px;font-size:13.5px;line-height:1.75;color:var(--muted)}
+  .reklist{margin:0;padding:0;list-style:none}
+  .reklist li{font-size:13.5px;line-height:1.75;margin:0 0 9px;padding:9px 12px;border-radius:8px;
+    border:1px solid var(--line)}
+  .reklist.kuat li{background:#f0fdf4;border-color:#bbf7d0}
+  .reklist.lemah li{background:#fef2f2;border-color:#fecaca}
+  .rekbadge{display:inline-block;font-size:11px;font-weight:800;padding:2px 9px;border-radius:999px;
+    margin-right:8px;white-space:nowrap;vertical-align:1px}
+  .rekbadge.ok{background:#16a34a;color:#fff}
+  .rekbadge.no{background:#dc2626;color:#fff}
+  .rekcat{display:block;margin-top:5px;font-size:12px;color:#78350f;font-style:italic}
+  .reksaran{margin:0;padding-left:20px}
+  .reksaran li{font-size:13.5px;line-height:1.75;margin:0 0 10px}
+  .reksaran li:last-child{margin-bottom:0}
+  .plan .kapan{display:inline-block;background:#0f172a;color:#fff;font-size:10.5px;font-weight:800;
+    letter-spacing:.02em;padding:2px 9px;border-radius:999px;margin-right:8px;white-space:nowrap;
+    vertical-align:2px}
+  .wgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+  .wcard{background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:12px 14px;text-align:center}
+  .wnum{display:block;font-size:19px;font-weight:800;color:var(--ink);line-height:1.2;font-variant-numeric:tabular-nums}
+  .wlab{display:block;font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.4}
+  .wcat{margin-top:14px}
+  .wcat p{margin:0 0 9px;font-size:13.5px;line-height:1.7}
+  .wcat p:last-child{margin-bottom:0}
+  .tempo{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
+  .tempo.good{background:#dcfce7;color:#14532d}
+  .tempo.warn{background:#fef3c7;color:#78350f}
+  .tempo.bad{background:#fee2e2;color:#7f1d1d}
+  .tempo.net{background:#f1f5f9;color:#475569}
+  @media (max-width:760px){ .wgrid{grid-template-columns:repeat(2,1fr)} }
+  .kjbox{margin:10px 0 12px;background:#f0fdf4;border:1px solid #86efac;border-left:3px solid #16a34a;
+    border-radius:8px;padding:11px 14px}
+  .kjbox .kjjud{font-size:12.5px;font-weight:800;color:#14532d;margin:0 0 6px}
+  .kjbox ul{margin:0;padding-left:18px;list-style:none}
+  .kjbox li{font-size:13px;line-height:1.6;color:#166534;margin:0 0 4px;position:relative}
+  .kjbox li b{color:#14532d}
+  .kjpengantar{font-size:12px;color:#64748b;margin:0 0 4px;font-style:italic}
+  .sc{margin-top:2px}
+  .sc .sh{font-size:13px;font-weight:800;letter-spacing:0;text-transform:none;
+    color:#0f172a;margin:14px 0 5px;padding-bottom:3px;border-bottom:1px solid rgba(71,85,105,.18)}
+  .sc .sh:first-child{margin-top:4px}
+  .sc p{margin:0 0 7px}
+  .sc ol{margin:2px 0 8px;padding-left:22px}
+  .sc ol li{margin-bottom:5px}
+
+  #score{padding:0;border:none;background:none}
+  .rp{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px 24px;margin-bottom:16px}
+  .rp h3{margin:0 0 4px;font-size:15px;letter-spacing:.01em}
+  .rp .sub{font-size:12.5px;color:var(--muted);margin:0 0 14px}
+  .rphead{border:2px solid var(--ink);display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+  .rphead .nm{font-size:19px;font-weight:800;letter-spacing:-.01em}
+  .rphead .mt{font-size:12.5px;color:var(--muted);margin-top:3px}
+  .rphead .num{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1}
+  .rphead .num small{font-size:15px;font-weight:600;color:var(--muted)}
+  .pred{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+  .p1{background:#dcfce7;color:#166534}.p2{background:#dbeafe;color:#1e40af}
+  .p3{background:#fef3c7;color:#92400e}.p4{background:#fee2e2;color:#991b1b}
+
+  .bar2{display:grid;grid-template-columns:minmax(120px,1.5fr) 3fr auto;gap:12px;align-items:center;margin-bottom:9px;font-size:13px}
+  .bar2 .tr{background:#f1f5f9;border-radius:999px;height:10px;overflow:hidden}
+  .bar2 .tr i{display:block;height:100%;border-radius:999px}
+  .bar2 .vl{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12.5px;white-space:nowrap}
+  .g1{background:#16a34a}.g2{background:#d97706}.g3{background:#dc2626}
+
+  table.item{width:100%;border-collapse:collapse;font-size:12.5px}
+  table.item th{background:#f8fafc;border:1px solid var(--line);padding:7px 9px;text-align:left;font-size:11.5px;
+    text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  table.item td{border:1px solid var(--line);padding:6px 9px;vertical-align:top}
+  table.item td.c{text-align:center}
+  .pill{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px}
+  .yes{background:#dcfce7;color:#166534}.nope{background:#fee2e2;color:#991b1b}
+
+  .fb p{margin:0 0 10px}
+  .fb.ortu{background:#f8fafc;border-left:3px solid var(--blue)}
+  .plan{counter-reset:pl;padding:0;margin:0;list-style:none}
+  .plan li{position:relative;padding-left:34px;margin-bottom:11px}
+  .plan li::before{counter-increment:pl;content:counter(pl);position:absolute;left:0;top:1px;
+    width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;
+    font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+
+  /* ---------- kerangka tampilan ---------- */
+  .off{display:none}
+  .wrap{max-width:920px;margin:0 auto;padding:20px 16px 40px}
+
+  .mulai{display:block;width:100%;padding:15px;font-size:16px;margin-top:4px}
+
+  .bar{position:sticky;top:0;z-index:30;background:#fff;border:1px solid var(--line);
+    border-radius:10px;padding:9px 14px;margin:0 0 16px;display:flex;align-items:center;
+    gap:12px;flex-wrap:wrap;box-shadow:0 3px 12px rgba(15,23,42,.07)}
+  .bar .sep{width:1px;height:22px;background:var(--line)}
+  .posisi{font-weight:700;font-size:14.5px;white-space:nowrap}
+  .prog{font-size:12.5px;color:var(--muted);white-space:nowrap}
+  .bar .kanan{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+
+  .soalpage{animation:masuk .16s ease-out}
+  @keyframes masuk{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+  .navbawah{display:flex;gap:8px;align-items:center;margin-top:16px;flex-wrap:wrap}
+  .navbawah .tengah{margin-left:auto;margin-right:auto}
+  button.lebar{padding:10px 20px}
+  button.ragu.on{background:#fef3c7;border-color:#fcd34d;color:#92400e}
+
+  .navgrid{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .navgrid h4{margin:0 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+  .navgrid .ket{font-size:12px;color:var(--muted);margin:0 0 11px;display:flex;gap:14px;flex-wrap:wrap}
+  .navgrid .ket i{font-style:normal;display:inline-flex;align-items:center;gap:5px}
+  .navgrid .ket b{width:12px;height:12px;border-radius:3px;display:inline-block;border:1px solid var(--line)}
+  .kotak{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:7px}
+  .kotak button{padding:9px 0;font-size:13px;font-variant-numeric:tabular-nums}
+  .kotak button.isi{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .kotak button.rg{background:#fef3c7;border-color:#fcd34d;color:#92400e}
+  .kotak button.bnr{background:#dcfce7;border-color:#86efac;color:#166534}
+  .kotak button.slh{background:#fee2e2;border-color:#fca5a5;color:#991b1b}
+  .kotak button.kini{outline:2px solid var(--blue);outline-offset:1px}
+
+  .selesaibox{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin-top:16px}
+  .selesaibox h3{margin:0 0 6px;font-size:15px}
+  .selesaibox p{margin:0 0 12px;font-size:13.5px;color:var(--muted)}
+
+  /* ---------- tampilan CBT dua kolom ---------- */
+  .cbt-head{position:sticky;top:0;z-index:30;background:#fff;border:1px solid var(--line);
+    border-radius:10px;padding:10px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    box-shadow:0 1px 3px rgba(15,23,42,.06);margin-bottom:14px}
+  .cbt-head .mapel{font-size:19px;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+  .cbt-head .sisa{margin-left:auto;text-align:right;line-height:1.25}
+  .cbt-head .sisa small{display:block;font-size:11.5px;color:var(--muted)}
+  .cbt-head .sisa b{font-size:16px;font-variant-numeric:tabular-nums;font-weight:700}
+  .cbt-head .sisa b.kritis{color:#dc2626}
+  .cbt-head button#check{background:#dc2626;border-color:#dc2626;color:#fff;font-weight:700;
+    padding:9px 18px;font-size:14px}
+  .cbt-head button#check:hover{background:#b91c1c;border-color:#b91c1c}
+  .cbt-head .mini{font-size:12px;padding:6px 10px}
+
+  body.cbt .wrap{max-width:1280px}
+  .cbt-body{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:14px;align-items:start}
+  .cbt-main{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;min-width:0}
+
+  .metatab{width:100%;border-collapse:collapse;margin-bottom:16px;font-size:13px}
+  .metatab th,.metatab td{border:1px solid #cbd5e1;padding:8px 12px;text-align:left;vertical-align:top}
+  .metatab th{background:#f1f5f9;font-weight:700;width:230px;color:var(--ink)}
+  .metatab td{background:#fff;color:#334155}
+
+  .duakolom{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,0.9fr);gap:16px;align-items:start}
+  .stimbox{background:#fafafa;border:1px solid var(--line);border-radius:6px;padding:16px 18px;
+    font-size:14px;line-height:1.75;min-width:0}
+  .stimbox p{margin:0 0 10px}.stimbox p:last-child{margin-bottom:0}
+  .stimbox svg{max-width:100%;height:auto;display:block}
+  .stimbox .fig{margin:14px -18px;padding:0 4px}
+  .stimbox .fig svg{width:100%}
+
+  /* --- penanda dan lapisan perbesar --- */
+  .zoomable{position:relative;cursor:zoom-in;border-radius:6px;transition:box-shadow .15s,outline-color .15s;
+    outline:1px dashed transparent;outline-offset:3px}
+  .zoomable:hover,.zoomable:focus-visible{outline-color:#93c5fd;box-shadow:0 0 0 4px rgba(37,99,235,.07)}
+  .zoomable:focus{outline:2px solid #2563eb;outline-offset:3px}
+  .zbadge{position:absolute;top:6px;right:8px;z-index:2;display:inline-flex;align-items:center;gap:5px;
+    background:rgba(15,23,42,.82);color:#fff;font-size:11px;font-weight:700;letter-spacing:.01em;
+    padding:4px 9px;border-radius:999px;pointer-events:none;opacity:.55;transition:opacity .15s;
+    font-family:inherit;line-height:1;white-space:nowrap}
+  .zoomable:hover .zbadge,.zoomable:focus .zbadge{opacity:1}
+  .zbadge svg{width:11px;height:11px;display:block;max-width:none}
+
+  /* Tata letak blok biasa, bukan flex, agar lebar terhitung benar di semua peramban.
+     Batang alat dibuat lengket sehingga tetap terlihat saat isi digulir. */
+  #zoomlayer{position:fixed;top:0;left:0;width:100%;height:100%;z-index:90;display:none;
+    background:rgba(15,23,42,.88);overflow:auto;-webkit-overflow-scrolling:touch}
+  #zoomlayer.on{display:block}
+  .zbar{position:-webkit-sticky;position:sticky;top:0;z-index:3;width:100%;box-sizing:border-box;
+    display:flex;align-items:center;gap:8px;padding:10px 14px;
+    background:rgba(15,23,42,.96);border-bottom:1px solid rgba(255,255,255,.12);flex-wrap:wrap}
+  .zjudul{color:#fff;font-size:13.5px;font-weight:700;margin-right:auto;line-height:1.4}
+  .zjudul span{display:block;font-size:11.5px;font-weight:400;color:#94a3b8;margin-top:2px}
+  .zbtn{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.2);
+    border-radius:8px;padding:7px 13px;font-size:13px;font-weight:700;cursor:pointer;
+    font-family:inherit;line-height:1;min-width:40px}
+  .zbtn:hover{background:rgba(255,255,255,.22)}
+  .zbtn:disabled{opacity:.35;cursor:not-allowed}
+  .zbtn.tutup{background:#dc2626;border-color:#dc2626}
+  .zbtn.tutup:hover{background:#b91c1c}
+  .zpersen{color:#fff;font-size:13px;font-weight:700;min-width:56px;text-align:center;
+    font-variant-numeric:tabular-nums}
+  .zwrap{width:100%;box-sizing:border-box;padding:18px}
+  .zsize{width:100%}
+  .zin{background:#fff;border-radius:10px;padding:18px;width:100%;box-sizing:border-box;
+    box-shadow:0 18px 50px rgba(0,0,0,.4);font-size:13px}
+  .zin svg{width:100%;height:auto;display:block;max-width:none}
+  .zin table{width:100%;border-collapse:collapse;font-size:inherit}
+  .zin th,.zin td{font-size:inherit}
+  .zin p,.zin div,.zin li{font-size:inherit}
+  .zin p{margin:0 0 10px}.zin p:last-child{margin-bottom:0}
+  .ztip{position:-webkit-sticky;position:sticky;top:44px;z-index:2;width:100%;box-sizing:border-box;color:#94a3b8;font-size:11.5px;padding:0 14px 10px;background:rgba(15,23,42,.96);
+    border-bottom:1px solid rgba(255,255,255,.12)}
+  @media (max-width:640px){
+    .zjudul{flex:1 1 100%;margin-bottom:4px}
+    .zbtn{padding:8px 12px}
+  }
+  .stimbox table{font-size:12.5px}
+  .qbox{min-width:0}
+  .qbox .ask{font-weight:700;font-size:14px;line-height:1.6;margin:0 0 14px;color:var(--ink)}
+
+  .opts .opt{display:flex;align-items:flex-start;gap:11px;border:1px solid var(--line);
+    border-radius:6px;padding:13px 15px;margin-bottom:10px;cursor:pointer;background:#fff;
+    font-size:14px;line-height:1.55;transition:border-color .12s,background .12s}
+  .opts .opt:hover{border-color:#94a3b8;background:#f8fafc}
+  .opts .opt.pick{border-color:var(--blue);background:#eff6ff;box-shadow:inset 0 0 0 1px var(--blue)}
+  .opts .opt input{margin-top:2px;flex:0 0 auto;width:16px;height:16px;accent-color:var(--blue)}
+
+  .qbox table.bs{width:100%;border-collapse:collapse;font-size:13.5px}
+  .qbox table.bs th,.qbox table.bs td{border:1px solid var(--line);padding:9px 10px}
+  .qbox table.bs th{background:#f1f5f9;font-weight:700}
+  .qbox table.bs td.c{text-align:center;width:62px}
+
+  .cbt-side{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 15px;
+    position:sticky;top:76px}
+  .cbt-side h4{margin:0 0 11px;font-size:13px;font-weight:800;color:var(--ink)}
+  .cbt-side .kotak{grid-template-columns:repeat(5,1fr);gap:8px}
+  .cbt-side .kotak button{padding:11px 0;font-size:13px;border-radius:6px}
+  .ragucb{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:13.5px;cursor:pointer}
+  .ragucb input{width:15px;height:15px;accent-color:#d97706}
+  .sidemeta{margin-top:12px;padding-top:11px;border-top:1px solid var(--line);
+    font-size:12px;color:var(--muted);line-height:1.75}
+  .sidemeta span{display:block}
+
+  .cbt-foot{display:flex;justify-content:space-between;gap:12px;margin-top:14px}
+  .cbt-foot button{padding:11px 24px;font-size:14px;font-weight:600;border-radius:6px}
+  .cbt-foot #prev{background:#93c5fd;border-color:#93c5fd;color:#fff}
+  .cbt-foot #prev:hover:not(:disabled){background:#60a5fa;border-color:#60a5fa}
+  .cbt-foot #next{background:var(--blue);border-color:var(--blue);color:#fff}
+  .cbt-foot #next:hover:not(:disabled){background:#1d4ed8;border-color:#1d4ed8}
+  .cbt-foot button:disabled{opacity:.45}
+
+  @media (max-width:900px){
+    .cbt-body{grid-template-columns:1fr}
+    .duakolom{grid-template-columns:1fr}
+    .cbt-side{position:static}
+    .metatab th{width:150px}
+  }
+
+  /* ---------- layar penuh ---------- */
+  button#fs{white-space:nowrap}
+  button#fs.balik{background:#fef3c7;border-color:#fcd34d;color:#92400e;font-weight:700}
+  button#fs:disabled{opacity:.5;cursor:default}
+  body.penuh{background:#f8fafc}
+  body.penuh .wrap{max-width:1000px;padding-top:14px}
+  /* Layar penuh hanya untuk area ujian (#tryoutWrap), bukan seluruh halaman situs */
+  #tryoutWrap:fullscreen{background:#f8fafc;overflow:auto;padding:14px 16px 60px}
+  #tryoutWrap:-webkit-full-screen{background:#f8fafc;overflow:auto;padding:14px 16px 60px}
+  #tryoutWrap:fullscreen > section{max-width:1000px;margin-left:auto;margin-right:auto}
+  #tryoutWrap:-webkit-full-screen > section{max-width:1000px;margin-left:auto;margin-right:auto}
+
+  /* ---------- pengawasan fokus ---------- */
+  .fokus{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;
+    background:#f1f5f9;color:#475569;white-space:nowrap}
+  .fokus.siaga{background:#fef3c7;color:#92400e}
+  .tirai{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(15,23,42,.6);display:none;z-index:60;
+    align-items:center;justify-content:center;padding:20px}
+  .tirai.on{display:flex}
+  .modal{background:#fff;border-radius:12px;max-width:500px;width:100%;overflow:hidden;
+    box-shadow:0 24px 60px rgba(15,23,42,.35)}
+  .modal .kepala{background:#dc2626;color:#fff;padding:14px 20px;font-weight:800;font-size:15px}
+  .modal .isi{padding:18px 20px 6px}
+  .modal .isi p{margin:0 0 11px;font-size:14px;line-height:1.6}
+  .modal .isi strong{color:#991b1b}
+  .modal .kaki{padding:8px 20px 18px;display:flex;justify-content:flex-end}
+  .spanduk{background:#fef2f2;border:1px solid #fecaca;border-left:3px solid #dc2626;
+    border-radius:10px;padding:14px 18px;margin-bottom:16px}
+  .spanduk b{display:block;color:#991b1b;margin-bottom:3px;font-size:14px}
+  .spanduk p{margin:0;font-size:13.5px;color:#7f1d1d;line-height:1.6}
+
+  /* ---------- sertifikat ---------- */
+  .srt{background:#fff;border:2.5px solid var(--ink);padding:8px;margin-bottom:16px}
+  .srt-dalam{border:1px solid #94a3b8;padding:26px 30px 28px}
+  .srt-kepala{text-align:center;border-bottom:1.5px solid var(--ink);padding-bottom:16px;margin-bottom:18px}
+  .srt-kepala .jenis{font-size:11px;font-weight:800;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
+  .srt-kepala h2{margin:7px 0 3px;font-size:23px;letter-spacing:-.01em}
+  .srt-kepala .sub{font-size:13px;color:var(--muted);margin:0}
+  .srt-untuk{text-align:center;margin-bottom:18px}
+  .srt-untuk .kpd{font-size:12.5px;color:var(--muted);margin-bottom:5px}
+  .srt-untuk .nm{font-size:26px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
+  .srt-untuk .kl{font-size:13px;color:var(--muted);margin-top:3px}
+  .srt-untuk .ket{font-size:13px;margin-top:12px;line-height:1.7;max-width:520px;margin-left:auto;margin-right:auto}
+  .srt-skor{display:flex;align-items:center;justify-content:center;gap:26px;flex-wrap:wrap;
+    border:1.5px solid var(--ink);border-radius:10px;padding:16px 22px;margin:0 auto 20px;max-width:560px}
+  .srt-skor .angka{font-size:52px;font-weight:800;letter-spacing:-.03em;line-height:1}
+  .srt-skor .angka small{font-size:16px;font-weight:600;color:var(--muted)}
+  .srt-skor .rinci{font-size:12.5px;color:#334155;line-height:1.8}
+  .srt h3{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+    color:#475569;margin:20px 0 9px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+  .srt-kolom{display:grid;grid-template-columns:1fr 1fr;gap:8px 26px}
+  .srt table{width:100%;border-collapse:collapse;font-size:12px}
+  .srt table td{padding:3.5px 0;border-bottom:1px solid #f1f5f9}
+  .srt table td.a{color:#334155}
+  .srt table td.b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+  .peta{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:5px}
+  .peta span{display:flex;align-items:center;justify-content:center;height:26px;border-radius:5px;
+    font-size:11.5px;font-weight:700;border:1px solid var(--line)}
+  .peta .y{background:#dcfce7;border-color:#86efac;color:#166534}
+  .peta .n{background:#fee2e2;border-color:#fca5a5;color:#991b1b}
+  .srt-nar p{margin:0 0 8px;font-size:12.8px;line-height:1.65}
+  .srt-nar b{font-weight:700}
+  .srt-kaki{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;
+    margin-top:22px;padding-top:14px;border-top:1.5px solid var(--ink);flex-wrap:wrap}
+  .srt-kaki .kiri{font-size:11px;color:var(--muted);line-height:1.7}
+  .srt-kaki .kode{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;
+    color:var(--ink);font-weight:700;letter-spacing:.02em}
+  .srt-kaki .ttd{text-align:center;font-size:11.5px;color:#334155}
+  .srt-kaki .ttd .garis{width:170px;border-bottom:1px solid #94a3b8;margin:30px auto 5px}
+  .srt-kaki .ttd b{font-size:12.5px}
+  .srt-cat{margin-top:14px;font-size:10.5px;color:var(--muted);line-height:1.6;text-align:center}
+  .integ{background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:12.3px;line-height:1.65}
+  .integ.awas{background:#fef2f2;border-color:#fecaca;color:#7f1d1d}
+
+  @media (max-width:600px){ .srt-kolom{grid-template-columns:1fr} .srt-dalam{padding:18px 16px 20px} }
+
+  @media (max-width:600px){
+    .bar{gap:8px;padding:8px 11px}
+    .posisi{font-size:13.5px}
+    .navbawah button{flex:1 1 auto}
+  }
+
+  @media print{
+    @page{ margin:14mm 12mm; }
+    html,body{background:#fff!important}
+    *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+    .bar,.navbawah,.navgrid,.selesaibox,.cbt-head,.cbt-side,.cbt-foot,button{display:none!important}
+    .wrap{max-width:none;padding:0}
+
+    .off{display:block!important}
+    .duakolom{display:block!important}
+    .stimbox{background:#fff!important;border:none!important;padding:0!important}
+    .cbt-body{display:block!important}
+    .cbt-side,.cbt-head,.cbt-foot{display:none!important}
+    .cbt-main{border:none!important;padding:0!important}
+    .soalpage{display:block!important;animation:none!important;opacity:1!important;
+      page-break-after:always;break-after:page}
+    .soalpage:last-of-type{page-break-after:auto;break-after:auto}
+
+    /* kotak yang lebih tinggi dari satu halaman TIDAK boleh dikunci, isinya akan terpotong */
+    section,#list,#score,.q,.hier,.rp,.stim,.opts,.verdict,.sc,table,tbody{
+      page-break-inside:auto;break-inside:auto;overflow:visible}
+    /* hanya elemen kecil yang dilindungi dari terpotong */
+    .opt,.fig,.bar2,.eq,tr,li{page-break-inside:avoid;break-inside:avoid}
+    .sc .sh,.rp h3,.hier .ttl,.qhead,.ask{page-break-after:avoid;break-after:avoid}
+    thead{display:table-header-group}
+    .fig svg{max-width:100%;height:auto}
+    .verdict,.verdict.good,.verdict.bad{background:#fff!important;border:1px solid #cbd5e1}
+    /* tabel analisis butir bertambah kolom waktu dan tempo: perkecil agar tetap muat sehalaman */
+    table.item{font-size:10.5px}
+    table.item th{font-size:9.5px;padding:5px 6px}
+    table.item td{padding:4px 6px}
+    .tempo{font-size:9.5px;padding:1px 6px}
+    .wgrid{display:table!important;width:100%;table-layout:fixed;border-spacing:5px}
+    .wcard{display:table-cell!important;vertical-align:middle}
+    .wnum{font-size:16px}
+
+    body.only-rapor #awal,body.only-rapor #ujian{display:none!important}
+    body.only-rapor .rp{border-color:#94a3b8}
+    body.only-soal #hasil,body.only-soal .verdict{display:none!important}
+    body.only-bahas #awal,body.only-bahas #hasil,body.only-bahas #sertifikat{display:none!important}
+    body.only-rapor #sertifikat,body.only-soal #sertifikat{display:none!important}
+    body.only-sertifikat #awal,body.only-sertifikat #ujian,body.only-sertifikat #hasil{display:none!important}
+    .tirai{display:none!important}
+    #zoomlayer{display:none!important}
+    .zbadge{display:none!important}
+    .zoomable{outline:none!important;box-shadow:none!important}
+    .srt{break-inside:auto}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap" id="tryoutWrap">
+
+  <section id="awal">
+    <div class="masthead">
+      <h1>Tryout TKA Kimia (Mata Pelajaran Pilihan) SMA/MA/SMK</h1>
+      <p>Paket latihan mandiri &middot; disusun mengikuti kisi-kisi dan format TKA Kimia 2025</p>
+      <p class="by">Penyusun soal: <b>Rajib Pramono Hestu Widodo</b></p>
+    </div>
+
+    <div class="panel">
+      <h2>Petunjuk</h2>
+      <div class="meta">
+        <span><b>Jumlah soal:</b> 25 butir</span>
+        <span><b>Waktu:</b> 50 menit</span>
+        <span><b>Pilihan Ganda:</b> 9</span>
+        <span><b>PG Kompleks:</b> 8</span>
+        <span><b>PG Kategori:</b> 8</span>
+      </div>
+      <div class="note">
+        Setelah tombol mulai ditekan, halaman akan beralih ke <b>mode layar penuh</b> agar pengerjaan tidak
+        terganggu. Mode ini dapat dimatikan kapan saja lewat tombol di bar atas atau tombol Esc, dan akan
+        dinonaktifkan sendiri ketika ujian selesai.
+        <br><br>
+        Soal ditampilkan satu per halaman, seperti pada tes berbasis komputer. Gunakan tombol
+        <b>Sebelumnya</b> dan <b>Berikutnya</b> di bawah soal, atau lompat langsung lewat
+        <b>daftar nomor</b>. Nomor yang masih ragu dapat ditandai dan akan tersorot pada daftar.
+        <br><br>
+        Soal <b>Pilihan Ganda</b> hanya punya satu jawaban benar. Soal <b>Pilihan Ganda Kompleks</b>
+        boleh dipilih lebih dari satu &mdash; jawaban dihitung benar hanya jika seluruh pilihan tepat.
+        Soal <b>Pilihan Ganda Kategori</b> menuntut penilaian Benar/Salah pada setiap pernyataan.
+        Tidak ada pengurangan nilai untuk jawaban salah, jadi isi semua nomor.
+        <br><br>
+        Ini paket latihan buatan sendiri, bukan naskah resmi Kemendikdasmen.
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Identitas peserta</h2>
+      <div class="idrow">
+        <label>Nama <input id="nama" placeholder="Tulis nama lengkap"></label>
+        <label>Kelas / sekolah <input id="kelas" placeholder="Opsional"></label>
+      </div>
+    </div>
+
+    <button id="start" class="primary mulai">Mulai mengerjakan &middot; 50 menit</button>
+  </section>
+
+  <section id="ujian" class="off">
+    <div class="cbt-head">
+      <span class="mapel">Kimia</span>
+      <span class="fokus" id="fokus">Fokus terjaga</span>
+      <button id="fs" class="mini">Layar penuh</button>
+      <span class="sisa"><small>Sisa Waktu</small><b id="clock">50:00</b></span>
+      <button id="check">Selesaikan Tes</button>
+    </div>
+
+    <div class="cbt-body">
+      <div class="cbt-main">
+        <div id="list"></div>
+      </div>
+
+      <aside class="cbt-side">
+        <h4>Navigasi Soal</h4>
+        <div class="kotak" id="kotak"></div>
+        <label class="ragucb"><input type="checkbox" id="ragu"> Ragu-ragu</label>
+        <div class="sidemeta">
+          <span id="posisi">Soal 1 dari 25</span>
+          <span id="prog">0 terjawab</span>
+        </div>
+      </aside>
+    </div>
+
+    <div class="cbt-foot">
+      <button id="prev">&lt; Sebelumnya</button>
+      <button id="next">Berikutnya &gt;</button>
+    </div>
+
+    <div class="selesaibox" id="selesaibox">
+      <h3>Sudah selesai?</h3>
+      <p>Periksa dulu daftar nomor di atas. Nomor berlatar putih berarti belum dijawab, dan mengosongkan
+         jawaban selalu merugikan karena tidak ada pengurangan nilai.</p>
+      <button class="primary lebar" onclick="selesai()">Selesai &amp; periksa jawaban</button>
+    </div>
+  </section>
+
+  <section id="hasil" class="off">
+    <div id="score"></div>
+  </section>
+
+  <section id="sertifikat" class="off"></section>
+
+</div>
+
+<div id="zoomlayer" role="dialog" aria-modal="true" aria-label="Tampilan diperbesar">
+  <div class="zbar">
+    <div class="zjudul" id="zjudul">Tampilan diperbesar<span>Gunakan tombol di kanan untuk mengatur ukuran</span></div>
+    <button class="zbtn" id="zkecil" title="Perkecil" aria-label="Perkecil">&minus;</button>
+    <span class="zpersen" id="zpersen">100%</span>
+    <button class="zbtn" id="zbesar" title="Perbesar" aria-label="Perbesar">+</button>
+    <button class="zbtn" id="zreset" title="Kembalikan ke ukuran awal">Sesuaikan</button>
+    <button class="zbtn tutup" id="ztutup" title="Tutup (Esc)">Tutup</button>
+  </div>
+  <div class="ztip">Geser untuk melihat bagian yang terpotong &middot; tekan Esc untuk menutup &middot; ujian tetap berjalan selama tampilan ini terbuka</div>
+  <div class="zwrap" id="zwrap"><div class="zsize" id="zsize"><div class="zin" id="zin"></div></div></div>
+</div>
+
+<div class="tirai" id="tirai">
+  <div class="modal">
+    <div class="kepala">Peringatan &mdash; Anda meninggalkan halaman ujian</div>
+    <div class="isi">
+      <p>Sistem mendeteksi Anda berpindah ke tab atau jendela lain saat ujian sedang berlangsung.
+         Peristiwa ini <strong>tercatat</strong> dan akan dicantumkan pada rapor serta sertifikat.</p>
+      <p>Ini adalah peringatan <strong>pertama dan terakhir</strong>. Jika Anda meninggalkan halaman
+         ujian sekali lagi, ujian akan <strong>langsung diakhiri</strong> dan jawaban dinilai apa adanya,
+         termasuk nomor yang masih kosong.</p>
+      <p>Tetap berada di halaman ini sampai Anda menekan tombol Selesai.</p>
+    </div>
+    <div class="kaki"><button class="primary" id="tutupTirai">Saya mengerti, lanjutkan</button></div>
+  </div>
+</div>
+
+<script>
+const SOAL = [
+ {
+  "no": 1,
+  "kode": "TO26-KIM-KDS-ST-001",
+  "bentuk": "Pilihan Ganda",
+  "elemen": "Kimia Dasar",
+  "sub": "Stoikiometri",
+  "komp": "Menerapkan perhitungan kimia untuk menyelesaikan masalah.",
+  "ind": "Menentukan senyawa yang mengandung suatu unsur tertentu dengan kadar tertinggi. (1)",
+  "stim": "<p>Nitrogen merupakan unsur hara makro yang paling banyak dibutuhkan tanaman untuk pembentukan klorofil dan jaringan daun. Industri pupuk menyediakan nitrogen dalam berbagai bentuk senyawa dengan harga dan kadar yang berbeda-beda.</p>\n<p>Seorang penyuluh pertanian membandingkan lima jenis pupuk yang tersedia di kios tani berikut.</p>\n<table><tr><th class=\"l\">Nama pupuk</th><th>Rumus kimia</th><th>M<sub>r</sub></th></tr>\n<tr><td class=\"l\">Urea</td><td>CO(NH<sub>2</sub>)<sub>2</sub></td><td>60</td></tr>\n<tr><td class=\"l\">Amonium sulfat (ZA)</td><td>(NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub></td><td>132</td></tr>\n<tr><td class=\"l\">Amonium nitrat</td><td>NH<sub>4</sub>NO<sub>3</sub></td><td>80</td></tr>\n<tr><td class=\"l\">Kalium nitrat</td><td>KNO<sub>3</sub></td><td>101</td></tr>\n<tr><td class=\"l\">Diamonium fosfat</td><td>(NH<sub>4</sub>)<sub>2</sub>HPO<sub>4</sub></td><td>132</td></tr></table>",
+  "ask": "Pupuk yang memberikan kadar nitrogen paling tinggi per kilogram pupuk adalah .... <span class=\"hint\">(A<sub>r</sub> N = 14)</span>",
+  "opsi": [
+   "Amonium sulfat (ZA)",
+   "Amonium nitrat",
+   "Kalium nitrat",
+   "Diamonium fosfat",
+   "Urea"
+  ],
+  "kunci": 4,
+  "level": "C3",
+  "sukar": "Mudah",
+  "skill": "hitung",
+  "bahas": "<div class='sc'><div class='sh'>Apa yang diminta</div><p>Perhatikan kalimat pertanyaannya: kadar nitrogen <i>per kilogram pupuk</i>. Yang dicari bukan pupuk dengan M<sub>r</sub> terbesar, bukan pula yang jumlah atom nitrogennya terbanyak, melainkan yang persen massa nitrogennya tertinggi. Membedakan ketiga hal ini sejak awal sudah memotong separuh pekerjaan.</p><div class='sh'>Konsep kunci</div><p>Kadar suatu unsur dalam senyawa dihitung dengan (jumlah atom &times; A<sub>r</sub>) dibagi M<sub>r</sub>. Pembilang mengukur sumbangan berat unsur yang kita cari; penyebut mengukur berat seluruh senyawa termasuk atom-atom lain yang ikut terbeli petani tanpa memberi hara.</p><div class='sh'>Langkah penyelesaian</div><ol><li>Hitung jumlah atom N pada tiap rumus: urea 2, ZA 2, amonium nitrat 2, kalium nitrat 1, DAP 2.</li><li>Kalikan A<sub>r</sub> N = 14, sehingga massa N berturut-turut 28, 28, 28, 14, dan 28.</li><li>Bagi dengan M<sub>r</sub>: 28/60 = 46,7%; 28/132 = 21,2%; 28/80 = 35,0%; 14/101 = 13,9%; 28/132 = 21,2%.</li><li>Nilai tertinggi jatuh pada urea.</li></ol><div class='sh'>Mengapa pilihan lain keliru</div><p>Empat dari lima pupuk sama-sama membawa dua atom nitrogen, jadi memilih berdasarkan &ldquo;jumlah N terbanyak&rdquo; tidak menyelesaikan apa pun. Yang membedakan adalah beban gugus lain: sulfat dan fosfat sangat berat tetapi sama sekali tidak menyumbang nitrogen, sedangkan urea hanya menggendong satu atom C dan satu atom O.</p><div class='sh'>Bawa pulang</div><p>Kalau pembilang beberapa pilihan ternyata sama, langsung bandingkan penyebutnya saja &mdash; M<sub>r</sub> terkecil pasti menang. Pintasan ini bisa menghemat satu menit penuh di soal semacam ini.</p></div>"
+ },
+ {
+  "no": 2,
+  "kode": "TO26-KIM-KDS-ST-002",
+  "bentuk": "Pilihan Ganda Kompleks - Kategori",
+  "elemen": "Kimia Dasar",
+  "sub": "Stoikiometri",
+  "komp": "Menerapkan perhitungan kimia untuk menyelesaikan masalah.",
+  "ind": "Menentukan persen massa salah satu unsur penyusun suatu senyawa. (2)",
+  "stim": "<p>Suplemen kalsium banyak diresepkan untuk mencegah osteoporosis. Sebagian besar produk di pasaran menggunakan kalsium karbonat (CaCO<sub>3</sub>) karena murah dan kandungan kalsiumnya tinggi.</p>\n<p>Label sebuah produk mencantumkan: <b>tiap tablet mengandung 1,25 gram kalsium karbonat</b>. Angka kecukupan gizi kalsium untuk remaja adalah 1200 mg per hari.</p>\n<p class=\"hint\">(A<sub>r</sub> Ca = 40; C = 12; O = 16)</p>",
+  "ask": "Tentukan <b>Benar</b> atau <b>Salah</b> pada setiap pernyataan berikut!",
+  "pernyataan": [
+   "Kadar massa kalsium dalam kalsium karbonat adalah 40%.",
+   "Kadar massa karbon dalam kalsium karbonat lebih besar daripada kadar massa oksigen.",
+   "Satu tablet suplemen tersebut menyediakan 500 mg kalsium."
+  ],
+  "kunci": [
+   true,
+   false,
+   true
+  ],
+  "level": "C3",
+  "sukar": "Sedang",
+  "skill": "hitung",
+  "bahas": "<div class='sc'><div class='sh'>Apa yang diminta</div><p>Tiga klaim yang berdiri sendiri-sendiri. Pada soal Benar/Salah, godaan terbesar adalah mencari pola jawaban. Abaikan itu: nilai setiap baris seolah-olah ia satu-satunya soal di halaman.</p><div class='sh'>Konsep kunci</div><p>M<sub>r</sub> CaCO<sub>3</sub> = 40 + 12 + 3(16) = 100. Angka 100 ini hadiah kecil dari penyusun soal: setiap massa atom langsung terbaca sebagai persentase tanpa pembagian tambahan.</p><div class='sh'>Langkah penyelesaian</div><ol><li>Kalsium menyumbang 40 dari 100, jadi kadarnya 40%. Pernyataan pertama benar.</li><li>Karbon menyumbang 12 dari 100 (12%), sedangkan oksigen 3 &times; 16 = 48 dari 100 (48%). Karbon jauh lebih kecil, sehingga pernyataan kedua salah.</li><li>Massa kalsium per tablet = 40% &times; 1,25 g = 0,50 g = 500 mg. Pernyataan ketiga benar.</li></ol><div class='sh'>Pernyataan yang keliru dan sebabnya</div><p>Kesalahan tersering pada baris kedua adalah membandingkan A<sub>r</sub> C (12) dengan A<sub>r</sub> O (16) lalu menyimpulkan selisihnya tipis &mdash; padahal ada tiga atom oksigen dalam satu rumus. Indeks wajib dikalikan lebih dulu.</p><div class='sh'>Bawa pulang</div><p>Sadari juga bahwa 1,25 g kalsium karbonat bukan 1,25 g kalsium. Konteks label produk pada TKA hampir selalu memainkan perbedaan antara massa garam dan massa unsur aktifnya.</p></div>"
+ },
+ {
+  "no": 3,
+  "kode": "TO26-KIM-KDS-ST-003",
+  "bentuk": "Pilihan Ganda",
+  "elemen": "Kimia Dasar",
+  "sub": "Stoikiometri",
+  "komp": "Menerapkan perhitungan kimia untuk menyelesaikan masalah.",
+  "ind": "Menentukan volume reaktan atau produk dari reaksi pembakaran hidrokarbon. (3)",
+  "stim": "<p>Biogas hasil pengolahan limbah peternakan didominasi metana, tetapi sebagian instalasi juga menghasilkan propana dalam jumlah kecil. Sebelum gas dialirkan ke pembangkit, teknisi perlu menghitung kebutuhan udara pembakaran agar pembakaran berlangsung sempurna.</p>\n<p>Sebanyak 20 liter campuran metana (CH<sub>4</sub>) dan propana (C<sub>3</sub>H<sub>8</sub>) dibakar sempurna dan menghasilkan 44 liter gas karbon dioksida. Persamaan reaksi pembakaran kedua gas:</p>\n<div class=\"eq\">CH<sub>4</sub>(g) + 2O<sub>2</sub>(g) &rarr; CO<sub>2</sub>(g) + 2H<sub>2</sub>O(g)<br>\nC<sub>3</sub>H<sub>8</sub>(g) + 5O<sub>2</sub>(g) &rarr; 3CO<sub>2</sub>(g) + 4H<sub>2</sub>O(g)</div>",
+  "ask": "Berapa volume gas oksigen yang dibutuhkan untuk membakar campuran tersebut jika semua gas diukur pada suhu dan tekanan yang sama?",
+  "opsi": [
+   "88 L",
+   "76 L",
+   "68 L",
+   "56 L",
+   "44 L"
+  ],
+  "kunci": 1,
+  "level": "C4",
+  "sukar": "Sukar",
+  "skill": "hitung",
+  "bahas": "<div class='sc'><div class='sh'>Apa yang diminta</div><p>Soal meminta volume oksigen, tetapi yang diberi justru volume campuran dan volume karbon dioksida. Ada satu langkah tersembunyi di tengah: komposisi campuran harus dicari lebih dulu.</p><div class='sh'>Konsep kunci</div><p>Hukum perbandingan volume Gay-Lussac. Pada suhu dan tekanan yang sama, perbandingan volume gas sama dengan perbandingan mol, dan karenanya sama dengan perbandingan koefisien. Artinya kita boleh bekerja langsung dalam satuan liter tanpa singgah ke mol sama sekali.</p><div class='sh'>Langkah penyelesaian</div><ol><li>Misalkan volume CH<sub>4</sub> = x liter dan C<sub>3</sub>H<sub>8</sub> = y liter. Dari volume campuran: x + y = 20.</li><li>Setiap 1 L CH<sub>4</sub> menghasilkan 1 L CO<sub>2</sub>, sedangkan 1 L C<sub>3</sub>H<sub>8</sub> menghasilkan 3 L CO<sub>2</sub>. Maka x + 3y = 44.</li><li>Kurangkan persamaan kedua dengan yang pertama: 2y = 24, sehingga y = 12 L propana dan x = 8 L metana.</li><li>Kebutuhan oksigen: metana 2 &times; 8 = 16 L; propana 5 &times; 12 = 60 L. Totalnya 76 L.</li></ol><div class='sh'>Mengapa pilihan lain keliru</div><p>Angka 44 L hanyalah menyalin ulang data CO<sub>2</sub> yang sudah diketahui. Pilihan 68 L dan 88 L muncul ketika salah satu koefisien oksigen tertukar, atau ketika komposisi campuran dibalik (12 L metana dan 8 L propana).</p><div class='sh'>Bawa pulang</div><p>Begitu soal menyebut kata &ldquo;campuran&rdquo; dengan dua zat dan dua data, refleks pertama adalah memisalkan x dan y lalu menyusun dua persamaan. Mencari jalan pintas di soal jenis ini justru lebih lama.</p></div>"
+ },
+ {
+  "no": 4,
+  "kode": "TO26-KIM-KDS-ST-004",
+  "bentuk": "Pilihan Ganda",
+  "elemen": "Kimia Dasar",
+  "sub": "Stoikiometri",
+  "komp": "Menerapkan perhitungan kimia untuk menyelesaikan masalah.",
+  "ind": "Menentukan jumlah molekul suatu gas pada kondisi tertentu sesuai parameter yang diberikan. (4)",
+  "stim": "<p>Karbon dioksida di atmosfer dipantau secara rutin karena menjadi indikator utama perubahan iklim. Stasiun pemantau di daerah perkotaan mengambil sampel udara sebanyak <b>12,3 liter</b> pada suhu 27 &deg;C dan tekanan 1 atm.</p>\n<p>Hasil analisis menunjukkan kadar CO<sub>2</sub> dalam sampel tersebut sebesar <b>0,04% volume</b>.</p>\n<p class=\"hint\">(R = 0,082 L&middot;atm&middot;mol<sup>&minus;1</sup>&middot;K<sup>&minus;1</sup>; bilangan Avogadro = 6,02 &times; 10<sup>23</sup> molekul/mol)</p>",
+  "ask": "Berapakah jumlah molekul CO<sub>2</sub> yang terdapat dalam sampel udara tersebut?",
+  "opsi": [
+   "6,02 &times; 10<sup>19</sup> molekul",
+   "1,204 &times; 10<sup>19</sup> molekul",
+   "3,01 &times; 10<sup>20</sup> molekul",
+   "1,204 &times; 10<sup>20</sup> molekul",
+   "2,408 &times; 10<sup>20</sup> molekul"
+  ],
+  "kunci": 3,
+  "level": "C3",
+  "sukar": "Sedang",
+  "skill": "hitung",
+  "bahas": "<div class='sc'><div class='sh'>Apa yang diminta</div><p>Jumlah molekul, jadi ujung perhitungannya pasti dikalikan bilangan Avogadro. Yang perlu diwaspadai adalah jalan menuju mol: di sini bukan lewat 22,4 L/mol.</p><div class='sh'>Konsep kunci</div><p>Frasa &ldquo;pada suhu 27 &deg;C dan tekanan 1 atm&rdquo; menegaskan bahwa keadaan bukan STP, sehingga yang berlaku adalah persamaan gas ideal PV = nRT. Suhu wajib diubah ke kelvin: 27 + 273 = 300 K.</p><div class='sh'>Langkah penyelesaian</div><ol><li>Mol seluruh udara: n = PV/RT = (1 &times; 12,3)/(0,082 &times; 300) = 12,3/24,6 = 0,5 mol.</li><li>Kadar 0,04% volume berarti fraksi 0,0004. Untuk gas, persen volume setara dengan persen mol.</li><li>n CO<sub>2</sub> = 0,0004 &times; 0,5 = 2 &times; 10<sup>&minus;4</sup> mol.</li><li>Jumlah molekul = 2 &times; 10<sup>&minus;4</sup> &times; 6,02 &times; 10<sup>23</sup> = 1,204 &times; 10<sup>20</sup> molekul.</li></ol><div class='sh'>Mengapa pilihan lain keliru</div><p>Pilihan berpangkat 10<sup>19</sup> lahir dari salah menggeser koma pada persentase &mdash; 0,04% adalah 0,0004, bukan 0,004. Pilihan 2,408 &times; 10<sup>20</sup> muncul bila kadar dihitung dua kali lipat, dan pilihan berpangkat 10<sup>23</sup> muncul bila kadar 0,04% terlupakan sama sekali.</p><div class='sh'>Bawa pulang</div><p>Setiap kali soal menyebutkan suhu dan tekanan secara eksplisit, anggap itu isyarat bahwa 22,4 L/mol tidak berlaku. Periksa satuan suhu sebelum menuliskan angka apa pun.</p></div>"
+ },
+ {
+  "no": 5,
+  "kode": "TO26-KIM-KDS-ST-005",
+  "bentuk": "Pilihan Ganda",
+  "elemen": "Kimia Dasar",
+  "sub": "Stoikiometri",
+  "komp": "Menerapkan perhitungan kimia untuk menyelesaikan masalah.",
+  "ind": "Menentukan massa produk yang dihasilkan dari suatu reaksi kimia berdasarkan prinsip pereaksi pembatas. (5)",
+  "stim": "<p>Pengolahan bijih besi di tanur tiup dilakukan dengan mereduksi hematit (Fe<sub>2</sub>O<sub>3</sub>) menggunakan gas karbon monoksida. Reaksi yang terjadi:</p>\n<div class=\"eq\">Fe<sub>2</sub>O<sub>3</sub>(s) + 3CO(g) &rarr; 2Fe(s) + 3CO<sub>2</sub>(g)</div>\n<p>Pada simulasi laboratorium, seorang siswa mereaksikan <b>32 gram Fe<sub>2</sub>O<sub>3</sub></b> dengan <b>8,4 gram CO</b>.</p>\n<p class=\"hint\">(A<sub>r</sub> Fe = 56; O = 16; C = 12)</p>",
+  "ask": "Massa besi maksimum yang dapat dihasilkan dari reaksi tersebut adalah ....",
+  "opsi": [
+   "5,6 gram",
+   "11,2 gram",
+   "16,8 gram",
+   "22,4 gram",
+   "33,6 gram"
+  ],
+  "kunci": 1,
+  "level": "C3",
+  "sukar": "Sedang",
+  "skill": "hitung",
+  "bahas": "<div class='sc'><div class='sh'>Apa yang diminta</div><p>Kata &ldquo;maksimum&rdquo; adalah penanda pereaksi pembatas, dan diberikannya angka untuk <i>dua</i> reaktan sekaligus adalah isyarat kedua yang lebih terang lagi.</p><div class='sh'>Konsep kunci</div><p>Reaktan yang habis lebih dulu menentukan berapa banyak produk yang bisa terbentuk. Menentukannya bukan dengan membandingkan mol mentah, melainkan mol dibagi koefisiennya masing-masing.</p><div class='sh'>Langkah penyelesaian</div><ol><li>M<sub>r</sub> Fe<sub>2</sub>O<sub>3</sub> = 2(56) + 3(16) = 160, sehingga n = 32/160 = 0,2 mol.</li><li>M<sub>r</sub> CO = 28, sehingga n = 8,4/28 = 0,3 mol.</li><li>Bagi dengan koefisien: Fe<sub>2</sub>O<sub>3</sub> &rarr; 0,2/1 = 0,2; CO &rarr; 0,3/3 = 0,1. Yang terkecil adalah CO, jadi CO pereaksi pembatas.</li><li>Perbandingan koefisien CO : Fe = 3 : 2, sehingga n Fe = (2/3) &times; 0,3 = 0,2 mol.</li><li>Massa Fe = 0,2 &times; 56 = 11,2 gram.</li></ol><div class='sh'>Mengapa pilihan lain keliru</div><p>Angka 22,4 gram adalah hasil bila Fe<sub>2</sub>O<sub>3</sub> dianggap pembatas, dan itu persis jebakan yang dituju: CO justru punya mol lebih <i>besar</i> (0,3 &gt; 0,2) tetapi tetap habis lebih dulu karena setiap satu Fe<sub>2</sub>O<sub>3</sub> melahap tiga CO sekaligus.</p><div class='sh'>Bawa pulang</div><p>Mol lebih kecil tidak otomatis berarti pembatas. Satu baris pembagian dengan koefisien adalah kebiasaan yang menyelamatkan banyak nilai, dan hanya butuh lima detik.</p></div>"
+ },
+ {
+  "no": 6,
+  "kode": "TO26-KIM-KDS-ST-006",
+  "bentuk": "Pilihan Ganda Kompleks - Kategori",
+  "elemen": "Kimia Dasar",
+  "sub": "Stoikiometri",
+  "komp": "Menerapkan perhitungan kimia untuk menyelesaikan masalah.",
+  "ind": "Menentukan komposisi campuran larutan untuk menghasilkan senyawa dengan jumlah tertentu sesuai parameter yang diberikan. (6)",
+  "stim": "<p>Garam dapur murni dapat dibuat di laboratorium melalui reaksi netralisasi antara natrium hidroksida dan asam klorida, kemudian dikristalkan dengan cara penguapan.</p>\n<div class=\"eq\">NaOH(aq) + HCl(aq) &rarr; NaCl(aq) + H<sub>2</sub>O(l)</div>\n<p>Seorang laboran ingin memperoleh <b>tepat 11,7 gram kristal NaCl</b>. Larutan yang tersedia di rak reagen adalah sebagai berikut.</p>\n<div class=\"fig\">\n<svg viewBox=\"0 0 520 170\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Empat botol reagen\">\n<g font-family=\"system-ui,sans-serif\" font-size=\"12\" text-anchor=\"middle\">\n<g transform=\"translate(20,10)\">\n<rect x=\"26\" y=\"0\" width=\"38\" height=\"12\" rx=\"2\" fill=\"#334155\"/>\n<rect x=\"15\" y=\"12\" width=\"60\" height=\"98\" rx=\"7\" fill=\"#f8fafc\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n<path d=\"M17 48 h56 v56 a5 5 0 0 1 -5 5 h-46 a5 5 0 0 1 -5 -5 z\" fill=\"#dbeafe\"/>\n<text x=\"45\" y=\"72\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0f172a\">HCl (aq)</text>\n<text x=\"45\" y=\"88\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0f172a\">1 M</text>\n<text x=\"45\" y=\"132\" font-weight=\"600\">Botol A</text>\n</g>\n<g transform=\"translate(145,10)\">\n<rect x=\"26\" y=\"0\" width=\"38\" height=\"12\" rx=\"2\" fill=\"#334155\"/>\n<rect x=\"15\" y=\"12\" width=\"60\" height=\"98\" rx=\"7\" fill=\"#f8fafc\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n<path d=\"M17 48 h56 v56 a5 5 0 0 1 -5 5 h-46 a5 5 0 0 1 -5 -5 z\" fill=\"#bfdbfe\"/>\n<text x=\"45\" y=\"72\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0f172a\">HCl (aq)</text>\n<text x=\"45\" y=\"88\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0f172a\">2 M</text>\n<text x=\"45\" y=\"132\" font-weight=\"600\">Botol B</text>\n</g>\n<g transform=\"translate(270,10)\">\n<rect x=\"26\" y=\"0\" width=\"38\" height=\"12\" rx=\"2\" fill=\"#334155\"/>\n<rect x=\"15\" y=\"12\" width=\"60\" height=\"98\" rx=\"7\" fill=\"#f8fafc\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n<path d=\"M17 48 h56 v56 a5 5 0 0 1 -5 5 h-46 a5 5 0 0 1 -5 -5 z\" fill=\"#fce7f3\"/>\n<text x=\"45\" y=\"72\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">NaOH (aq)</text>\n<text x=\"45\" y=\"88\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0f172a\">1 M</text>\n<text x=\"45\" y=\"132\" font-weight=\"600\">Botol C</text>\n</g>\n<g transform=\"translate(395,10)\">\n<rect x=\"26\" y=\"0\" width=\"38\" height=\"12\" rx=\"2\" fill=\"#334155\"/>\n<rect x=\"15\" y=\"12\" width=\"60\" height=\"98\" rx=\"7\" fill=\"#f8fafc\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n<path d=\"M17 48 h56 v56 a5 5 0 0 1 -5 5 h-46 a5 5 0 0 1 -5 -5 z\" fill=\"#fbcfe8\"/>\n<text x=\"45\" y=\"72\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">NaOH (aq)</text>\n<text x=\"45\" y=\"88\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0f172a\">2 M</text>\n<text x=\"45\" y=\"132\" font-weight=\"600\">Botol D</text>\n</g>\n</g>\n</svg>\n</div>\n<p class=\"hint\">(A<sub>r</sub> Na = 23; Cl = 35,5)</p>",
+  "ask": "Secara teori, tentukan <b>Benar</b> atau <b>Salah</b> pada setiap komposisi berikut untuk menghasilkan tepat 11,7 gram NaCl!",
+  "pernyataan": [
+   "200 mL larutan botol B + 100 mL larutan botol C.",
+   "100 mL larutan botol B + 200 mL larutan botol C.",
+   "200 mL larutan botol A + 100 mL larutan botol D."
+  ],
+  "kunci": [
+   false,
+   true,
+   true
+  ],
+  "level": "C4",
+  "sukar": "Sukar",
+  "skill": "hitung",
+  "bahas": "<div class='sc'><div class='sh'>Apa yang diminta</div><p>Tiga resep yang harus diuji satu per satu, bukan satu jawaban yang harus dihitung. Perlakukan sebagai tiga soal kecil dengan pertanyaan yang sama: apakah resep ini menghasilkan tepat 0,2 mol NaCl?</p><div class='sh'>Konsep kunci</div><p>Reaksi netralisasi ini berbanding 1 : 1. Target 11,7 g NaCl setara 11,7/58,5 = 0,2 mol, sehingga dibutuhkan 0,2 mol HCl <i>dan</i> 0,2 mol NaOH yang habis bersamaan. Bila salah satu berlebih, hasilnya ditentukan oleh yang lebih sedikit.</p><div class='sh'>Langkah penyelesaian</div><ol><li>Resep pertama &mdash; HCl: 0,200 L &times; 2 M = 0,4 mol; NaOH: 0,100 L &times; 1 M = 0,1 mol. NaOH pembatas, sehingga NaCl yang terbentuk hanya 0,1 mol atau 5,85 g. Salah.</li><li>Resep kedua &mdash; HCl: 0,100 L &times; 2 M = 0,2 mol; NaOH: 0,200 L &times; 1 M = 0,2 mol. Keduanya pas, menghasilkan 0,2 mol NaCl. Benar.</li><li>Resep ketiga &mdash; HCl: 0,200 L &times; 1 M = 0,2 mol; NaOH: 0,100 L &times; 2 M = 0,2 mol. Pas juga, hanya dengan botol yang berbeda. Benar.</li></ol><div class='sh'>Pernyataan yang keliru dan sebabnya</div><p>Resep pertama terlihat &ldquo;paling banyak bahannya&rdquo; sehingga terasa pasti mencukupi. Justru sebaliknya: menambah asam tanpa menambah basa tidak menambah garam sedikit pun, karena basanya sudah habis lebih dulu.</p><div class='sh'>Bawa pulang</div><p>Volume besar belum tentu mol besar &mdash; molaritas ikut menentukan. Biasakan mengubah setiap botol menjadi mol lebih dulu sebelum membandingkan apa pun.</p></div>"
+ },
+ {
+  "no": 7,
+  "kode": "TO26-KIM-KOR-SH-007",
+  "bentuk": "Pilihan Ganda Kompleks - MCMA",
+  "elemen": "Kimia Organik",
+  "sub": "Struktur dan Sifat Hidrokarbon",
+  "komp": "Menganalisis sifat fisik dan kimia senyawa organik berdasarkan strukturnya serta mampu mendeskripsikan manfaatnya dalam kehidupan sehari-hari.",
+  "ind": "Menentukan kegunaan senyawa hidrokarbon berdasarkan titik didih dan berat molekul. (7)",
+  "stim": "<p>Minyak mentah dipisahkan di kilang melalui destilasi bertingkat. Setiap fraksi keluar pada rentang suhu tertentu dan dimanfaatkan sesuai sifat fisiknya. Empat fraksi hasil pemisahan diberi kode P, Q, R, dan S.</p>\n<div class=\"fig\">\n<svg viewBox=\"0 0 520 320\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Grafik bobot molekul terhadap titik didih senyawa P, Q, R, S\">\n<g font-family=\"system-ui,sans-serif\" font-size=\"11\" fill=\"#475569\">\n<text x=\"260\" y=\"18\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#0f172a\">Hubungan Bobot Molekul dan Titik Didih Fraksi Minyak Bumi</text>\n<g stroke=\"#e2e8f0\" stroke-width=\"1\">\n<line x1=\"60\" y1=\"40\" x2=\"480\" y2=\"40\"/><line x1=\"60\" y1=\"88\" x2=\"480\" y2=\"88\"/>\n<line x1=\"60\" y1=\"136\" x2=\"480\" y2=\"136\"/><line x1=\"60\" y1=\"184\" x2=\"480\" y2=\"184\"/>\n<line x1=\"60\" y1=\"232\" x2=\"480\" y2=\"232\"/>\n<line x1=\"140\" y1=\"36\" x2=\"140\" y2=\"280\"/><line x1=\"220\" y1=\"36\" x2=\"220\" y2=\"280\"/>\n<line x1=\"300\" y1=\"36\" x2=\"300\" y2=\"280\"/><line x1=\"380\" y1=\"36\" x2=\"380\" y2=\"280\"/>\n</g>\n<line x1=\"60\" y1=\"36\" x2=\"60\" y2=\"280\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n<line x1=\"60\" y1=\"280\" x2=\"480\" y2=\"280\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n<text x=\"52\" y=\"44\" text-anchor=\"end\">400</text><text x=\"52\" y=\"92\" text-anchor=\"end\">300</text>\n<text x=\"52\" y=\"140\" text-anchor=\"end\">200</text><text x=\"52\" y=\"188\" text-anchor=\"end\">100</text>\n<text x=\"52\" y=\"236\" text-anchor=\"end\">0</text><text x=\"52\" y=\"284\" text-anchor=\"end\">&minus;100</text>\n<text x=\"60\" y=\"298\" text-anchor=\"middle\">0</text><text x=\"140\" y=\"298\" text-anchor=\"middle\">75</text>\n<text x=\"220\" y=\"298\" text-anchor=\"middle\">150</text><text x=\"300\" y=\"298\" text-anchor=\"middle\">225</text>\n<text x=\"380\" y=\"298\" text-anchor=\"middle\">300</text><text x=\"460\" y=\"298\" text-anchor=\"middle\">375</text>\n<text x=\"270\" y=\"315\" text-anchor=\"middle\" font-weight=\"600\" fill=\"#0f172a\">Bobot molekul (g/mol)</text>\n<text x=\"18\" y=\"160\" text-anchor=\"middle\" font-weight=\"600\" fill=\"#0f172a\" transform=\"rotate(-90 18 160)\">Titik didih (&deg;C)</text>\n<polyline points=\"107,252 182,172 241,124 380,76\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.2\"/>\n<circle cx=\"107\" cy=\"252\" r=\"5\" fill=\"#2563eb\"/><circle cx=\"182\" cy=\"172\" r=\"5\" fill=\"#2563eb\"/>\n<circle cx=\"241\" cy=\"124\" r=\"5\" fill=\"#2563eb\"/><circle cx=\"380\" cy=\"76\" r=\"5\" fill=\"#2563eb\"/>\n<g font-size=\"13\" font-weight=\"700\" fill=\"#0f172a\">\n<text x=\"99\" y=\"243\">P</text><text x=\"174\" y=\"163\">Q</text><text x=\"233\" y=\"115\">R</text><text x=\"372\" y=\"67\">S</text>\n</g>\n</g>\n</svg>\n</div>",
+  "ask": "Berdasarkan grafik tersebut, pilih <b>semua</b> pernyataan yang benar mengenai pemanfaatan keempat fraksi.",
+  "opsi": [
+   "Fraksi R menguap paling awal pada kolom destilasi karena titik didihnya paling rendah.",
+   "Fraksi P berwujud gas pada suhu kamar sehingga cocok dimanfaatkan sebagai bahan bakar kompor gas (LPG).",
+   "Fraksi P berwujud padat pada suhu kamar sehingga digunakan sebagai aspal.",
+   "Fraksi Q dapat digunakan sebagai bahan bakar kendaraan bermotor.",
+   "Fraksi S sesuai digunakan sebagai bahan baku lilin dan minyak pelumas."
+  ],
+  "kunci": [
+   1,
+   3,
+   4
+  ],
+  "level": "C4",
+  "sukar": "Sedang",
+  "skill": "grafik",
+  "bahas": "<div class='sc'><div class='sh'>Apa yang diminta</div><p>Mencocokkan posisi empat titik pada grafik dengan pemanfaatan nyatanya di kehidupan sehari-hari. Grafiknya sendiri sebenarnya hanya menyampaikan satu pesan sederhana, dan sisanya adalah pengetahuan tentang fraksi minyak bumi.</p><div class='sh'>Konsep kunci</div><p>Molekul hidrokarbon bersifat nonpolar sehingga hanya terikat oleh gaya London. Rantai yang makin panjang berarti luas permukaan kontak antarmolekul makin besar, gaya London makin kuat, dan energi untuk menguap makin besar. Karena itulah titik didih naik seiring bertambahnya bobot molekul, dan karena itu pula destilasi bertingkat bisa memisahkan fraksi-fraksi tersebut.</p><div class='sh'>Langkah penyelesaian</div><ol><li>Baca koordinat tiap titik: P (M<sub>r</sub> &asymp; 44, td &asymp; &minus;42 &deg;C), Q (&asymp; 114, &asymp; 125 &deg;C), R (&asymp; 170, &asymp; 250 &deg;C), dan S (&asymp; 300, &asymp; 350 &deg;C).</li><li>Titik didih P jauh di bawah suhu kamar, sehingga P berwujud gas dan cocok sebagai LPG. Pernyataan kedua benar.</li><li>Q berada dalam rentang fraksi bensin, sehingga layak menjadi bahan bakar kendaraan. Pernyataan keempat benar.</li><li>S paling berat dan paling tinggi titik didihnya, yaitu fraksi residu yang dipakai untuk lilin dan pelumas. Pernyataan kelima benar.</li><li>R bukan titik didih terendah karena P jauh lebih rendah, sehingga pernyataan pertama salah. P berwujud gas, bukan padat, sehingga pernyataan ketiga juga salah.</li></ol><div class='sh'>Mengapa pilihan lain keliru</div><p>Pernyataan pertama memancing pembaca yang hanya melihat urutan huruf P, Q, R, S dan menganggapnya berurutan dari yang terberat. Pernyataan ketiga memancing yang hanya menangkap kata &ldquo;fraksi berat&rdquo; tanpa memeriksa sumbu tegak.</p><div class='sh'>Bawa pulang</div><p>Pada soal pilihan ganda kompleks, nilai setiap pernyataan sampai tuntas &mdash; jangan berhenti setelah menemukan satu yang benar. Dan pada setiap grafik, baca dua sumbunya dulu sebelum melihat titik-titiknya.</p></div>"
+ },
+ {
+  "no": 8,
+  "kode": "TO26-KIM-KOR-SH-008",
+  "bentuk": "Pilihan Ganda Kompleks - Kategori",
+  "elemen": "Kimia Organik",
+  "sub": "Struktur dan Sifat Hidrokarbon",
+  "komp": "Menganalisis sifat fisik dan kimia senyawa organik berdasarkan strukturnya serta mampu mendeskripsikan manfaatnya dalam kehidupan sehari-hari.",
+  "ind": "Menganalisis suatu senyawa organik berdasarkan data/informasi yang diberikan. (8)",
+  "stim": "<p>Sebuah laboratorium menguji senyawa hidrokarbon jenuh berkode X yang akan dipakai sebagai zat pendorong (propelan) pada kaleng aerosol. Diperoleh dua informasi berikut.</p>\n<p>&bull; Pembakaran sempurna 1 mol X menghasilkan 5 mol CO<sub>2</sub> dan 6 mol H<sub>2</sub>O.<br>\n&bull; Analisis struktur menunjukkan X memiliki <b>4 atom C primer</b> dan <b>1 atom C kuartener</b>, tanpa atom C sekunder maupun tersier.</p>",
+  "ask": "Tentukan <b>Benar</b> atau <b>Salah</b> pada setiap pernyataan berikut mengenai senyawa X!",
+  "pernyataan": [
+   "Rumus molekul senyawa X adalah C<sub>5</sub>H<sub>12</sub>.",
+   "Nama senyawa X adalah 2,2-dimetilpropana.",
+   "Senyawa X memiliki titik didih lebih tinggi daripada isomernya, n-pentana."
+  ],
+  "kunci": [
+   true,
+   true,
+   false
+  ],
+  "level": "C4",
+  "sukar": "Sedang",
+  "skill": "konsep",
+  "bahas": "<div class='sc'><div class='sh'>Apa yang diminta</div><p>Menyusun identitas satu senyawa dari dua petunjuk yang jenisnya berbeda: satu kuantitatif (hasil pembakaran) dan satu struktural (jenis atom karbon). Keduanya harus dipakai bersama-sama.</p><div class='sh'>Konsep kunci</div><p>Pada pembakaran sempurna, seluruh atom karbon berakhir di CO<sub>2</sub> dan seluruh atom hidrogen berakhir di H<sub>2</sub>O. Sementara itu, atom C primer terikat pada satu atom C lain, dan atom C kuartener terikat pada empat atom C sekaligus.</p><div class='sh'>Langkah penyelesaian</div><ol><li>1 mol senyawa menghasilkan 5 mol CO<sub>2</sub>, berarti ada 5 atom C. Menghasilkan 6 mol H<sub>2</sub>O, dan karena tiap molekul air membawa 2 atom H, berarti ada 12 atom H. Rumusnya C<sub>5</sub>H<sub>12</sub>. Pernyataan pertama benar.</li><li>Susun kerangka yang memenuhi 4 C primer dan 1 C kuartener: satu atom C pusat mengikat empat gugus CH<sub>3</sub>. Setiap CH<sub>3</sub> hanya terikat pada satu C lain, jadi keempatnya primer, dan atom pusatnya kuartener. Namanya 2,2-dimetilpropana atau neopentana. Pernyataan kedua benar.</li><li>Neopentana berbentuk hampir bulat sehingga luas sentuhan antarmolekulnya kecil dan gaya London-nya lemah; titik didihnya hanya 9,5 &deg;C. n-pentana yang memanjang mendidih pada 36 &deg;C. Jadi neopentana lebih rendah, dan pernyataan ketiga salah.</li></ol><div class='sh'>Pernyataan yang keliru dan sebabnya</div><p>Baris ketiga menjebak siswa yang menghafal &ldquo;makin bercabang makin stabil&rdquo; lalu menyamakan stabil dengan titik didih tinggi. Percabangan memang menaikkan kestabilan termodinamika (lihat nomor 9), tetapi justru menurunkan titik didih.</p><div class='sh'>Bawa pulang</div><p>Dua efek berbeda lahir dari sebab yang sama. Simpan keduanya sebagai pasangan: percabangan &rarr; titik didih turun, tetapi kestabilan naik.</p></div>"
+ },
+ {
+  "no": 9,
+  "kode": "TO26-KIM-KOR-SH-009",
+  "bentuk": "Pilihan Ganda Kompleks - Kategori",
+  "elemen": "Kimia Organik",
+  "sub": "Struktur dan Sifat Hidrokarbon",
+  "komp": "Menganalisis sifat fisik dan kimia senyawa organik berdasarkan strukturnya serta mampu mendeskripsikan manfaatnya dalam kehidupan sehari-hari.",
+  "ind": "Menganalisis senyawa isomer berdasarkan data entalpi pembakaran standar dan reaksi pembakaran. (9)",
+  "stim": "<p>Sebuah perusahaan gas menguji dua isomer C<sub>4</sub>H<sub>10</sub> untuk dijadikan komponen LPG kemasan. Struktur keduanya dan data entalpi pembakaran standar disajikan berikut ini.</p>\n<div class=\"fig\">\n<svg viewBox=\"0 0 420 130\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Struktur n-butana dan 2-metilpropana\">\n<g stroke=\"#0f172a\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<polyline points=\"45,70 85,45 125,70 165,45\"/>\n<polyline points=\"270,72 305,50 340,72\"/>\n<line x1=\"305\" y1=\"50\" x2=\"305\" y2=\"20\"/>\n</g>\n<g font-family=\"system-ui,sans-serif\" font-size=\"12.5\" fill=\"#334155\" text-anchor=\"middle\">\n<text x=\"105\" y=\"108\" font-weight=\"600\">n-butana</text>\n<text x=\"305\" y=\"108\" font-weight=\"600\">2-metilpropana</text>\n</g>\n</svg>\n</div>\n<table><tr><th class=\"l\">Senyawa C<sub>4</sub>H<sub>10</sub></th><th>&Delta;H<sub>c</sub>&deg; (kJ/mol)</th></tr>\n<tr><td class=\"l\">n-butana</td><td>&minus;2878</td></tr>\n<tr><td class=\"l\">2-metilpropana</td><td>&minus;2869</td></tr></table>",
+  "ask": "Tentukan <b>Benar</b> atau <b>Salah</b> pada setiap pernyataan berikut mengenai kedua isomer!",
+  "pernyataan": [
+   "Pembakaran 1 mol n-butana melepaskan kalor yang lebih kecil daripada pembakaran 1 mol 2-metilpropana.",
+   "Secara termodinamika 2-metilpropana lebih stabil dan memiliki tingkat energi lebih rendah daripada n-butana.",
+   "Pembakaran sempurna 1 mol masing-masing isomer menghasilkan 4 mol CO<sub>2</sub> dan 5 mol H<sub>2</sub>O."
+  ],
+  "kunci": [
+   false,
+   true,
+   true
+  ],
+  "level": "C4",
+  "sukar": "Sukar",
+  "skill": "data",
+  "bahas": "<div class='sc'><div class='sh'>Apa yang diminta</div><p>Menafsirkan selisih yang hanya 9 kJ antara dua isomer. Nilainya kecil, tetapi arah selisihnya yang membawa seluruh makna.</p><div class='sh'>Konsep kunci</div><p>Kedua isomer dibakar menjadi produk yang persis sama, yaitu 4 mol CO<sub>2</sub> dan 5 mol H<sub>2</sub>O pada keadaan akhir yang sama pula. Karena garis akhirnya identik, satu-satunya sumber perbedaan kalor yang dilepas adalah perbedaan tingkat energi awal kedua senyawa.</p><div class='sh'>Langkah penyelesaian</div><ol><li>Setarakan reaksinya: C<sub>4</sub>H<sub>10</sub> + 13/2 O<sub>2</sub> &rarr; 4CO<sub>2</sub> + 5H<sub>2</sub>O, dan ini berlaku untuk kedua isomer. Pernyataan ketiga benar.</li><li>Bayangkan diagram tingkat energi. Produk berada di dasar yang sama untuk keduanya. n-butana melepas 2878 kJ, berarti ia berangkat dari titik 2878 kJ di atas produk. 2-metilpropana melepas 2869 kJ, berarti ia berangkat dari titik yang 9 kJ lebih rendah.</li><li>Tingkat energi lebih rendah berarti lebih stabil, sehingga 2-metilpropana lebih stabil. Pernyataan kedua benar.</li><li>Bandingkan besar kalornya: 2878 kJ lebih besar daripada 2869 kJ, jadi n-butana melepaskan kalor lebih besar. Pernyataan pertama salah.</li></ol><div class='sh'>Pernyataan yang keliru dan sebabnya</div><p>Sumber kebingungannya adalah tanda negatif. Secara matematis &minus;2878 memang &ldquo;lebih kecil&rdquo; daripada &minus;2869, tetapi kalor yang dilepas justru lebih besar. Pisahkan dua bahasa ini: nilai &Delta;H yang bertanda, dan besar kalor yang mutlak.</p><div class='sh'>Bawa pulang</div><p>Aturan praktis untuk seluruh deret isomer alkana: makin bercabang, makin stabil, dan makin kecil harga mutlak &Delta;H<sub>c</sub>-nya.</p></div>"
+ },
+ {
+  "no": 10,
+  "kode": "TO26-KIM-KAN-LS-010",
+  "bentuk": "Pilihan Ganda",
+  "elemen": "Kimia Analitik",
+  "sub": "Larutan dan Sifatnya",
+  "komp": "Menganalisis sifat larutan berdasarkan teori dan konsep asam basa.",
+  "ind": "Menentukan spesi asam basa berdasarkan teori tertentu. (10)",
+  "stim": "<p>Darah manusia mempertahankan pH pada kisaran 7,35&ndash;7,45 dengan bantuan sistem penyangga karbonat. Ketika tubuh kehilangan terlalu banyak asam, ion bikarbonat bereaksi dengan air menurut persamaan berikut.</p>\n<div class=\"eq\">HCO<sub>3</sub><sup>&minus;</sup>(aq) + H<sub>2</sub>O(l) &nbsp;&#8652;&nbsp; H<sub>2</sub>CO<sub>3</sub>(aq) + OH<sup>&minus;</sup>(aq)</div>",
+  "ask": "Berdasarkan reaksi tersebut dan teori asam basa Br&oslash;nsted&ndash;Lowry, pasangan asam basa konjugasi yang tepat adalah ....",
+  "opsi": [
+   "HCO<sub>3</sub><sup>&minus;</sup> dan H<sub>2</sub>CO<sub>3</sub>",
+   "HCO<sub>3</sub><sup>&minus;</sup> dan H<sub>2</sub>O",
+   "H<sub>2</sub>CO<sub>3</sub> dan OH<sup>&minus;</sup>",
+   "H<sub>2</sub>O dan H<sub>2</sub>CO<sub>3</sub>",
+   "HCO<sub>3</sub><sup>&minus;</sup> dan OH<sup>&minus;</sup>"
+  ],
+  "kunci": 0,
+  "level": "C2",
+  "sukar": "Mudah",
+  "skill": "konsep",
+  "bahas": "<div class='sc'><div class='sh'>Apa yang diminta</div><p>Satu pasangan asam-basa konjugasi, bukan sekadar dua spesi yang tampak saling berhubungan dalam persamaan.</p><div class='sh'>Konsep kunci</div><p>Menurut Br&oslash;nsted&ndash;Lowry, asam mendonorkan ion H<sup>+</sup> dan basa menerimanya. Pasangan konjugasi harus memenuhi dua syarat sekaligus: berbeda tepat satu H<sup>+</sup>, dan berada di ruas persamaan yang berlawanan.</p><div class='sh'>Langkah penyelesaian</div><ol><li>Telusuri perpindahan H<sup>+</sup>: H<sub>2</sub>O melepas satu H<sup>+</sup> lalu menjadi OH<sup>&minus;</sup>, sedangkan HCO<sub>3</sub><sup>&minus;</sup> menerima H<sup>+</sup> lalu menjadi H<sub>2</sub>CO<sub>3</sub>.</li><li>Dari situ terbaca dua pasangan: HCO<sub>3</sub><sup>&minus;</sup> sebagai basa dengan H<sub>2</sub>CO<sub>3</sub> sebagai asam konjugasinya, serta H<sub>2</sub>O sebagai asam dengan OH<sup>&minus;</sup> sebagai basa konjugasinya.</li><li>Cocokkan ke daftar pilihan: yang tersedia adalah HCO<sub>3</sub><sup>&minus;</sup> dan H<sub>2</sub>CO<sub>3</sub>.</li></ol><div class='sh'>Mengapa pilihan lain keliru</div><p>HCO<sub>3</sub><sup>&minus;</sup> dan H<sub>2</sub>O sama-sama berada di ruas kiri sehingga melanggar syarat kedua. Begitu pula H<sub>2</sub>CO<sub>3</sub> dan OH<sup>&minus;</sup> yang sama-sama di ruas kanan. Adapun HCO<sub>3</sub><sup>&minus;</sup> dan OH<sup>&minus;</sup> memang berbeda ruas, tetapi bukan hasil transfer H<sup>+</sup> satu sama lain.</p><div class='sh'>Bawa pulang</div><p>Gunakan uji dua langkah yang cepat: hitung selisih atom H, lalu periksa ruasnya. Bila salah satu gagal, coret pilihan itu tanpa ragu.</p></div>"
+ },
+ {
+  "no": 11,
+  "kode": "TO26-KIM-KAN-KLB-011",
+  "bentuk": "Pilihan Ganda Kompleks - MCMA",
+  "elemen": "Kimia Analitik",
+  "sub": "Kesetimbangan Dalam Larutan Berair",
+  "komp": "Menganalisis pH larutan berdasarkan sifat asam dan basa.",
+  "ind": "Memprediksi perubahan warna larutan asam basa menggunakan indikator tertentu. (11)",
+  "stim": "<p>Seorang siswa menguji lima larutan dengan konsentrasi sama, yaitu 0,1 M, menggunakan indikator <b>fenolftalein</b> yang memiliki trayek pH 8,3&ndash;10,0 dengan perubahan warna dari tidak berwarna menjadi merah muda.</p>\n<div class=\"fig\">\n<svg viewBox=\"0 0 520 160\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Lima tabung reaksi berisi larutan uji\">\n<g font-family=\"system-ui,sans-serif\" text-anchor=\"middle\">\n<g transform=\"translate(30,12)\"><rect x=\"14\" y=\"0\" width=\"42\" height=\"96\" rx=\"20\" fill=\"#f8fafc\" stroke=\"#334155\" stroke-width=\"1.6\"/><path d=\"M16 40 h38 v36 a19 19 0 0 1 -38 0 z\" fill=\"#e2e8f0\"/><text x=\"35\" y=\"120\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">A</text><text x=\"35\" y=\"140\" font-size=\"11\" fill=\"#475569\">HCl</text></g>\n<g transform=\"translate(130,12)\"><rect x=\"14\" y=\"0\" width=\"42\" height=\"96\" rx=\"20\" fill=\"#f8fafc\" stroke=\"#334155\" stroke-width=\"1.6\"/><path d=\"M16 40 h38 v36 a19 19 0 0 1 -38 0 z\" fill=\"#e2e8f0\"/><text x=\"35\" y=\"120\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">B</text><text x=\"35\" y=\"140\" font-size=\"11\" fill=\"#475569\">CH<tspan font-size=\"8\" dy=\"2\">3</tspan><tspan dy=\"-2\">COOH</tspan></text></g>\n<g transform=\"translate(230,12)\"><rect x=\"14\" y=\"0\" width=\"42\" height=\"96\" rx=\"20\" fill=\"#f8fafc\" stroke=\"#334155\" stroke-width=\"1.6\"/><path d=\"M16 40 h38 v36 a19 19 0 0 1 -38 0 z\" fill=\"#e2e8f0\"/><text x=\"35\" y=\"120\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">C</text><text x=\"35\" y=\"140\" font-size=\"11\" fill=\"#475569\">NaCl</text></g>\n<g transform=\"translate(330,12)\"><rect x=\"14\" y=\"0\" width=\"42\" height=\"96\" rx=\"20\" fill=\"#f8fafc\" stroke=\"#334155\" stroke-width=\"1.6\"/><path d=\"M16 40 h38 v36 a19 19 0 0 1 -38 0 z\" fill=\"#e2e8f0\"/><text x=\"35\" y=\"120\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">D</text><text x=\"35\" y=\"140\" font-size=\"11\" fill=\"#475569\">NH<tspan font-size=\"8\" dy=\"2\">3</tspan></text></g>\n<g transform=\"translate(430,12)\"><rect x=\"14\" y=\"0\" width=\"42\" height=\"96\" rx=\"20\" fill=\"#f8fafc\" stroke=\"#334155\" stroke-width=\"1.6\"/><path d=\"M16 40 h38 v36 a19 19 0 0 1 -38 0 z\" fill=\"#e2e8f0\"/><text x=\"35\" y=\"120\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">E</text><text x=\"35\" y=\"140\" font-size=\"11\" fill=\"#475569\">NaOH</text></g>\n</g>\n</svg>\n</div>",
+  "ask": "Pilih <b>semua</b> pernyataan yang benar mengenai hasil pengujian tersebut.",
+  "opsi": [
+   "Larutan A, B, dan C tetap tidak berwarna setelah ditetesi fenolftalein.",
+   "Larutan B berubah menjadi merah muda karena termasuk asam lemah.",
+   "Larutan D dan E berubah menjadi merah muda setelah ditetesi fenolftalein.",
+   "Larutan C tidak mengubah warna fenolftalein karena bersifat netral.",
+   "Jika diuji dengan metil merah (trayek 4,2&ndash;6,3; merah &rarr; kuning), larutan E akan berwarna merah."
+  ],
+  "kunci": [
+   0,
+   2,
+   3
+  ],
+  "level": "C4",
+  "sukar": "Sedang",
+  "skill": "data",
+  "bahas": "<div class='sc'><div class='sh'>Apa yang diminta</div><p>Memperkirakan warna lima larutan sekaligus, lalu menilai lima pernyataan berdasarkan hasilnya. Urutan kerjanya: perkirakan pH dulu, baru tempelkan ke trayek indikator.</p><div class='sh'>Konsep kunci</div><p>Indikator sama sekali tidak &ldquo;mengenali&rdquo; jenis zat; ia hanya merespons pH. Fenolftalein tidak berwarna di bawah pH 8,3 dan merah muda di atas pH 10,0.</p><div class='sh'>Langkah penyelesaian</div><ol><li>Perkirakan pH masing-masing: HCl 0,1 M sebagai asam kuat berada di pH 1; CH<sub>3</sub>COOH 0,1 M sebagai asam lemah sekitar 2,9; NaCl sebagai garam netral di pH 7; NH<sub>3</sub> 0,1 M sebagai basa lemah sekitar 11,1; NaOH 0,1 M di pH 13.</li><li>Tempelkan ke trayek: hanya NH<sub>3</sub> dan NaOH yang melewati pH 10, jadi hanya keduanya berwarna merah muda. Pernyataan ketiga benar.</li><li>Konsekuensinya A, B, dan C tetap tidak berwarna, sehingga pernyataan pertama benar; dan C memang netral, sehingga pernyataan keempat benar.</li><li>CH<sub>3</sub>COOH tetap berada di sisi asam meskipun lemah, jauh di bawah 8,3, sehingga pernyataan kedua salah.</li><li>Metil merah berwarna merah di bawah pH 4,2 dan kuning di atas 6,3. NaOH pada pH 13 berada jauh di atas trayek, jadi warnanya kuning &mdash; pernyataan kelima salah.</li></ol><div class='sh'>Mengapa pilihan lain keliru</div><p>Pernyataan kedua mengeksploitasi kekeliruan yang sangat umum, yaitu menganggap &ldquo;lemah&rdquo; setara dengan &ldquo;netral&rdquo;. Pernyataan kelima menguji apakah pembaca benar-benar memakai trayek atau sekadar mengasosiasikan basa dengan warna merah.</p><div class='sh'>Bawa pulang</div><p>Asam lemah tetap asam. Yang berkurang hanyalah derajat ionisasinya, bukan sifat asamnya. Selalu perkirakan angka pH dulu sebelum menyebut warna.</p></div>"
+ },
+ {
+  "no": 12,
+  "kode": "TO26-KIM-KAN-KLB-012",
+  "bentuk": "Pilihan Ganda",
+  "elemen": "Kimia Analitik",
+  "sub": "Kesetimbangan Dalam Larutan Berair",
+  "komp": "Menerapkan konsep titrasi asam basa untuk menyelesaikan masalah.",
+  "ind": "Menentukan kualitas suatu produk menggunakan konsep titrasi asam basa. (12)",
+  "stim": "<p>Standar mutu cuka makan mensyaratkan kadar asam asetat <b>minimal 4% massa</b>. Untuk menguji sebuah merek cuka, seorang analis mengambil <b>10 mL</b> sampel cuka lalu mengencerkannya dengan akuades sampai volume <b>100 mL</b>. Sebanyak <b>20 mL</b> larutan encer kemudian dititrasi dengan NaOH 0,1 M memakai indikator fenolftalein. Titrasi diulang tiga kali dengan hasil berikut.</p>\n<table><tr><th>Titrasi ke-</th><th>Volume larutan cuka encer (mL)</th><th>Volume NaOH 0,1 M (mL)</th></tr>\n<tr><td>1</td><td>20</td><td>16,2</td></tr>\n<tr><td>2</td><td>20</td><td>16,0</td></tr>\n<tr><td>3</td><td>20</td><td>15,8</td></tr></table>\n<p class=\"hint\">(M<sub>r</sub> CH<sub>3</sub>COOH = 60; massa jenis cuka = 1 g/mL)</p>",
+  "ask": "Pernyataan yang tepat mengenai kadar asam asetat dalam cuka tersebut adalah ....",
+  "opsi": [
+   "Kadarnya 0,48% sehingga tidak memenuhi standar mutu.",
+   "Kadarnya 2,4% sehingga tidak memenuhi standar mutu.",
+   "Kadarnya 4,8% sehingga memenuhi standar mutu.",
+   "Kadarnya 9,6% sehingga memenuhi standar mutu.",
+   "Kadarnya 24% sehingga memenuhi standar mutu."
+  ],
+  "kunci": 2,
+  "level": "C4",
+  "sukar": "Sukar",
+  "skill": "hitung",
+  "bahas": "<div class='sc'><div class='sh'>Apa yang diminta</div><p>Bukan berhenti di mol atau molaritas, melainkan sampai ke persen massa, lalu dibandingkan dengan standar mutu. Ada empat lompatan berturut-turut, dan tiap lompatan punya peluang tergelincir.</p><div class='sh'>Konsep kunci</div><p>Pada titik ekuivalen, mol H<sup>+</sup> sama dengan mol OH<sup>&minus;</sup>. Karena asam asetat dan NaOH sama-sama bervalensi satu, mol asam langsung sama dengan mol basa. Pengenceran mengubah konsentrasi tetapi tidak mengubah jumlah mol yang ada di dalam labu.</p><div class='sh'>Langkah penyelesaian</div><ol><li>Rata-ratakan volume titran: (16,2 + 16,0 + 15,8)/3 = 16,0 mL.</li><li>n NaOH = 0,0160 L &times; 0,1 M = 1,6 &times; 10<sup>&minus;3</sup> mol, yang sama dengan mol asam asetat dalam cuplikan 20 mL.</li><li>Naikkan ke seluruh isi labu 100 mL dengan mengalikan 100/20 = 5, sehingga diperoleh 8 &times; 10<sup>&minus;3</sup> mol. Inilah seluruh asam asetat yang berasal dari 10 mL cuka asli.</li><li>Massa asam asetat = 8 &times; 10<sup>&minus;3</sup> &times; 60 = 0,48 g, sedangkan massa 10 mL cuka = 10 mL &times; 1 g/mL = 10 g.</li><li>Kadar = 0,48/10 &times; 100% = 4,8%. Karena 4,8% melewati batas minimal 4%, produk memenuhi standar.</li></ol><div class='sh'>Mengapa pilihan lain keliru</div><p>Pilihan 0,48% lahir dari menyamakan angka gram dengan angka persen. Pilihan-pilihan yang lebih kecil lahir dari melewatkan faktor pengenceran 5&times;, yaitu berhenti di cuplikan 20 mL tanpa mengembalikannya ke 100 mL.</p><div class='sh'>Bawa pulang</div><p>Pada titrasi berkonteks produk, perhitungan hampir tidak pernah selesai di mol. Sebelum melingkari jawaban, tanyakan sekali lagi: satuan apa yang sebenarnya diminta soal?</p></div>"
+ },
+ {
+  "no": 13,
+  "kode": "TO26-KIM-KAN-LS-013",
+  "bentuk": "Pilihan Ganda Kompleks - Kategori",
+  "elemen": "Kimia Analitik",
+  "sub": "Larutan dan Sifatnya",
+  "komp": "Menganalisis penerapan konsep konsentrasi dan daya hantar listrik larutan.",
+  "ind": "Memprediksi senyawa berdasarkan percobaan daya hantar listrik pada fase lelehan dan larutan. (13)",
+  "stim": "<p>Tiga zat murni berkode X, Y, dan Z diuji daya hantar listriknya dalam dua keadaan: sebagai lelehan dan sebagai larutan dalam air, dengan konsentrasi yang sama. Hasil pengamatan terhadap nyala lampu dan gelembung gas pada elektroda dicatat sebagai berikut.</p>\n<table><tr><th rowspan=\"2\" class=\"l\">Zat</th><th colspan=\"2\">Hasil pengamatan</th></tr>\n<tr><th>Lelehan</th><th>Larutan</th></tr>\n<tr><td class=\"l\">X</td><td>Menyala terang; banyak gelembung</td><td>Menyala terang; banyak gelembung</td></tr>\n<tr><td class=\"l\">Y</td><td>Tidak menyala; tidak ada gelembung</td><td>Menyala terang; banyak gelembung</td></tr>\n<tr><td class=\"l\">Z</td><td>Tidak menyala; tidak ada gelembung</td><td>Menyala redup; sedikit gelembung</td></tr></table>",
+  "ask": "Tentukan <b>Benar</b> atau <b>Salah</b> pada setiap kesimpulan berikut!",
+  "pernyataan": [
+   "Zat Y dapat berupa HCl, yaitu senyawa kovalen polar yang terionisasi sempurna ketika dilarutkan dalam air.",
+   "Zat Z dapat berupa NaCl karena larutannya mampu menghantarkan arus listrik.",
+   "Zat X merupakan senyawa ion karena ion-ionnya sudah bebas bergerak dalam keadaan lelehan."
+  ],
+  "kunci": [
+   true,
+   false,
+   true
+  ],
+  "level": "C4",
+  "sukar": "Sedang",
+  "skill": "data",
+  "bahas": "<div class='sc'><div class='sh'>Apa yang diminta</div><p>Menyimpulkan jenis ikatan dari dua kolom pengamatan. Kedua kolom itu bukan pengulangan &mdash; masing-masing menjawab pertanyaan yang berbeda.</p><div class='sh'>Konsep kunci</div><p>Arus listrik mengalir bila ada ion yang bebas bergerak. Kolom lelehan menjawab pertanyaan &ldquo;apakah zat ini sudah tersusun atas ion sejak awal?&rdquo;, sedangkan kolom larutan menjawab &ldquo;apakah zat ini menghasilkan ion ketika bertemu air, dan seberapa banyak?&rdquo;. Terang atau redupnya lampu menunjukkan banyak sedikitnya ion.</p><div class='sh'>Langkah penyelesaian</div><ol><li>Y tidak menghantar sebagai lelehan, berarti ia molekuler dan bukan ion; tetapi menyala terang dalam air, berarti ia terionisasi hampir sempurna. Ini ciri kovalen polar elektrolit kuat seperti HCl. Pernyataan pertama benar.</li><li>Z tidak menghantar sebagai lelehan dan hanya redup dalam larutan, berarti kovalen polar elektrolit lemah seperti CH<sub>3</sub>COOH. NaCl mustahil menjadi Z karena lelehannya pasti menghantar. Pernyataan kedua salah.</li><li>X menghantar pada kedua keadaan, berarti ion-ionnya sudah ada di dalam kisi padatan dan hanya perlu dibebaskan dengan peleburan. Ini ciri senyawa ion. Pernyataan ketiga benar.</li></ol><div class='sh'>Pernyataan yang keliru dan sebabnya</div><p>Baris kedua hanya menyebut satu fakta yang kebetulan benar (larutannya menghantar) lalu melompat ke kesimpulan. Padahal data lelehannya sudah cukup untuk menggugurkan NaCl sejak awal. Pada soal berbasis tabel, gunakan seluruh baris data, bukan sepotong.</p><div class='sh'>Bawa pulang</div><p>Hafalkan matriks empat kemungkinannya: menghantar di kedua keadaan berarti senyawa ion; hanya dalam larutan dan terang berarti kovalen polar elektrolit kuat; hanya dalam larutan dan redup berarti elektrolit lemah; tidak menghantar keduanya berarti kovalen nonpolar.</p></div>"
+ },
+ {
+  "no": 14,
+  "kode": "TO26-KIM-KAN-LS-014",
+  "bentuk": "Pilihan Ganda Kompleks - Kategori",
+  "elemen": "Kimia Analitik",
+  "sub": "Larutan dan Sifatnya",
+  "komp": "Menganalisis penerapan konsep konsentrasi dan daya hantar listrik larutan.",
+  "ind": "Menyimpulkan kelayakan suatu produk berdasarkan perbandingan komposisinya dengan standar keamanan produk. (14)",
+  "stim": "<p>Sebuah produsen air minum dalam kemasan mengeluarkan produk baru berukuran <b>500 mL</b> per botol. Hasil uji laboratorium terhadap satu botol produk dan batas maksimum yang diizinkan dalam standar mutu air minum disajikan berikut.</p>\n<table><tr><th class=\"l\">Komponen</th><th>Jumlah per botol (500 mL)</th><th>Batas maksimum standar</th></tr>\n<tr><td class=\"l\">Natrium (Na<sup>+</sup>)</td><td>20 mg</td><td>200 mg/L</td></tr>\n<tr><td class=\"l\">Kalsium (Ca<sup>2+</sup>)</td><td>25 mg</td><td>150 mg/L</td></tr>\n<tr><td class=\"l\">Nitrat (NO<sub>3</sub><sup>&minus;</sup>)</td><td>12,5 mg</td><td>20 mg/L</td></tr></table>",
+  "ask": "Tentukan <b>Benar</b> atau <b>Salah</b> pada setiap kesimpulan berikut!",
+  "pernyataan": [
+   "Kadar natrium dalam produk adalah 40 mg/L sehingga masih memenuhi standar.",
+   "Kadar nitrat dalam produk adalah 25 mg/L sehingga melampaui batas maksimum standar.",
+   "Seluruh komponen berada di bawah batas maksimum sehingga produk layak diedarkan."
+  ],
+  "kunci": [
+   true,
+   true,
+   false
+  ],
+  "level": "C5",
+  "sukar": "Sukar",
+  "skill": "data",
+  "bahas": "<div class='sc'><div class='sh'>Apa yang diminta</div><p>Sebuah keputusan: layak atau tidak layak diedarkan. Namun keputusan itu tidak boleh diambil sebelum semua angka berada dalam satuan yang sama. Inilah inti soal literasi data.</p><div class='sh'>Konsep kunci</div><p>Angka pada label dinyatakan per botol 500 mL, sedangkan standar mutu dinyatakan per liter. Membandingkan keduanya secara langsung sama saja dengan membandingkan dua bahasa yang berbeda.</p><div class='sh'>Langkah penyelesaian</div><ol><li>500 mL adalah 0,5 L, sehingga kadar per liter diperoleh dengan mengalikan angka label dengan 2.</li><li>Natrium: 20 mg per botol menjadi 40 mg/L, sementara batasnya 200 mg/L, jadi aman. Pernyataan pertama benar.</li><li>Kalsium: 25 mg per botol menjadi 50 mg/L, batasnya 150 mg/L, jadi aman juga.</li><li>Nitrat: 12,5 mg per botol menjadi 25 mg/L, sedangkan batasnya hanya 20 mg/L, jadi melampaui. Pernyataan kedua benar.</li><li>Karena satu komponen melanggar, kesimpulan bahwa seluruh komponen memenuhi standar gugur. Pernyataan ketiga salah.</li></ol><div class='sh'>Pernyataan yang keliru dan sebabnya</div><p>Dibaca sekilas, angka 12,5 mg tampak jauh di bawah 20 mg/L sehingga produk terkesan aman dengan margin lebar. Perangkap semacam ini justru paling ampuh ketika selisih angkanya terlihat &ldquo;jelas besar&rdquo; sehingga pembaca merasa tidak perlu menghitung.</p><div class='sh'>Bawa pulang</div><p>Sebelum membandingkan dua angka apa pun, tuliskan satuannya berdampingan. Bila berbeda, konversikan dulu. Jangan pernah membandingkan sambil membaca &mdash; itu kebiasaan yang paling banyak memakan nilai di soal berkonteks produk.</p></div>"
+ },
+ {
+  "no": 15,
+  "kode": "TO26-KIM-KAN-KLB-015",
+  "bentuk": "Pilihan Ganda",
+  "elemen": "Kimia Analitik",
+  "sub": "Kesetimbangan Dalam Larutan Berair",
+  "komp": "Menganalisis reaksi kesetimbangan senyawa yang sukar larut dalam air serta penerapannya dalam menyelesaikan masalah.",
+  "ind": "Memprediksi kelarutan garam dengan membandingkan nilai Ksp dan Q. (15)",
+  "stim": "<p>Pengolahan air limbah industri sering memanfaatkan pengendapan untuk memisahkan ion logam. Pada sebuah simulasi, <b>100 mL larutan MgCl<sub>2</sub> 0,002 M</b> dicampurkan dengan <b>100 mL larutan NaOH 0,002 M</b>. Ion Mg<sup>2+</sup> dan OH<sup>&minus;</sup> berpotensi membentuk endapan Mg(OH)<sub>2</sub> yang sukar larut.</p>\n<p class=\"hint\">(K<sub>sp</sub> Mg(OH)<sub>2</sub> = 1,8 &times; 10<sup>&minus;11</sup>)</p>",
+  "ask": "Pernyataan yang tepat mengenai kemungkinan terbentuknya endapan Mg(OH)<sub>2</sub> pada percobaan tersebut adalah ....",
+  "opsi": [
+   "Terbentuk endapan karena Q = 1 &times; 10<sup>&minus;9</sup> lebih besar daripada K<sub>sp</sub>.",
+   "Tidak terbentuk endapan karena Q = 1 &times; 10<sup>&minus;9</sup> lebih kecil daripada K<sub>sp</sub>.",
+   "Terbentuk endapan karena Q = 8 &times; 10<sup>&minus;9</sup> lebih besar daripada K<sub>sp</sub>.",
+   "Larutan tepat jenuh karena Q sama dengan K<sub>sp</sub>.",
+   "Tidak terbentuk endapan karena Q = 2 &times; 10<sup>&minus;12</sup> lebih kecil daripada K<sub>sp</sub>."
+  ],
+  "kunci": 0,
+  "level": "C4",
+  "sukar": "Sukar",
+  "skill": "hitung",
+  "bahas": "<div class='sc'><div class='sh'>Apa yang diminta</div><p>Prediksi terbentuk atau tidaknya endapan. Alat ujinya membandingkan Q dengan K<sub>sp</sub>, tetapi Q harus dihitung pada kondisi <i>setelah</i> pencampuran, bukan sebelumnya.</p><div class='sh'>Konsep kunci</div><p>Q memiliki bentuk rumus yang persis sama dengan K<sub>sp</sub>; bedanya, Q dihitung dari konsentrasi sesaat. Bila Q lebih besar daripada K<sub>sp</sub>, larutan lewat jenuh dan endapan terbentuk. Bila lebih kecil, semuanya larut. Bila sama, larutan tepat jenuh.</p><div class='sh'>Langkah penyelesaian</div><ol><li>Tulis kesetimbangannya: Mg(OH)<sub>2</sub>(s) &#8652; Mg<sup>2+</sup> + 2OH<sup>&minus;</sup>, sehingga K<sub>sp</sub> = [Mg<sup>2+</sup>][OH<sup>&minus;</sup>]<sup>2</sup>.</li><li>Hitung mol sebelum bercampur: Mg<sup>2+</sup> = 0,1 L &times; 0,002 M = 2 &times; 10<sup>&minus;4</sup> mol, dan OH<sup>&minus;</sup> juga 2 &times; 10<sup>&minus;4</sup> mol.</li><li>Volume total menjadi 0,2 L, sehingga [Mg<sup>2+</sup>] = [OH<sup>&minus;</sup>] = 1 &times; 10<sup>&minus;3</sup> M. Inilah langkah yang paling sering dilewatkan.</li><li>Q = (1 &times; 10<sup>&minus;3</sup>)(1 &times; 10<sup>&minus;3</sup>)<sup>2</sup> = 1 &times; 10<sup>&minus;9</sup>.</li><li>Bandingkan: 1 &times; 10<sup>&minus;9</sup> jauh lebih besar daripada 1,8 &times; 10<sup>&minus;11</sup>, sehingga endapan Mg(OH)<sub>2</sub> terbentuk.</li></ol><div class='sh'>Mengapa pilihan lain keliru</div><p>Pilihan dengan Q = 8 &times; 10<sup>&minus;9</sup> adalah hasil bila pengenceran diabaikan dan konsentrasi awal 2 &times; 10<sup>&minus;3</sup> M dipakai langsung. Kesimpulan akhirnya kebetulan tetap &ldquo;mengendap&rdquo;, tetapi angkanya salah &mdash; dan TKA sengaja menempatkan angka di dalam opsi supaya proses berpikirnya ikut teruji, bukan hanya kesimpulannya.</p><div class='sh'>Bawa pulang</div><p>Begitu soal menyebut kata &ldquo;dicampurkan&rdquo;, langkah pertama selalu menghitung volume total lalu mengencerkan semua konsentrasi. Rumus baru boleh disentuh sesudah itu.</p></div>"
+ },
+ {
+  "no": 16,
+  "kode": "TO26-KIM-KAN-LS-016",
+  "bentuk": "Pilihan Ganda Kompleks - MCMA",
+  "elemen": "Kimia Analitik",
+  "sub": "Larutan dan Sifatnya",
+  "komp": "Menganalisis parameter sifat koligatif larutan serta penerapannya dalam kehidupan sehari-hari.",
+  "ind": "Menginterpretasi diagram P-T larutan dan pelarut murni. (16)",
+  "stim": "<p>Diagram fase berikut membandingkan air murni dengan larutan urea dalam air. Garis utuh menyatakan pelarut murni dan garis putus-putus menyatakan larutan. Garis mendatar bertanda 1 atm memotong kedua kurva pada empat titik suhu: T<sub>1</sub>, T<sub>2</sub>, T<sub>3</sub>, dan T<sub>4</sub>.</p>\n<div class=\"fig\">\n<svg viewBox=\"0 0 560 340\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Diagram P-T pelarut murni dan larutan\">\n<g font-family=\"system-ui,sans-serif\" font-size=\"11.5\" fill=\"#475569\">\n<line x1=\"70\" y1=\"30\" x2=\"70\" y2=\"295\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n<line x1=\"70\" y1=\"295\" x2=\"530\" y2=\"295\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n<text x=\"30\" y=\"160\" text-anchor=\"middle\" font-weight=\"600\" fill=\"#0f172a\" transform=\"rotate(-90 30 160)\">Tekanan (P)</text>\n<text x=\"300\" y=\"332\" text-anchor=\"middle\" font-weight=\"600\" fill=\"#0f172a\">Suhu (T)</text>\n<line x1=\"70\" y1=\"130\" x2=\"500\" y2=\"130\" stroke=\"#94a3b8\" stroke-width=\"1.3\" stroke-dasharray=\"6 4\"/>\n<text x=\"510\" y=\"134\" font-size=\"11\" fill=\"#475569\">1 atm</text>\n<path d=\"M95 278 Q 135 252 175 225\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2.2\"/>\n<line x1=\"175\" y1=\"225\" x2=\"163\" y2=\"45\" stroke=\"#1e293b\" stroke-width=\"2.2\"/>\n<path d=\"M175 225 C 250 190 340 120 440 45\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2.2\"/>\n<line x1=\"155\" y1=\"240\" x2=\"140\" y2=\"45\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-dasharray=\"7 4\"/>\n<path d=\"M155 240 C 240 215 350 150 470 60\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-dasharray=\"7 4\"/>\n<circle cx=\"175\" cy=\"225\" r=\"3.4\" fill=\"#1e293b\"/><circle cx=\"155\" cy=\"240\" r=\"3.4\" fill=\"#dc2626\"/>\n<g stroke=\"#94a3b8\" stroke-width=\"1\" stroke-dasharray=\"3 3\">\n<line x1=\"146\" y1=\"130\" x2=\"146\" y2=\"295\"/><line x1=\"169\" y1=\"130\" x2=\"169\" y2=\"295\"/>\n<line x1=\"330\" y1=\"130\" x2=\"330\" y2=\"295\"/><line x1=\"376\" y1=\"130\" x2=\"376\" y2=\"295\"/>\n</g>\n<g font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">\n<text x=\"140\" y=\"312\" text-anchor=\"middle\">T&#8321;</text><text x=\"176\" y=\"312\" text-anchor=\"middle\">T&#8322;</text>\n<text x=\"330\" y=\"312\" text-anchor=\"middle\">T&#8323;</text><text x=\"376\" y=\"312\" text-anchor=\"middle\">T&#8324;</text>\n</g>\n<g fill=\"#64748b\" font-size=\"12\" font-style=\"italic\">\n<text x=\"103\" y=\"120\">PADAT</text><text x=\"250\" y=\"80\">CAIR</text><text x=\"380\" y=\"250\">GAS</text>\n</g>\n<g transform=\"translate(330,20)\" font-size=\"11\">\n<line x1=\"0\" y1=\"0\" x2=\"26\" y2=\"0\" stroke=\"#1e293b\" stroke-width=\"2.2\"/>\n<text x=\"32\" y=\"4\" fill=\"#334155\">pelarut murni</text>\n<line x1=\"0\" y1=\"16\" x2=\"26\" y2=\"16\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-dasharray=\"7 4\"/>\n<text x=\"32\" y=\"20\" fill=\"#334155\">larutan</text>\n</g>\n</g>\n</svg>\n</div>",
+  "ask": "Pilih <b>semua</b> pernyataan yang benar berdasarkan diagram tersebut.",
+  "opsi": [
+   "Pada suhu yang sama, tekanan uap larutan lebih rendah daripada tekanan uap pelarut murni.",
+   "Garis putus-putus pada diagram menggambarkan perilaku pelarut murni.",
+   "Selisih T<sub>2</sub> &minus; T<sub>1</sub> menyatakan penurunan titik beku (&Delta;T<sub>f</sub>) larutan.",
+   "Titik beku larutan lebih tinggi daripada titik beku pelarut murni.",
+   "Selisih T<sub>4</sub> &minus; T<sub>3</sub> menyatakan kenaikan titik didih (&Delta;T<sub>b</sub>) larutan."
+  ],
+  "kunci": [
+   0,
+   2,
+   4
+  ],
+  "level": "C4",
+  "sukar": "Sukar",
+  "skill": "grafik",
+  "bahas": "<div class='sc'><div class='sh'>Apa yang diminta</div><p>Membaca makna geometris dari dua kurva. Tidak ada satu pun angka yang perlu dihitung; seluruh nilai soal ini terletak pada penafsiran.</p><div class='sh'>Konsep kunci</div><p>Semua sifat koligatif berakar pada satu sebab tunggal: zat terlarut yang tidak mudah menguap menurunkan tekanan uap pelarut. Kurva penguapan larutan karenanya bergeser ke bawah, dan seluruh akibat lainnya mengikuti dari sana.</p><div class='sh'>Langkah penyelesaian</div><ol><li>Kenali garis mendatar 1 atm sebagai garis pengukuran. Titik beku dan titik didih normal selalu dibaca pada garis inilah.</li><li>Empat perpotongan terbaca berurutan dari kiri: T<sub>1</sub> dan T<sub>2</sub> pada kurva peleburan, lalu T<sub>3</sub> dan T<sub>4</sub> pada kurva penguapan.</li><li>Karena kurva penguapan larutan berada lebih rendah, ia baru mencapai 1 atm pada suhu yang lebih tinggi. Titik didih larutan (T<sub>4</sub>) berada di kanan titik didih pelarut (T<sub>3</sub>), sehingga T<sub>4</sub> &minus; T<sub>3</sub> = &Delta;T<sub>b</sub>. Pernyataan kelima benar.</li><li>Kurva peleburan larutan bergeser ke kiri, sehingga titik beku larutan (T<sub>1</sub>) lebih rendah daripada titik beku pelarut (T<sub>2</sub>), dan T<sub>2</sub> &minus; T<sub>1</sub> = &Delta;T<sub>f</sub>. Pernyataan ketiga benar sekaligus menggugurkan pernyataan keempat.</li><li>Pada setiap suhu, kurva putus-putus selalu berada di bawah kurva utuh, artinya tekanan uap larutan lebih rendah. Pernyataan pertama benar. Legenda menegaskan garis putus-putus adalah larutan, sehingga pernyataan kedua salah.</li></ol><div class='sh'>Mengapa pilihan lain keliru</div><p>Pernyataan keempat menguji apakah pembaca benar-benar melihat posisi T<sub>1</sub> di sebelah kiri T<sub>2</sub>, atau sekadar mengira-ngira. Pernyataan kedua menguji apakah legenda dibaca &mdash; bagian yang paling sering dilewati di bawah tekanan waktu.</p><div class='sh'>Bawa pulang</div><p>Hafalkan satu kalimat, dan sisanya bisa diturunkan sendiri: larutan lebih sulit menguap dan lebih sulit membeku. Dari kalimat itu, titik didih naik, titik beku turun, dan tekanan uap turun.</p></div>"
+ },
+ {
+  "no": 17,
+  "kode": "TO26-KIM-KAN-LS-017",
+  "bentuk": "Pilihan Ganda Kompleks - MCMA",
+  "elemen": "Kimia Analitik",
+  "sub": "Larutan dan Sifatnya",
+  "komp": "Menganalisis parameter sifat koligatif larutan serta penerapannya dalam kehidupan sehari-hari.",
+  "ind": "Menjelaskan fenomena menggunakan konsep sifat koligatif larutan. (17)",
+  "stim": "<p>Pedagang es putar tradisional memutar adonan santan di dalam tabung logam yang dikelilingi campuran es batu dan garam dapur (NaCl). Tanpa penambahan garam, adonan tidak pernah membeku meskipun sudah diputar lama.</p>\n<p>Seorang pedagang lain mencoba mengganti garam dapur dengan kalsium klorida (CaCl<sub>2</sub>) pada molalitas yang sama.</p>",
+  "ask": "Pilih <b>semua</b> pernyataan yang benar untuk menjelaskan fenomena tersebut.",
+  "opsi": [
+   "Larutan garam memiliki tekanan uap lebih tinggi daripada air murni pada suhu yang sama.",
+   "Besarnya penurunan titik beku bergantung pada jumlah partikel zat terlarut, bukan pada jenis partikelnya.",
+   "Penambahan garam menurunkan titik beku campuran sehingga suhu campuran es dapat turun di bawah 0 &deg;C.",
+   "Penambahan garam menaikkan titik beku es sehingga adonan lebih cepat membeku.",
+   "Pada molalitas yang sama, CaCl<sub>2</sub> memberikan penurunan titik beku lebih besar daripada NaCl karena menghasilkan lebih banyak partikel ion."
+  ],
+  "kunci": [
+   1,
+   2,
+   4
+  ],
+  "level": "C3",
+  "sukar": "Mudah",
+  "skill": "konsep",
+  "bahas": "<div class='sc'><div class='sh'>Apa yang diminta</div><p>Menjelaskan mengapa garam diperlukan, lalu membandingkan dua jenis garam. Ada dua lapis pertanyaan yang dikemas dalam satu konteks sehari-hari.</p><div class='sh'>Konsep kunci</div><p>&Delta;T<sub>f</sub> = K<sub>f</sub> &times; m &times; i. Faktor i (van&rsquo;t Hoff) menghitung berapa partikel yang dihasilkan setiap satuan rumus ketika larut dalam air.</p><div class='sh'>Langkah penyelesaian</div><ol><li>Es murni tidak pernah lebih dingin daripada 0 &deg;C, sedangkan adonan santan baru membeku di bawah suhu itu. Maka diperlukan zat yang menurunkan titik beku campuran. Pernyataan ketiga benar.</li><li>Bandingkan faktor i: NaCl terurai menjadi Na<sup>+</sup> dan Cl<sup>&minus;</sup>, yaitu 2 partikel; CaCl<sub>2</sub> terurai menjadi Ca<sup>2+</sup> dan 2Cl<sup>&minus;</sup>, yaitu 3 partikel. Pada molalitas yang sama, CaCl<sub>2</sub> memberi penurunan 1,5 kali lebih besar. Pernyataan kelima benar.</li><li>Definisi sifat koligatif memang menyatakan ketergantungan pada jumlah partikel, bukan pada identitasnya. Pernyataan kedua benar.</li><li>Larutan justru bertekanan uap lebih rendah daripada pelarut murni, sehingga pernyataan pertama salah. Garam menurunkan dan bukan menaikkan titik beku, sehingga pernyataan keempat juga salah.</li></ol><div class='sh'>Mengapa pilihan lain keliru</div><p>Pernyataan keempat sengaja dibuat terdengar masuk akal karena hasil akhirnya memang &ldquo;adonan membeku&rdquo;. Yang salah adalah mekanismenya. Pada soal penjelasan fenomena, kesimpulan yang benar dengan alasan yang keliru tetap dinilai salah.</p><div class='sh'>Bawa pulang</div><p>Setiap kali soal membandingkan dua zat pada konsentrasi yang sama, pertanyaan sesungguhnya hampir selalu tentang jumlah partikel. Hitung faktor i lebih dulu, baru menilai pernyataan.</p></div>"
+ },
+ {
+  "no": 18,
+  "kode": "TO26-KIM-KAN-LS-018",
+  "bentuk": "Pilihan Ganda",
+  "elemen": "Kimia Analitik",
+  "sub": "Larutan dan Sifatnya",
+  "komp": "Menganalisis parameter sifat koligatif larutan serta penerapannya dalam kehidupan sehari-hari.",
+  "ind": "Menentukan tekanan osmotik berdasarkan parameter yang diberikan. (18)",
+  "stim": "<p>Cairan dialisis pada pasien gagal ginjal harus memiliki tekanan osmotik yang terkendali agar perpindahan air melalui membran berlangsung sesuai kebutuhan. Sebuah rumah sakit menyiapkan cairan dialisis yang mengandung <b>18,0 gram glukosa</b> (M<sub>r</sub> = 180) dan <b>5,85 gram NaCl</b> (M<sub>r</sub> = 58,5) dalam <b>1 liter</b> larutan, diukur pada suhu 27 &deg;C.</p>\n<p class=\"hint\">(R = 0,082 L&middot;atm&middot;mol<sup>&minus;1</sup>&middot;K<sup>&minus;1</sup>; NaCl terionisasi sempurna)</p>",
+  "ask": "Tekanan osmotik total larutan tersebut adalah ....",
+  "opsi": [
+   "2,46 atm",
+   "4,92 atm",
+   "7,38 atm",
+   "9,84 atm",
+   "12,30 atm"
+  ],
+  "kunci": 2,
+  "level": "C3",
+  "sukar": "Sedang",
+  "skill": "hitung",
+  "bahas": "<div class='sc'><div class='sh'>Apa yang diminta</div><p>Tekanan osmotik total dari larutan yang mengandung dua zat terlarut sekaligus. Ada dua hal yang mudah terlewat di sini: sifat penjumlahan dan faktor van&rsquo;t Hoff.</p><div class='sh'>Konsep kunci</div><p>&pi; = M R T i. Tekanan osmotik ditentukan oleh konsentrasi partikel total dalam larutan, dan sumbangan setiap zat terlarut bersifat menjumlah karena masing-masing menghasilkan partikelnya sendiri.</p><div class='sh'>Langkah penyelesaian</div><ol><li>Glukosa: n = 18,0/180 = 0,1 mol dalam 1 liter, sehingga 0,1 M. Sebagai nonelektrolit, i = 1, jadi sumbangan partikelnya 0,1 M.</li><li>NaCl: n = 5,85/58,5 = 0,1 mol, sehingga 0,1 M. Sebagai elektrolit kuat, i = 2, jadi sumbangan partikelnya 0,2 M.</li><li>Konsentrasi partikel total = 0,1 + 0,2 = 0,3 M.</li><li>Suhu 27 &deg;C setara 300 K, sehingga &pi; = 0,3 &times; 0,082 &times; 300 = 7,38 atm.</li></ol><div class='sh'>Mengapa pilihan lain keliru</div><p>Angka 4,92 atm adalah hasil bila faktor i pada NaCl terlupakan sehingga total partikel hanya terhitung 0,2 M. Angka 9,84 atm muncul bila glukosa keliru dianggap ikut terionisasi menjadi dua partikel. Angka 2,46 atm muncul bila hanya salah satu zat yang dihitung.</p><div class='sh'>Bawa pulang</div><p>Ingat baik-baik pembagian satuannya: tekanan osmotik memakai molaritas (mol per liter larutan), sedangkan kenaikan titik didih dan penurunan titik beku memakai molalitas (mol per kilogram pelarut). Tertukar di titik ini adalah salah satu kebocoran nilai paling sering pada bab koligatif.</p></div>"
+ },
+ {
+  "no": 19,
+  "kode": "TO26-KIM-KAN-LS-019",
+  "bentuk": "Pilihan Ganda Kompleks - Kategori",
+  "elemen": "Kimia Analitik",
+  "sub": "Larutan dan Sifatnya",
+  "komp": "Menganalisis parameter sifat koligatif larutan serta penerapannya dalam kehidupan sehari-hari.",
+  "ind": "Menganalisis kelayakan/kesesuaian suatu formulasi dengan kondisi yang diinginkan. (19)",
+  "stim": "<p>Radiator kendaraan yang beroperasi di daerah pegunungan memerlukan cairan pendingin yang tidak membeku pada malam hari sekaligus tidak mudah mendidih saat mesin panas. Sebuah bengkel meracik cairan pendingin dengan melarutkan <b>620 gram etilen glikol</b> (C<sub>2</sub>H<sub>6</sub>O<sub>2</sub>, M<sub>r</sub> = 62) ke dalam <b>2 kilogram air</b>.</p>\n<p>Kendaraan tersebut akan dioperasikan di daerah yang suhu terendahnya mencapai <b>&minus;15 &deg;C</b>.</p>\n<p class=\"hint\">(K<sub>f</sub> air = 1,86 &deg;C/molal; K<sub>b</sub> air = 0,52 &deg;C/molal)</p>",
+  "ask": "Tentukan <b>Benar</b> atau <b>Salah</b> pada setiap pernyataan berikut mengenai formulasi tersebut!",
+  "pernyataan": [
+   "Formulasi tersebut aman digunakan di daerah dengan suhu terendah &minus;15 &deg;C.",
+   "Titik beku cairan pendingin hasil racikan tersebut adalah &minus;9,3 &deg;C.",
+   "Cairan pendingin tersebut mendidih pada suhu 102,6 &deg;C sehingga lebih tahan terhadap panas mesin dibandingkan air murni."
+  ],
+  "kunci": [
+   false,
+   true,
+   true
+  ],
+  "level": "C5",
+  "sukar": "Sukar",
+  "skill": "hitung",
+  "bahas": "<div class='sc'><div class='sh'>Apa yang diminta</div><p>Menghitung dua besaran koligatif sekaligus, lalu memakainya untuk mengambil keputusan lapangan. Nomor ini menguji keterampilan hitung dan penalaran dalam satu paket.</p><div class='sh'>Konsep kunci</div><p>&Delta;T<sub>f</sub> = K<sub>f</sub> &times; m dan &Delta;T<sub>b</sub> = K<sub>b</sub> &times; m, dengan m adalah mol zat terlarut per kilogram pelarut. Etilen glikol bersifat nonelektrolit, sehingga i = 1 dan tidak perlu dikalikan apa pun.</p><div class='sh'>Langkah penyelesaian</div><ol><li>n etilen glikol = 620/62 = 10 mol, dan massa pelarut 2 kg, sehingga molalitas m = 10/2 = 5 molal.</li><li>&Delta;T<sub>f</sub> = 1,86 &times; 5 = 9,3 &deg;C, sehingga titik beku larutan = 0 &minus; 9,3 = &minus;9,3 &deg;C. Pernyataan kedua benar.</li><li>&Delta;T<sub>b</sub> = 0,52 &times; 5 = 2,6 &deg;C, sehingga titik didih larutan = 100 + 2,6 = 102,6 &deg;C, lebih tahan panas daripada air murni. Pernyataan ketiga benar.</li><li>Ambil keputusan: daerah tujuan mencapai &minus;15 &deg;C, sementara cairan sudah membeku pada &minus;9,3 &deg;C. Karena &minus;9,3 lebih hangat daripada &minus;15, cairan akan membeku sebelum suhu terendah tercapai. Pernyataan pertama salah.</li></ol><div class='sh'>Pernyataan yang keliru dan sebabnya</div><p>Sumber kesalahannya adalah membandingkan dua bilangan negatif. Bantu diri dengan garis bilangan: &minus;15 terletak di kiri &minus;9,3, artinya lebih dingin. Perlindungan baru memadai bila titik beku larutan berada di kiri suhu lingkungan, bukan di kanannya.</p><div class='sh'>Bawa pulang</div><p>Setelah memperoleh angka, kembalilah ke pertanyaan aslinya. Banyak siswa menghitung &minus;9,3 &deg;C dengan tepat lalu tetap menjawab &ldquo;aman&rdquo; karena lupa melakukan langkah pembandingan terakhir.</p></div>"
+ },
+ {
+  "no": 20,
+  "kode": "TO26-KIM-KFS-DN-020",
+  "bentuk": "Pilihan Ganda",
+  "elemen": "Kimia Fisik",
+  "sub": "Dinamika",
+  "komp": "Menganalisis konsep laju dalam suatu reaksi serta faktor-faktor yang dapat mempengaruhinya.",
+  "ind": "Menentukan produk atau reaktan suatu reaksi berdasarkan grafik laju reaksi. (20)",
+  "stim": "<p>Sebuah reaksi gas dipantau dengan mengukur konsentrasi tiga zat, yaitu X, Y, dan Z, setiap selang waktu tertentu. Hasil pemantauan disajikan pada grafik berikut.</p>\n<div class=\"fig\">\n<svg viewBox=\"0 0 540 320\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Grafik konsentrasi zat X, Y, Z terhadap waktu\">\n<g font-family=\"system-ui,sans-serif\" font-size=\"11.5\" fill=\"#475569\">\n<g stroke=\"#e2e8f0\" stroke-width=\"1\">\n<line x1=\"70\" y1=\"50\" x2=\"500\" y2=\"50\"/><line x1=\"70\" y1=\"94\" x2=\"500\" y2=\"94\"/>\n<line x1=\"70\" y1=\"138\" x2=\"500\" y2=\"138\"/><line x1=\"70\" y1=\"182\" x2=\"500\" y2=\"182\"/>\n<line x1=\"70\" y1=\"226\" x2=\"500\" y2=\"226\"/>\n</g>\n<line x1=\"70\" y1=\"40\" x2=\"70\" y2=\"270\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n<line x1=\"70\" y1=\"270\" x2=\"500\" y2=\"270\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n<text x=\"62\" y=\"54\" text-anchor=\"end\">1,0</text><text x=\"62\" y=\"98\" text-anchor=\"end\">0,8</text>\n<text x=\"62\" y=\"142\" text-anchor=\"end\">0,6</text><text x=\"62\" y=\"186\" text-anchor=\"end\">0,4</text>\n<text x=\"62\" y=\"230\" text-anchor=\"end\">0,2</text><text x=\"62\" y=\"274\" text-anchor=\"end\">0</text>\n<text x=\"24\" y=\"155\" text-anchor=\"middle\" font-weight=\"600\" fill=\"#0f172a\" transform=\"rotate(-90 24 155)\">Konsentrasi (M)</text>\n<text x=\"285\" y=\"300\" text-anchor=\"middle\" font-weight=\"600\" fill=\"#0f172a\">Waktu (detik)</text>\n<path d=\"M70 94 C 170 125 280 138 500 138\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.4\"/>\n<path d=\"M70 72 C 170 150 280 196 500 204\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.4\"/>\n<path d=\"M70 270 C 170 215 280 186 500 182\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2.4\"/>\n<g font-size=\"13\" font-weight=\"700\">\n<text x=\"508\" y=\"142\" fill=\"#2563eb\">X</text><text x=\"508\" y=\"208\" fill=\"#dc2626\">Y</text><text x=\"508\" y=\"186\" fill=\"#059669\">Z</text>\n</g>\n</g>\n</svg>\n</div>",
+  "ask": "Berdasarkan grafik tersebut, persamaan reaksi yang paling sesuai adalah ....",
+  "opsi": [
+   "2X + Y &rarr; 3Z",
+   "X + Y &rarr; Z",
+   "3X + Y &rarr; 2Z",
+   "X + 3Y &rarr; 2Z",
+   "2Z &rarr; X + 3Y"
+  ],
+  "kunci": 3,
+  "level": "C4",
+  "sukar": "Mudah",
+  "skill": "grafik",
+  "bahas": "<div class='sc'><div class='sh'>Apa yang diminta</div><p>Menyusun persamaan reaksi dari sebuah grafik. Grafik ini menyimpan dua lapis informasi sekaligus: siapa reaktan dan siapa produk, serta berapa perbandingan koefisiennya.</p><div class='sh'>Konsep kunci</div><p>Laju perubahan konsentrasi setiap zat sebanding dengan koefisiennya dalam persamaan reaksi. Karena itu, perbandingan besar perubahan konsentrasi dalam selang waktu yang sama langsung memberikan perbandingan koefisien.</p><div class='sh'>Langkah penyelesaian</div><ol><li>Tentukan peran masing-masing: X dan Y menurun sehingga keduanya reaktan, sedangkan Z naik mulai dari nol sehingga Z produk.</li><li>Baca besar perubahannya pada sumbu tegak: X dari 0,8 turun ke 0,6 sehingga &Delta; = 0,2; Y dari 0,9 turun ke 0,3 sehingga &Delta; = 0,6; Z dari 0 naik ke 0,4 sehingga &Delta; = 0,4.</li><li>Sederhanakan perbandingannya: 0,2 : 0,6 : 0,4 = 1 : 3 : 2.</li><li>Susun persamaannya: X + 3Y &rarr; 2Z.</li></ol><div class='sh'>Mengapa pilihan lain keliru</div><p>Pilihan 3X + Y &rarr; 2Z membalik peran X dan Y, dan itu terjadi bila yang dibaca adalah tinggi awal kurva (X di 0,8, Y di 0,9) alih-alih besar perubahannya. Pilihan 2Z &rarr; X + 3Y membalik arah reaksi, padahal Z jelas terbentuk dari nol dan bukan terurai.</p><div class='sh'>Bawa pulang</div><p>Pada grafik laju reaksi, yang bermakna adalah selisih, bukan ketinggian kurva. Biasakan menandai nilai awal dan nilai akhir di kertas coretan sebelum menyimpulkan apa pun.</p></div>"
+ },
+ {
+  "no": 21,
+  "kode": "TO26-KIM-KFS-EK-021",
+  "bentuk": "Pilihan Ganda Kompleks - MCMA",
+  "elemen": "Kimia Fisik",
+  "sub": "Elektrokimia",
+  "komp": "Menganalisis sel elektrokimia serta penerapannya dalam kehidupan sehari-hari.",
+  "ind": "Menentukan hidrokarbon yang memenuhi spesifikasi tertentu berdasarkan parameter yang diberikan. (21)",
+  "stim": "<p>Bilangan oktan menyatakan ketahanan bahan bakar terhadap ketukan (<i>knocking</i>) pada mesin. Skala ini didefinisikan dengan menetapkan n-heptana bernilai 0 dan 2,2,4-trimetilpentana (isooktana) bernilai 100, sehingga bilangan oktan suatu campuran menyatakan persentase isooktana di dalamnya.</p>\n<p>Sebuah SPBU akan meluncurkan produk bensin dengan spesifikasi <b>bilangan oktan minimal 90</b>. Data beberapa hidrokarbon murni disajikan berikut.</p>\n<table><tr><th class=\"l\">Senyawa</th><th>Rumus molekul</th><th>Bilangan oktan</th></tr>\n<tr><td class=\"l\">n-heptana</td><td>C<sub>7</sub>H<sub>16</sub></td><td>0</td></tr>\n<tr><td class=\"l\">n-oktana</td><td>C<sub>8</sub>H<sub>18</sub></td><td>&minus;20</td></tr>\n<tr><td class=\"l\">2-metilheptana</td><td>C<sub>8</sub>H<sub>18</sub></td><td>23</td></tr>\n<tr><td class=\"l\">2,2,4-trimetilpentana</td><td>C<sub>8</sub>H<sub>18</sub></td><td>100</td></tr></table>",
+  "ask": "Pilih <b>semua</b> pernyataan yang benar terkait spesifikasi bahan bakar tersebut.",
+  "opsi": [
+   "2,2,4-trimetilpentana murni memenuhi spesifikasi bilangan oktan minimal 90.",
+   "Penambahan n-heptana ke dalam bensin merupakan cara yang tepat untuk menaikkan bilangan oktan.",
+   "Bilangan oktan menyatakan jumlah atom karbon yang terkandung dalam molekul bahan bakar.",
+   "Pada jumlah atom karbon yang sama, hidrokarbon berantai bercabang cenderung memiliki bilangan oktan lebih tinggi daripada yang berantai lurus.",
+   "Campuran 90% volume 2,2,4-trimetilpentana dan 10% volume n-heptana memenuhi spesifikasi tersebut."
+  ],
+  "kunci": [
+   0,
+   3,
+   4
+  ],
+  "level": "C4",
+  "sukar": "Sedang",
+  "skill": "data",
+  "bahas": "<div class='sc'><div class='sh'>Apa yang diminta</div><p>Menilai lima pernyataan tentang spesifikasi bahan bakar. Seluruh bahan untuk menjawab sudah tersedia di tabel dan pada kalimat definisi skala di dalam stimulus &mdash; tidak ada yang perlu dihafal dari luar.</p><div class='sh'>Konsep kunci</div><p>Bilangan oktan adalah skala pembanding, bukan hitungan atom. Titik nolnya adalah n-heptana dan titik seratusnya isooktana, sehingga nilai suatu bahan bakar setara dengan persentase isooktana dalam campuran acuan yang berperilaku sama.</p><div class='sh'>Langkah penyelesaian</div><ol><li>Isooktana murni bernilai 100, jelas melewati batas 90. Pernyataan pertama benar.</li><li>n-heptana bernilai 0, sehingga menambahkannya justru menurunkan bilangan oktan. Pernyataan kedua salah.</li><li>Bilangan oktan sama sekali bukan ukuran jumlah atom karbon &mdash; buktinya n-oktana dan isooktana sama-sama berisi 8 atom C tetapi bernilai &minus;20 dan 100. Pernyataan ketiga salah.</li><li>Uji hipotesis percabangan dengan membandingkan tiga senyawa yang rumus molekulnya sama, yaitu C<sub>8</sub>H<sub>18</sub>: n-oktana yang lurus bernilai &minus;20, 2-metilheptana dengan satu cabang bernilai 23, dan 2,2,4-trimetilpentana dengan tiga cabang bernilai 100. Polanya jelas menaik. Pernyataan keempat benar.</li><li>Campuran 90% isooktana dan 10% n-heptana bernilai tepat 90 menurut definisi skalanya sendiri, sehingga memenuhi spesifikasi. Pernyataan kelima benar.</li></ol><div class='sh'>Mengapa pilihan lain keliru</div><p>Pernyataan ketiga memancing asosiasi dari nama &ldquo;oktan&rdquo; dengan &ldquo;oktana&rdquo; yang berjumlah delapan atom C. Tabel di soal sebenarnya sudah menyediakan bukti tandingannya secara langsung, asalkan dibaca sebagai satu kesatuan.</p><div class='sh'>Bawa pulang</div><p>Ketika sebuah tabel memuat beberapa senyawa dengan rumus molekul yang sama, itu undangan terbuka untuk menguji pengaruh struktur. Bandingkan sesama isomer terlebih dahulu, bukan lintas rumus molekul.</p></div>"
+ },
+ {
+  "no": 22,
+  "kode": "TO26-KIM-KFS-DN-022",
+  "bentuk": "Pilihan Ganda Kompleks - MCMA",
+  "elemen": "Kimia Fisik",
+  "sub": "Dinamika",
+  "komp": "Menganalisis konsep/proses kimia yang berkaitan dengan reaksi kesetimbangan.",
+  "ind": "Menyelesaikan masalah menggunakan konsep kesetimbangan kimia pada kondisi tertentu sesuai grafik dan informasi yang diberikan. (22)",
+  "stim": "<p>Pabrik pupuk memproduksi amonia melalui proses Haber&ndash;Bosch dengan reaksi kesetimbangan berikut.</p>\n<div class=\"eq\">N<sub>2</sub>(g) + 3H<sub>2</sub>(g) &nbsp;&#8652;&nbsp; 2NH<sub>3</sub>(g) &nbsp;&nbsp; &Delta;H = &minus;92 kJ</div>\n<p>Operator pabrik memantau persentase NH<sub>3</sub> pada keadaan setimbang terhadap tekanan reaktor pada dua suhu berbeda. Hasilnya disajikan pada grafik berikut.</p>\n<div class=\"fig\">\n<svg viewBox=\"0 0 540 300\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Grafik persentase amonia setimbang terhadap tekanan pada dua suhu\">\n<g font-family=\"system-ui,sans-serif\" font-size=\"11.5\" fill=\"#475569\">\n<g stroke=\"#e2e8f0\" stroke-width=\"1\">\n<line x1=\"75\" y1=\"60\" x2=\"490\" y2=\"60\"/><line x1=\"75\" y1=\"110\" x2=\"490\" y2=\"110\"/>\n<line x1=\"75\" y1=\"160\" x2=\"490\" y2=\"160\"/><line x1=\"75\" y1=\"210\" x2=\"490\" y2=\"210\"/>\n</g>\n<line x1=\"75\" y1=\"45\" x2=\"75\" y2=\"260\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n<line x1=\"75\" y1=\"260\" x2=\"490\" y2=\"260\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n<text x=\"67\" y=\"64\" text-anchor=\"end\">60</text><text x=\"67\" y=\"114\" text-anchor=\"end\">45</text>\n<text x=\"67\" y=\"164\" text-anchor=\"end\">30</text><text x=\"67\" y=\"214\" text-anchor=\"end\">15</text>\n<text x=\"67\" y=\"264\" text-anchor=\"end\">0</text>\n<text x=\"75\" y=\"278\" text-anchor=\"middle\">0</text><text x=\"179\" y=\"278\" text-anchor=\"middle\">100</text>\n<text x=\"283\" y=\"278\" text-anchor=\"middle\">200</text><text x=\"387\" y=\"278\" text-anchor=\"middle\">300</text>\n<text x=\"490\" y=\"278\" text-anchor=\"middle\">400</text>\n<text x=\"285\" y=\"295\" text-anchor=\"middle\" font-weight=\"600\" fill=\"#0f172a\">Tekanan (atm)</text>\n<text x=\"26\" y=\"150\" text-anchor=\"middle\" font-weight=\"600\" fill=\"#0f172a\" transform=\"rotate(-90 26 150)\">NH&#8323; setimbang (%)</text>\n<path d=\"M75 252 C 170 175 300 110 470 78\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.4\"/>\n<path d=\"M75 258 C 170 225 300 185 470 158\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.4\"/>\n<g font-size=\"12\" font-weight=\"700\">\n<text x=\"352\" y=\"86\" fill=\"#2563eb\">T = 400 &deg;C</text><text x=\"352\" y=\"180\" fill=\"#dc2626\">T = 500 &deg;C</text>\n</g>\n</g>\n</svg>\n</div>",
+  "ask": "Pilih <b>semua</b> pernyataan yang benar berdasarkan grafik dan persamaan reaksi tersebut.",
+  "opsi": [
+   "Penambahan katalis akan menggeser kesetimbangan ke arah produk sehingga hasil NH<sub>3</sub> bertambah.",
+   "Menaikkan suhu reaktor akan memperbesar nilai tetapan kesetimbangan K<sub>c</sub> reaksi tersebut.",
+   "Pada tekanan yang sama, persentase NH<sub>3</sub> setimbang pada 400 &deg;C lebih besar daripada pada 500 &deg;C.",
+   "Reaksi pembentukan NH<sub>3</sub> bersifat eksoterm, sehingga penurunan suhu meningkatkan persentase NH<sub>3</sub> pada keadaan setimbang.",
+   "Kenaikan tekanan meningkatkan hasil NH<sub>3</sub> karena jumlah mol gas di ruas produk lebih kecil daripada di ruas reaktan."
+  ],
+  "kunci": [
+   2,
+   3,
+   4
+  ],
+  "level": "C4",
+  "sukar": "Sedang",
+  "skill": "grafik",
+  "bahas": "<div class='sc'><div class='sh'>Apa yang diminta</div><p>Menyatukan tiga sumber informasi sekaligus &mdash; persamaan reaksi, tanda &Delta;H, dan grafik &mdash; menjadi satu simpulan yang konsisten.</p><div class='sh'>Konsep kunci</div><p>Asas Le Chatelier: sistem yang diganggu akan bergeser untuk melawan gangguan itu. Untuk reaksi eksoterm, kalor boleh dibayangkan sebagai salah satu produk, sehingga menurunkan suhu sama dengan mengambil produk dan kesetimbangan bergeser ke kanan.</p><div class='sh'>Langkah penyelesaian</div><ol><li>&Delta;H = &minus;92 kJ menandakan reaksi ke kanan bersifat eksoterm, sehingga menurunkan suhu akan menaikkan hasil NH<sub>3</sub>. Pernyataan keempat benar.</li><li>Hitung jumlah mol gas: ruas kiri 1 + 3 = 4 mol, ruas kanan 2 mol. Kenaikan tekanan menggeser kesetimbangan ke ruas dengan mol gas lebih sedikit, yaitu ke kanan. Pernyataan kelima benar.</li><li>Verifikasi lewat grafik: pada setiap nilai tekanan, kurva 400 &deg;C selalu berada di atas kurva 500 &deg;C. Ini bukti visual bagi butir keempat. Pernyataan ketiga benar.</li><li>Untuk reaksi eksoterm, kenaikan suhu menggeser kesetimbangan ke kiri sehingga nilai K<sub>c</sub> mengecil, bukan membesar. Pernyataan kedua salah.</li><li>Katalis mempercepat reaksi maju dan reaksi balik dalam porsi yang sama, sehingga ia hanya mempersingkat waktu untuk mencapai kesetimbangan tanpa menggeser posisinya. Pernyataan pertama salah.</li></ol><div class='sh'>Mengapa pilihan lain keliru</div><p>Pernyataan pertama adalah miskonsepsi klasik yang bertahan justru karena terdengar menguntungkan bagi industri. Kenyataannya nilai ekonomis katalis terletak pada kecepatan, bukan pada hasil setimbang.</p><div class='sh'>Bawa pulang</div><p>Hanya suhu yang dapat mengubah nilai K. Tekanan, konsentrasi, dan katalis boleh menggeser posisi kesetimbangan atau mempercepat prosesnya, tetapi nilai K tetap tak tersentuh.</p></div>"
+ },
+ {
+  "no": 23,
+  "kode": "TO26-KIM-KFS-DN-023",
+  "bentuk": "Pilihan Ganda Kompleks - MCMA",
+  "elemen": "Kimia Fisik",
+  "sub": "Dinamika",
+  "komp": "Menganalisis konsep/proses kimia yang berkaitan dengan reaksi kesetimbangan.",
+  "ind": "Menentukan arah pergeseran kesetimbangan suatu reaksi pada grafik jika diberikan perlakuan eksternal. (23)",
+  "stim": "<p>Gas nitrogen dioksida yang berwarna coklat kemerahan berada dalam kesetimbangan dengan dinitrogen tetraoksida yang tidak berwarna.</p>\n<div class=\"eq\">2NO<sub>2</sub>(g) &nbsp;&#8652;&nbsp; N<sub>2</sub>O<sub>4</sub>(g) &nbsp;&nbsp; &Delta;H = &minus;57 kJ</div>\n<p>Grafik berikut menunjukkan perubahan konsentrasi kedua gas dalam wadah tertutup bervolume tetap. Pada menit ke-15, volume wadah tiba-tiba diperkecil menjadi setengahnya pada suhu tetap.</p>\n<div class=\"fig\">\n<svg viewBox=\"0 0 540 300\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Grafik konsentrasi NO2 dan N2O4 terhadap waktu\">\n<g font-family=\"system-ui,sans-serif\" font-size=\"11.5\" fill=\"#475569\">\n<g stroke=\"#e2e8f0\" stroke-width=\"1\">\n<line x1=\"72\" y1=\"60\" x2=\"490\" y2=\"60\"/><line x1=\"72\" y1=\"110\" x2=\"490\" y2=\"110\"/>\n<line x1=\"72\" y1=\"160\" x2=\"490\" y2=\"160\"/><line x1=\"72\" y1=\"210\" x2=\"490\" y2=\"210\"/>\n</g>\n<line x1=\"72\" y1=\"45\" x2=\"72\" y2=\"260\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n<line x1=\"72\" y1=\"260\" x2=\"490\" y2=\"260\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n<text x=\"64\" y=\"64\" text-anchor=\"end\">1,0</text><text x=\"64\" y=\"114\" text-anchor=\"end\">0,8</text>\n<text x=\"64\" y=\"164\" text-anchor=\"end\">0,6</text><text x=\"64\" y=\"214\" text-anchor=\"end\">0,4</text>\n<text x=\"64\" y=\"264\" text-anchor=\"end\">0</text>\n<text x=\"72\" y=\"278\" text-anchor=\"middle\">0</text><text x=\"211\" y=\"278\" text-anchor=\"middle\">5</text>\n<text x=\"350\" y=\"278\" text-anchor=\"middle\">10</text><text x=\"450\" y=\"278\" text-anchor=\"middle\">15</text>\n<text x=\"285\" y=\"295\" text-anchor=\"middle\" font-weight=\"600\" fill=\"#0f172a\">Waktu (menit)</text>\n<text x=\"22\" y=\"150\" text-anchor=\"middle\" font-weight=\"600\" fill=\"#0f172a\" transform=\"rotate(-90 22 150)\">Konsentrasi (M)</text>\n<path d=\"M72 110 C 160 175 250 210 350 210 L 490 210\" fill=\"none\" stroke=\"#b45309\" stroke-width=\"2.4\"/>\n<path d=\"M72 260 C 160 245 250 235 350 235 L 490 235\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2.4\"/>\n<line x1=\"350\" y1=\"45\" x2=\"350\" y2=\"260\" stroke=\"#94a3b8\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/>\n<line x1=\"450\" y1=\"45\" x2=\"450\" y2=\"260\" stroke=\"#dc2626\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/>\n<text x=\"344\" y=\"42\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#64748b\">setimbang</text>\n<text x=\"452\" y=\"42\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#dc2626\">volume diperkecil</text>\n<g font-size=\"12\" font-weight=\"700\">\n<text x=\"240\" y=\"200\" fill=\"#b45309\">NO&#8322;</text><text x=\"240\" y=\"252\" fill=\"#0f766e\">N&#8322;O&#8324;</text>\n</g>\n</g>\n</svg>\n</div>",
+  "ask": "Pilih <b>semua</b> pernyataan yang benar mengenai peristiwa pada menit ke-15 tersebut.",
+  "opsi": [
+   "Jika sebaliknya suhu dinaikkan pada volume tetap, kesetimbangan akan bergeser ke arah NO<sub>2</sub>.",
+   "Kesetimbangan bergeser ke arah N<sub>2</sub>O<sub>4</sub> karena jumlah mol gas di ruas kanan lebih kecil.",
+   "Nilai K<sub>c</sub> akan berubah ketika volume wadah diperkecil pada suhu tetap.",
+   "Segera setelah volume diperkecil, warna coklat campuran menjadi lebih pekat, kemudian memudar sampai kesetimbangan baru tercapai.",
+   "Penambahan gas argon pada volume tetap akan menggeser kesetimbangan ke arah N<sub>2</sub>O<sub>4</sub>."
+  ],
+  "kunci": [
+   0,
+   1,
+   3
+  ],
+  "level": "C4",
+  "sukar": "Sedang",
+  "skill": "grafik",
+  "bahas": "<div class='sc'><div class='sh'>Apa yang diminta</div><p>Memprediksi apa yang terlihat mata dan apa yang berubah setelah wadah dikecilkan. Menariknya, jawaban untuk &ldquo;apa yang terlihat&rdquo; tidak sesederhana arah pergeserannya.</p><div class='sh'>Konsep kunci</div><p>Memperkecil volume menaikkan seluruh konsentrasi secara seketika. Baru setelah itu kesetimbangan bergeser ke ruas dengan jumlah mol gas lebih sedikit. Dua peristiwa ini terjadi berurutan, bukan bersamaan.</p><div class='sh'>Langkah penyelesaian</div><ol><li>Reaksi maju bersifat eksoterm (&Delta;H = &minus;57 kJ), sehingga menaikkan suhu menggeser balik ke kiri, ke arah NO<sub>2</sub>. Pernyataan pertama benar.</li><li>Hitung mol gas: ruas kiri 2 mol NO<sub>2</sub>, ruas kanan 1 mol N<sub>2</sub>O<sub>4</sub>. Kompresi menggeser kesetimbangan ke kanan, ke arah N<sub>2</sub>O<sub>4</sub>. Pernyataan kedua benar.</li><li>Nilai K<sub>c</sub> hanya bergantung pada suhu, sehingga kompresi pada suhu tetap tidak mengubahnya. Pernyataan ketiga salah.</li><li>Amati dalam dua tahap. Sesaat setelah kompresi, [NO<sub>2</sub>] melonjak karena ruangnya menyempit, sehingga warna coklat memekat. Setelah itu sebagian NO<sub>2</sub> berubah menjadi N<sub>2</sub>O<sub>4</sub> dan warnanya memudar sampai kesetimbangan baru tercapai. Pernyataan keempat benar. Perlu dicatat, warna akhirnya tetap lebih pekat daripada sebelum kompresi.</li><li>Argon adalah gas mulia yang tidak ikut bereaksi. Pada volume tetap, penambahannya menaikkan tekanan total tetapi tidak mengubah tekanan parsial NO<sub>2</sub> maupun N<sub>2</sub>O<sub>4</sub>, sehingga kesetimbangan tidak bergeser. Pernyataan kelima salah.</li></ol><div class='sh'>Mengapa pilihan lain keliru</div><p>Pernyataan kelima menguji pemahaman bahwa yang menggeser kesetimbangan adalah tekanan parsial pereaksi, bukan tekanan total. Menambahkan gas inert pada volume tetap sama sekali tidak mengubah kerapatan molekul yang bereaksi.</p><div class='sh'>Bawa pulang</div><p>Bedakan &ldquo;sesaat setelah gangguan&rdquo; dari &ldquo;setelah kesetimbangan baru tercapai&rdquo;. Soal berbasis pengamatan makroskopis sangat sering menguji tepat pada celah waktu di antara keduanya.</p></div>"
+ },
+ {
+  "no": 24,
+  "kode": "TO26-KIM-KFS-EK-024",
+  "bentuk": "Pilihan Ganda Kompleks - Kategori",
+  "elemen": "Kimia Fisik",
+  "sub": "Elektrokimia",
+  "komp": "Menganalisis komponen redoks dalam suatu reaksi kimia.",
+  "ind": "Menentukan senyawa yang berperan sebagai reduktor atau oksidator dari suatu reaksi kimia. (24)",
+  "stim": "<p>Aki timbal masih menjadi sumber listrik utama pada kendaraan bermotor karena mampu memberikan arus besar dan dapat diisi ulang. Reaksi keseluruhan saat aki digunakan (proses pengosongan) adalah sebagai berikut.</p>\n<div class=\"eq\">Pb(s) + PbO<sub>2</sub>(s) + 2H<sub>2</sub>SO<sub>4</sub>(aq) &rarr; 2PbSO<sub>4</sub>(s) + 2H<sub>2</sub>O(l)</div>",
+  "ask": "Tentukan <b>Benar</b> atau <b>Salah</b> pada setiap pernyataan berikut!",
+  "pernyataan": [
+   "Pb berperan sebagai reduktor karena mengalami oksidasi dari bilangan oksidasi 0 menjadi +2.",
+   "H<sub>2</sub>SO<sub>4</sub> berperan sebagai oksidator karena mengandung belerang dengan bilangan oksidasi +6.",
+   "PbO<sub>2</sub> berperan sebagai oksidator karena bilangan oksidasi Pb di dalamnya turun dari +4 menjadi +2."
+  ],
+  "kunci": [
+   true,
+   false,
+   true
+  ],
+  "level": "C3",
+  "sukar": "Mudah",
+  "skill": "konsep",
+  "bahas": "<div class='sc'><div class='sh'>Apa yang diminta</div><p>Menetapkan peran tiap zat dalam reaksi redoks. Yang menarik pada reaksi aki, unsur yang sama yaitu timbal muncul dalam dua peran sekaligus.</p><div class='sh'>Konsep kunci</div><p>Oksidator adalah zat yang mengalami reduksi (bilangan oksidasi turun) dan menyebabkan zat lain teroksidasi; reduktor berlaku sebaliknya. Peran ini ditentukan semata-mata oleh perubahan bilangan oksidasi, bukan oleh nama zat atau posisinya dalam persamaan.</p><div class='sh'>Langkah penyelesaian</div><ol><li>Tetapkan bilangan oksidasi timbal di setiap spesi. Pada Pb(s) sebagai unsur bebas nilainya 0. Pada PbO<sub>2</sub>, oksigen bernilai &minus;2 sehingga Pb bernilai +4. Pada PbSO<sub>4</sub>, gugus sulfat bermuatan &minus;2 sehingga Pb bernilai +2.</li><li>Telusuri PbO<sub>2</sub>: dari +4 menjadi +2, artinya turun dan mengalami reduksi. Maka PbO<sub>2</sub> adalah oksidator. Pernyataan ketiga benar.</li><li>Telusuri Pb: dari 0 menjadi +2, artinya naik dan mengalami oksidasi. Maka Pb adalah reduktor. Pernyataan pertama benar.</li><li>Periksa H<sub>2</sub>SO<sub>4</sub>: belerang bernilai +6 pada H<sub>2</sub>SO<sub>4</sub> dan tetap +6 pada PbSO<sub>4</sub>. Tidak ada perubahan, sehingga H<sub>2</sub>SO<sub>4</sub> tidak terlibat redoks dan hanya menyediakan ion sulfat. Pernyataan kedua salah.</li></ol><div class='sh'>Pernyataan yang keliru dan sebabnya</div><p>Baris kedua memanfaatkan kesan bahwa asam sulfat pekat &ldquo;terkenal sebagai oksidator kuat&rdquo;. Reputasi sebuah zat tidak menentukan perannya dalam reaksi tertentu &mdash; hanya perubahan bilangan oksidasi yang menentukan.</p><div class='sh'>Bawa pulang</div><p>Selalu tuliskan bilangan oksidasi sebelum dan sesudah, lalu bandingkan. Peristiwa dua spesi dari unsur yang sama bertemu di bilangan oksidasi pertengahan seperti ini disebut konproporsionasi, dan aki timbal adalah contohnya yang paling terkenal.</p></div>"
+ },
+ {
+  "no": 25,
+  "kode": "TO26-KIM-KFS-EK-025",
+  "bentuk": "Pilihan Ganda Kompleks - MCMA",
+  "elemen": "Kimia Fisik",
+  "sub": "Elektrokimia",
+  "komp": "Menganalisis sel elektrokimia serta penerapannya dalam kehidupan sehari-hari.",
+  "ind": "Menganalisis fenomena makroskopis suatu skema reaksi elektrolisis larutan senyawa logam. (25)",
+  "stim": "<p>Industri pelapisan logam memanfaatkan elektrolisis untuk memurnikan dan melapisi permukaan. Skema berikut menggambarkan elektrolisis larutan tembaga(II) sulfat menggunakan dua elektroda karbon yang bersifat inert.</p>\n<div class=\"fig\">\n<svg viewBox=\"0 0 480 290\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Skema sel elektrolisis larutan tembaga(II) sulfat dengan elektroda karbon\">\n<g font-family=\"system-ui,sans-serif\" font-size=\"12\" fill=\"#334155\">\n<line x1=\"215\" y1=\"26\" x2=\"215\" y2=\"58\" stroke=\"#334155\" stroke-width=\"2.4\"/>\n<line x1=\"265\" y1=\"34\" x2=\"265\" y2=\"50\" stroke=\"#334155\" stroke-width=\"2.4\"/>\n<line x1=\"195\" y1=\"42\" x2=\"215\" y2=\"42\" stroke=\"#334155\" stroke-width=\"2\"/>\n<line x1=\"265\" y1=\"42\" x2=\"285\" y2=\"42\" stroke=\"#334155\" stroke-width=\"2\"/>\n<text x=\"205\" y=\"22\" text-anchor=\"middle\" font-weight=\"700\">&minus;</text>\n<text x=\"277\" y=\"22\" text-anchor=\"middle\" font-weight=\"700\">+</text>\n<polyline points=\"195,42 140,42 140,96\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2\"/>\n<polyline points=\"285,42 340,42 340,96\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2\"/>\n<path d=\"M78 108 h324 v112 a26 26 0 0 1 -26 26 h-272 a26 26 0 0 1 -26 -26 z\" fill=\"#dbeafe\" stroke=\"#475569\" stroke-width=\"2\"/>\n<path d=\"M78 100 h324\" stroke=\"#475569\" stroke-width=\"2\" fill=\"none\"/>\n<rect x=\"130\" y=\"96\" width=\"20\" height=\"112\" rx=\"3\" fill=\"#334155\"/>\n<rect x=\"330\" y=\"96\" width=\"20\" height=\"112\" rx=\"3\" fill=\"#334155\"/>\n<rect x=\"128\" y=\"180\" width=\"24\" height=\"30\" rx=\"2\" fill=\"#b45309\"/>\n<g fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1.6\">\n<circle cx=\"356\" cy=\"196\" r=\"5\"/><circle cx=\"366\" cy=\"172\" r=\"4\"/><circle cx=\"354\" cy=\"150\" r=\"5.5\"/>\n<circle cx=\"366\" cy=\"128\" r=\"4\"/><circle cx=\"356\" cy=\"112\" r=\"4.5\"/>\n</g>\n<text x=\"140\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0f172a\">Katoda (&minus;)</text>\n<text x=\"340\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0f172a\">Anoda (+)</text>\n<text x=\"240\" y=\"150\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#1e3a8a\">Larutan CuSO&#8324; 0,5 M</text>\n<text x=\"240\" y=\"170\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e40af\">(berwarna biru)</text>\n<text x=\"240\" y=\"278\" text-anchor=\"middle\" font-size=\"11\" fill=\"#64748b\">Kedua elektroda terbuat dari karbon (inert)</text>\n</g>\n</svg>\n</div>",
+  "ask": "Pilih <b>semua</b> pernyataan yang benar mengenai fenomena makroskopis pada sel elektrolisis tersebut.",
+  "opsi": [
+   "Pada katoda terbentuk gas hidrogen karena air lebih mudah tereduksi daripada ion Cu<sup>2+</sup>.",
+   "Pada anoda muncul gelembung gas oksigen.",
+   "Larutan di sekitar anoda menjadi makin asam seiring berjalannya elektrolisis.",
+   "Pada katoda terbentuk endapan logam tembaga berwarna merah bata.",
+   "Warna biru larutan menjadi makin pekat seiring berjalannya elektrolisis."
+  ],
+  "kunci": [
+   1,
+   2,
+   3
+  ],
+  "level": "C4",
+  "sukar": "Sedang",
+  "skill": "konsep",
+  "bahas": "<div class='sc'><div class='sh'>Apa yang diminta</div><p>Memprediksi apa yang benar-benar tampak oleh mata pada kedua elektroda. Setiap pengamatan harus bisa dilacak balik ke satu setengah-reaksi tertentu, bukan ditebak dari kesan umum.</p><div class='sh'>Konsep kunci</div><p>Pada elektrolisis larutan, air selalu ikut bersaing. Di katoda, yang tereduksi adalah spesi dengan potensial reduksi lebih besar. Di anoda dengan elektroda inert, sisa asam beroksigen seperti SO<sub>4</sub><sup>2&minus;</sup> terlalu sukar dioksidasi sehingga airlah yang teroksidasi.</p><div class='sh'>Langkah penyelesaian</div><ol><li>Katoda: bandingkan Cu<sup>2+</sup> (E&deg; = +0,34 V) dengan air. Cu<sup>2+</sup> menang, sehingga Cu<sup>2+</sup> + 2e<sup>&minus;</sup> &rarr; Cu. Yang terlihat adalah lapisan logam merah bata menempel pada elektroda. Pernyataan keempat benar, dan pernyataan pertama gugur.</li><li>Anoda: belerang pada SO<sub>4</sub><sup>2&minus;</sup> sudah berada di bilangan oksidasi tertinggi sehingga sukar dioksidasi. Yang teroksidasi adalah air: 2H<sub>2</sub>O &rarr; O<sub>2</sub> + 4H<sup>+</sup> + 4e<sup>&minus;</sup>. Yang terlihat adalah gelembung gas. Pernyataan kedua benar.</li><li>Reaksi anoda itu melepaskan ion H<sup>+</sup>, sehingga larutan di sekitarnya makin asam. Pernyataan ketiga benar. Inilah contoh khas fenomena makroskopis yang tidak kasat mata tetapi terukur dengan pH meter.</li><li>Karena ion Cu<sup>2+</sup> terus diambil dari larutan dan diendapkan di katoda, warna biru larutan justru memudar seiring waktu. Pernyataan kelima salah.</li></ol><div class='sh'>Mengapa pilihan lain keliru</div><p>Pernyataan pertama menguji hafalan tentang logam mana yang kalah bersaing dengan air. Aturannya: hanya logam golongan IA, IIA, serta Al dan Mn yang kalah, sedangkan logam seperti Cu, Ag, dan Ni tetap menang dan mengendap.</p><div class='sh'>Bawa pulang</div><p>Kerjakan setiap soal elektrolisis dalam urutan tetap: periksa jenis elektrodanya, tulis setengah-reaksi katoda, lalu setengah-reaksi anoda, baru terjemahkan keduanya menjadi pengamatan berupa endapan, gelembung, perubahan warna, atau perubahan pH.</p></div>"
+ }
+];
+
+
+const PAKET = 'A';
+const wrapList = document.getElementById('list');
+const elProg = document.getElementById('prog');
+const elClock = document.getElementById('clock');
+const elScore = document.getElementById('score');
+const elPos = document.getElementById('posisi');
+const elKotak = document.getElementById('kotak');
+let checked = false, timerId = null, left = 3000;
+let kini = 0;
+const RAGU = {}, HASIL = {};
+let ujianBerjalan = false, pelanggaran = 0, jedaDeteksi = false;
+let DIHENTIKAN = false, TERPAKAI = 0;
+// Pencatat waktu per butir: WAKTU[no] = total detik, MASUK = saat butir kini mulai ditampilkan
+const WAKTU = {}, KUNJUNG = {};
+let MASUK = null, noKini = null;
+
+function catatWaktu(){
+  if(MASUK === null || noKini === null) return;
+  const lewat = Math.round((Date.now() - MASUK) / 1000);
+  if(lewat > 0 && lewat < 3600){
+    WAKTU[noKini] = (WAKTU[noKini] || 0) + lewat;
+  }
+  MASUK = null;
+}
+
+function sedangPenuh(){
+  return !!(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement);
+}
+function dukungPenuh(){
+  const el = document.documentElement;
+  return !!(el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen);
+}
+function tenangkanDeteksi(ms){
+  jedaDeteksi = true;
+  setTimeout(()=>{ jedaDeteksi = false; }, ms || 2000);
+}
+function masukLayarPenuh(){
+  const el = document.getElementById('tryoutWrap') || document.documentElement;
+  const minta = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+  if(!minta){ perbaruiTombolPenuh(); return; }
+  tenangkanDeteksi(2000);
+  try{
+    const hasil = minta.call(el);
+    if(hasil && hasil.then) hasil.then(perbaruiTombolPenuh).catch(perbaruiTombolPenuh);
+    else setTimeout(perbaruiTombolPenuh, 120);
+  }catch(e){ perbaruiTombolPenuh(); }
+}
+function keluarLayarPenuh(){
+  if(!sedangPenuh()) return;
+  const keluar = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
+  tenangkanDeteksi(2000);
+  try{ if(keluar) keluar.call(document); }catch(e){}
+}
+function alihLayarPenuh(){
+  if(sedangPenuh()) keluarLayarPenuh(); else masukLayarPenuh();
+}
+function perbaruiTombolPenuh(){
+  const b = document.getElementById('fs');
+  if(!b) return;
+  document.body.classList.toggle('penuh', sedangPenuh());
+  if(!dukungPenuh()){
+    b.disabled = true; b.className = '';
+    b.textContent = 'Layar penuh tidak tersedia';
+    return;
+  }
+  b.disabled = false;
+  if(sedangPenuh()){ b.className = ''; b.textContent = 'Keluar layar penuh'; }
+  else if(ujianBerjalan){ b.className = 'balik'; b.textContent = 'Kembali ke layar penuh'; }
+  else { b.className = ''; b.textContent = 'Layar penuh'; }
+}
+
+function tandaiFokus(){
+  const el = document.getElementById('fokus');
+  if(!el) return;
+  if(pelanggaran === 0){ el.className = 'fokus'; el.textContent = 'Fokus terjaga'; }
+  else { el.className = 'fokus siaga'; el.textContent = pelanggaran + ' peringatan fokus'; }
+}
+
+function tinggalkanHalaman(){
+  if(!ujianBerjalan || checked || jedaDeteksi) return;
+  jedaDeteksi = true;
+  setTimeout(()=>{ jedaDeteksi = false; }, 1500);
+  pelanggaran++;
+  tandaiFokus();
+  if(pelanggaran === 1){
+    document.getElementById('tirai').classList.add('on');
+  } else {
+    document.getElementById('tirai').classList.remove('on');
+    selesai(true);
+  }
+}
+
+function ringkasBentuk(b){
+  if(b.indexOf('Kategori') > -1) return 'PG Kategori';
+  if(b.indexOf('MCMA') > -1) return 'PG Kompleks';
+  return 'PG';
+}
+
+function render(){
+  wrapList.innerHTML = SOAL.map(s=>{
+    const kat = s.bentuk.indexOf('Kategori') > -1;
+    let body;
+    if(kat){
+      body = '<table class="bs"><tr><th>Pernyataan</th><th class="c">Benar</th><th class="c">Salah</th></tr>' +
+        s.pernyataan.map((p,i)=>
+          '<tr data-row="'+i+'"><td>'+p+'</td>'+
+          '<td class="c"><input type="radio" name="q'+s.no+'r'+i+'" data-q="'+s.no+'" value="B"></td>'+
+          '<td class="c"><input type="radio" name="q'+s.no+'r'+i+'" data-q="'+s.no+'" value="S"></td></tr>'
+        ).join('') + '</table>';
+    } else {
+      const multi = s.bentuk.indexOf('MCMA') > -1;
+      body = '<div class="opts">' + s.opsi.map((o,i)=>
+        '<label class="opt"><input type="'+(multi?'checkbox':'radio')+'" name="q'+s.no+'" value="'+i+'"><span>'+o+'</span></label>'
+      ).join('') + '</div>';
+    }
+    return '<section class="soalpage off" id="sp'+s.no+'">'+
+      '<table class="metatab">'+
+      '<tr><th>No. Soal</th><td>'+s.no+'</td></tr>'+
+      '<tr><th>Elemen/Materi</th><td>'+s.elemen+'</td></tr>'+
+      '<tr><th>Sub-elemen/Submateri</th><td>'+s.sub+'</td></tr>'+
+      '<tr><th>Kompetensi</th><td>'+s.komp+'</td></tr>'+
+      '<tr><th>Level Kognitif</th><td>'+s.level+'</td></tr>'+
+      '<tr><th>Bentuk Soal</th><td>'+ringkasBentuk(s.bentuk)+'</td></tr>'+
+      '</table>'+
+      '<div class="duakolom" id="q'+s.no+'">'+
+        '<div class="stimbox">'+s.stim+'</div>'+
+        '<div class="qbox"><div class="ask">'+s.ask+'</div>'+body+
+        '<div class="verdict" id="v'+s.no+'"></div></div>'+
+      '</div></section>';
+  }).join('');
+
+  // pasang penanda perbesar setelah seluruh soal dirender
+  pasangZoom(wrapList);
+
+  elKotak.innerHTML = SOAL.map((s,i)=>'<button data-i="'+i+'">'+s.no+'</button>').join('');
+  elKotak.addEventListener('click', e=>{
+    const b = e.target.closest('button[data-i]');
+    if(b) tampil(+b.dataset.i);
+  });
+
+  wrapList.addEventListener('change', e=>{
+    if(checked) return;
+    const t = e.target;
+    if(t.type==='checkbox' || t.type==='radio'){
+      const lbl = t.closest('.opt');
+      if(lbl){
+        if(t.type==='radio') lbl.parentNode.querySelectorAll('.opt').forEach(x=>x.classList.remove('pick'));
+        lbl.classList.toggle('pick', t.checked);
+      }
+      segarkan();
+    }
+  });
+}
+
+function tampil(i){
+  catatWaktu();
+  kini = Math.max(0, Math.min(SOAL.length-1, i));
+  document.querySelectorAll('.soalpage').forEach((el,j)=>el.classList.toggle('off', j!==kini));
+  const s = SOAL[kini];
+  elPos.textContent = 'Soal ' + s.no + ' dari 25';
+  document.getElementById('prev').disabled = kini===0;
+  document.getElementById('next').disabled = kini===SOAL.length-1;
+  const rg = document.getElementById('ragu');
+  rg.checked = !!RAGU[s.no];
+  rg.disabled = checked;
+  const rgw = rg.closest ? rg.closest('.ragucb') : null;
+  if(rgw) rgw.style.opacity = checked ? '.45' : '';
+  if(!checked){
+    noKini = s.no;
+    MASUK = Date.now();
+    KUNJUNG[s.no] = (KUNJUNG[s.no] || 0) + 1;
+  } else {
+    noKini = null; MASUK = null;
+  }
+  segarkan();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function answered(s){
+  if(s.bentuk.indexOf('Kategori')>-1)
+    return s.pernyataan.every((_,i)=>document.querySelector('input[name="q'+s.no+'r'+i+'"]:checked'));
+  return !!document.querySelector('input[name="q'+s.no+'"]:checked');
+}
+
+function segarkan(){
+  let n = 0;
+  SOAL.forEach((s,i)=>{
+    const ok = answered(s);
+    if(ok) n++;
+    const b = elKotak.children[i];
+    if(!b) return;
+    b.className = '';
+    if(checked) b.classList.add(HASIL[s.no] ? 'bnr' : 'slh');
+    else if(RAGU[s.no]) b.classList.add('rg');
+    else if(ok) b.classList.add('isi');
+    if(i===kini) b.classList.add('kini');
+  });
+  elProg.textContent = checked ? 'sudah dinilai' : (n + ' terjawab');
+}
+
+function selesai(otomatis){
+  if(checked){ lihatRapor(); return; }
+  if(!otomatis){
+    const kosong = SOAL.filter(s=>!answered(s)).length;
+    if(kosong>0 && !confirm('Masih ada ' + kosong + ' nomor yang belum dijawab. Tetap akhiri sekarang?')) return;
+  }
+  DIHENTIKAN = !!otomatis;
+  TERPAKAI = 3000 - left;
+  catatWaktu();
+  ujianBerjalan = false;
+  document.body.classList.remove('cbt');
+  keluarLayarPenuh();
+  perbaruiTombolPenuh();
+  document.getElementById('ujian').classList.add('off');
+  document.getElementById('hasil').classList.remove('off');
+  grade();
+  segarkan();
+  document.getElementById('selesaibox').classList.add('off');
+  document.getElementById('check').textContent = 'Lihat rapor';
+}
+
+function lihatRapor(){
+  document.getElementById('ujian').classList.add('off');
+  document.getElementById('hasil').classList.remove('off');
+  document.body.classList.remove('cbt');
+  window.scrollTo(0,0);
+}
+function tinjau(i){
+  document.getElementById('hasil').classList.add('off');
+  document.getElementById('sertifikat').classList.add('off');
+  document.getElementById('ujian').classList.remove('off');
+  document.body.classList.add('cbt');
+  tampil(i||0);
+}
+function lihatSertifikat(){
+  document.getElementById('hasil').classList.add('off');
+  document.getElementById('ujian').classList.add('off');
+  document.getElementById('sertifikat').classList.remove('off');
+  window.scrollTo(0,0);
+}
+function kembaliRapor(){
+  document.getElementById('sertifikat').classList.add('off');
+  document.getElementById('hasil').classList.remove('off');
+  window.scrollTo(0,0);
+}
+
+const NAMA_SKILL = {hitung:'Perhitungan dan konsep mol', grafik:'Membaca grafik dan diagram', data:'Membaca tabel dan data', konsep:'Penguasaan konsep'};
+const SKILL_ORTU = {
+  hitung:'ketelitian berhitung bertahap, yaitu mengubah gram menjadi mol lalu ke satuan yang diminta soal',
+  grafik:'membaca grafik dan diagram, yaitu mengambil informasi dari gambar dan bukan dari kalimat',
+  data:'membaca tabel dan label produk, terutama menyamakan satuan sebelum membandingkan angka',
+  konsep:'memahami konsep dasar secara utuh, bukan menghafal rumus'
+};
+const DIAG = {
+  hitung:'Telusuri ulang alur mol dan periksa satuan tiap langkah.',
+  grafik:'Latih membaca sumbu dan menghitung selisih, bukan tinggi kurva.',
+  data:'Samakan satuan seluruh data sebelum membandingkan.',
+  konsep:'Perkuat konsep dasar bab ini sebelum menambah latihan.'
+};
+const SHORT = {'Pilihan Ganda':'PG','Pilihan Ganda Kompleks - MCMA':'PG Kompleks','Pilihan Ganda Kompleks - Kategori':'PG Kategori'};
+const LEVELNAMA = {C2:'Pemahaman', C3:'Penerapan', C4:'Penalaran', C5:'Evaluasi',
+  L1:'Pemahaman konsep', L2:'Penerapan konsep', L3:'Penalaran'};
+
+function grup(res, fn){
+  const o = {};
+  res.forEach(r=>{ const k = fn(r.s); o[k] = o[k] || [0,0]; o[k][1]++; if(r.ok) o[k][0]++; });
+  return o;
+}
+function pct(v){ return Math.round(v[0]/v[1]*100); }
+function bar(label, v){
+  const p = pct(v);
+  const g = p>=80 ? 'g1' : (p>=60 ? 'g2' : 'g3');
+  return '<div class="bar2"><span class="lb">'+label+'</span>'+
+    '<span class="tr"><i class="'+g+'" style="width:'+Math.max(p,2)+'%"></i></span>'+
+    '<span class="vl">'+v[0]+'/'+v[1]+' &middot; '+p+'%</span></div>';
+}
+function terlemah(o){ let k=null; Object.keys(o).forEach(x=>{ if(k===null || pct(o[x])<pct(o[k]) || (pct(o[x])===pct(o[k]) && o[x][1]>o[k][1])) k=x; }); return k; }
+function terkuat(o){ let k=null; Object.keys(o).forEach(x=>{ if(k===null || pct(o[x])>pct(o[k]) || (pct(o[x])===pct(o[k]) && o[x][1]>o[k][1])) k=x; }); return k; }
+
+// ============ SARAN STRATEGIS PER SUBELEMEN ============
+// Dicocokkan berdasarkan kata kunci pada nama subelemen, diperiksa berurutan
+// dari yang paling khusus ke yang paling umum.
+const SARAN_SUB = [
+  ['Titrasi',            'Kuasai alur titrasi lewat mol, bukan lewat rumus M<sub>1</sub>V<sub>1</sub> = M<sub>2</sub>V<sub>2</sub> yang hanya berlaku bila perbandingan koefisiennya 1 : 1. Tuliskan persamaan reaksinya lebih dulu, baca perbandingan koefisiennya, baru hitung.'],
+  ['Kesetimbangan Kelarutan', 'Latih penulisan K<sub>sp</sub> dari persamaan ionisasi, terutama untuk garam bertipe A<sub>2</sub>B yang koefisiennya menjadi pengali sekaligus pangkat. Bedakan pula K<sub>sp</sub> sebagai batas tetap dari Q<sub>c</sub> sebagai keadaan saat ini.'],
+  ['Kesetimbangan Dalam Larutan', 'Perkuat pemahaman matematis pada perhitungan pH. Kesalahan tersering bukan pada aritmetikanya, melainkan pada salah memilih rumus &mdash; tentukan dulu jenis larutannya (asam/basa kuat, asam/basa lemah, penyangga, atau hidrolisis garam), baru pilih rumusnya.'],
+  ['Kesetimbangan Kimia', 'Latih penulisan tetapan kesetimbangan dan penerapan asas Le Chatelier. Sebelum meramalkan pergeseran, selalu hitung dulu jumlah mol gas di kedua ruas &mdash; hanya zat berwujud gas yang diperhitungkan.'],
+  ['Kesetimbangan dan Dinamika', 'Bedakan dengan tegas apa yang dipengaruhi laju dan apa yang dipengaruhi kesetimbangan. Katalis mempercepat laju tanpa menggeser hasil kesetimbangan, sedangkan suhu memengaruhi keduanya sekaligus dan sering ke arah yang berlawanan.'],
+  ['Asam Basa',          'Perkuat pemahaman matematis pada perhitungan pH. Hafalkan urutan kerjanya: kenali jenis larutannya, tulis rumus yang sesuai, hitung [H<sup>+</sup>] atau [OH<sup>&minus;</sup>], baru ubah menjadi pH. Untuk basa, jangan lupa langkah pH = 14 &minus; pOH.'],
+  ['Sifat Koligatif',    'Biasakan memeriksa apakah zat terlarutnya elektrolit sebelum menghitung. Bila ya, kalikan faktor van &rsquo;t Hoff sesuai jumlah ion yang dihasilkan &mdash; inilah langkah yang paling sering terlewat pada bab ini.'],
+  ['Koloid',             'Perkuat hafalan jenis koloid berdasarkan pasangan fase terdispersi dan mediumnya, serta sifat khasnya masing-masing. Bab ini lebih menuntut ketepatan istilah daripada perhitungan.'],
+  ['Analisis Kualitatif','Perkuat hafalan warna khas dan hasil uji pengenal tiap ion. Bab ini menuntut daya ingat terhadap data pengamatan, sehingga membuat tabel ringkas sendiri jauh lebih efektif daripada membaca berulang.'],
+  ['Pemisahan Campuran', 'Hafalkan sifat yang dimanfaatkan tiap cara pemisahan: destilasi memakai titik didih, ekstraksi memakai kelarutan, kromatografi memakai kecepatan rambat, penyaringan memakai ukuran partikel. Menyebut sifat yang keliru adalah pengecoh tersering.'],
+  ['Larutan dan Stoikiometri', 'Latih perhitungan mol dalam larutan sampai lancar: mol = molaritas &times; volume dalam liter. Perhatikan pula valensi asam maupun basa pada soal penetralan.'],
+  ['Larutan dan Kesetimbangan', 'Perkuat pemahaman matematis pada perhitungan pH dan kelarutan. Tentukan dulu jenis larutan yang dihadapi sebelum memilih rumus &mdash; kekeliruan pada tahap ini membuat seluruh perhitungan berikutnya ikut salah.'],
+  ['Larutan',            'Perkuat dasar perhitungan larutan: molaritas, molalitas, pengenceran, dan konsentrasi ion. Biasakan menuliskan persamaan ionisasi lebih dulu, sebab koefisiennya menjadi pengali konsentrasi tiap ion.'],
+  ['Stoikiometri',       'Latih alur mol sampai menjadi kebiasaan: massa atau volume &rarr; mol &rarr; perbandingan koefisien &rarr; mol zat lain &rarr; besaran yang diminta. Tuliskan satuan pada setiap langkah agar arah perhitungan tidak tertukar.'],
+  ['Hukum Dasar Kimia',  'Perkuat penyetaraan persamaan reaksi dan penerapan hukum dasar kimia. Persamaan yang belum setara membuat seluruh perhitungan stoikiometri sesudahnya ikut salah, sehingga langkah ini tidak boleh dilewati.'],
+  ['Struktur Atom dan Sistem Periodik', 'Tingkatkan hafalan tren sifat keperiodikan unsur &mdash; jari-jari atom, energi ionisasi, afinitas elektron, dan keelektronegatifan. Hafalkan arah kecenderungannya beserta alasannya, jangan hanya urutan angkanya.'],
+  ['Sifat Periodik',     'Tingkatkan hafalan tren sifat keperiodikan unsur beserta alasan di baliknya. Kaitkan tiap tren dengan jumlah kulit dan muatan inti, sebab dengan begitu tren itu dapat diturunkan ulang bila lupa.'],
+  ['Struktur Atom dan Ikatan', 'Latih alur penalarannya secara berurutan: konfigurasi elektron menentukan elektron valensi, elektron valensi menentukan jumlah domain, domain menentukan bentuk molekul, dan bentuk menentukan kepolaran.'],
+  ['Teori Model Atom',   'Perkuat hafalan urutan perkembangan model atom beserta bukti percobaan yang mendasarinya. Hubungkan tiap model dengan kelemahan model sebelumnya agar urutannya masuk akal, bukan sekadar dihafal.'],
+  ['Struktur Atom',      'Perkuat penulisan konfigurasi elektron dan penentuan letak unsur dalam sistem periodik. Latih pula membedakan isotop, isobar, dan isoton, sebab ketiganya sering tertukar.'],
+  ['Ikatan Kimia',       'Latih penentuan bentuk molekul lewat jumlah domain elektron, lalu lanjutkan ke kepolarannya. Ingat bahwa ikatan polar tidak selalu menghasilkan molekul polar &mdash; bentuk yang simetris membuat momen dipolnya saling meniadakan.'],
+  ['Elektrokimia',       'Latih penyetaraan reaksi redoks dan perhitungan hukum Faraday melalui jalur tetap: massa &rarr; mol zat &rarr; mol elektron &rarr; muatan. Tuliskan setengah reaksinya lebih dulu untuk mengetahui berapa elektron yang dibutuhkan.'],
+  ['Reaksi Redoks',      'Latih penentuan bilangan oksidasi dan penyetaraan redoks setengah reaksi. Untuk sel volta maupun elektrolisis, ingat bahwa oksidasi selalu di anode dan reduksi selalu di katode &mdash; yang berbeda hanyalah tanda muatannya.'],
+  ['Energetika',         'Perkuat pemahaman tanda &Delta;H beserta artinya, dan latih hukum Hess sampai lancar. Pada soal kalorimetri, periksa satuan massa dan pastikan &Delta;T adalah selisih suhu, bukan suhu akhir.'],
+  ['Dinamika',           'Latih penentuan orde reaksi dari data percobaan, lalu turunkan satuan tetapan lajunya dengan menyamakan satuan kedua ruas &mdash; jangan dihafal. Ingat pula bahwa persamaan laju tidak pernah diturunkan dari koefisien reaksi.'],
+  ['Struktur dan Sifat Hidrokarbon', 'Perkuat tata nama alkana, alkena, dan alkuna beserta isomernya. Kaitkan panjang rantai dengan titik didih melalui gaya London, sebab hubungan ini muncul berulang pada soal minyak bumi.'],
+  ['Hidrokarbon',        'Perkuat tata nama dan penentuan isomer hidrokarbon. Untuk isomer geometri, periksa dua syaratnya sekaligus: ada ikatan rangkap, dan tiap atomnya mengikat dua gugus yang berbeda.'],
+  ['Senyawa Karbon',     'Perkuat hafalan gugus fungsi beserta reaksi khasnya. Kenali jenis reaksi dari perubahan strukturnya &mdash; adisi bila tidak ada yang terlepas, kondensasi bila ada molekul kecil terlepas, substitusi bila ada gugus yang bertukar.'],
+  ['Struktur dan Kereaktifan', 'Perkuat hafalan gugus fungsi beserta uji pengenalnya. Bedakan dengan tegas kegunaan tiap pereaksi, sebab menukar uji Fehling dengan pereaksi Lucas adalah kekeliruan yang sering muncul.'],
+  ['Makromolekul',       'Perkuat hafalan jenis makromolekul beserta uji pengenalnya: biuret untuk protein, Fehling dan iodin untuk karbohidrat. Bedakan uji umum yang berlaku untuk semua dari uji khusus yang bergantung penyusunnya.'],
+  ['Benzena',            'Perkuat hafalan tata nama turunan benzena beserta kegunaannya. Bab ini lebih menuntut ketepatan mengenali struktur daripada perhitungan.'],
+];
+
+// Mengembalikan saran strategis yang paling sesuai untuk sebuah subelemen
+function saranSub(sub){
+  for(let i = 0; i < SARAN_SUB.length; i++){
+    if(sub.indexOf(SARAN_SUB[i][0]) > -1) return SARAN_SUB[i][1];
+  }
+  return 'Telusuri kembali butir yang salah pada subtopik ini satu per satu, dan tuliskan penyebab kesalahannya. '+
+         'Pola penyebab yang berulang jauh lebih berguna daripada jumlah butir yang salah.';
+}
+
+// Saran tambahan menurut keterampilan yang paling sering gagal pada subtopik itu
+const SARAN_SKILL = {
+  hitung: 'Kesalahanmu di sini didominasi soal perhitungan, jadi latih ketelitian alur mol dan satuan &mdash; bukan konsepnya.',
+  grafik: 'Kesalahanmu di sini didominasi soal bergrafik, jadi latih membaca sumbu dan mengambil angka dari gambar sebelum menghitung.',
+  data:   'Kesalahanmu di sini didominasi soal bertabel, jadi biasakan menyamakan satuan seluruh data sebelum membandingkan angkanya.',
+  konsep: 'Kesalahanmu di sini didominasi soal konsep, jadi yang perlu diperbaiki pemahaman dasarnya &mdash; menambah latihan soal saja tidak cukup.'
+};
+
+const HURUF_KJ = 'ABCDE';
+
+// Rata-rata jatah waktu: 50 menit untuk 25 butir = 120 detik per butir
+const JATAH = 120;
+
+function fmtWaktu(d){
+  if(d === undefined || d === null) return '&mdash;';
+  if(d < 60) return d + ' dtk';
+  const m = Math.floor(d/60), s = d % 60;
+  return m + ' mnt ' + (s < 10 ? '0' : '') + s + ' dtk';
+}
+
+// Menilai tempo pengerjaan tiap butir terhadap jatah rata-rata
+function tempo(d, ok){
+  if(d === undefined || d === null || d === 0) return {label:'tidak tercatat', kelas:'net'};
+  if(d > JATAH * 1.75) return {label: ok ? 'lama tapi benar' : 'lama dan salah', kelas: ok ? 'warn' : 'bad'};
+  if(d < JATAH * 0.25) return {label: ok ? 'sangat cepat' : 'terlalu cepat', kelas: ok ? 'good' : 'bad'};
+  return {label:'wajar', kelas:'net'};
+}
+
+// Judul tahap dibuat naratif dan bernomor agar alurnya terbaca sebagai satu cerita
+const NARASI = {
+  'Apa yang diminta':                'Langkah 1 \u2014 Memahami apa yang sebenarnya ditanyakan',
+  'Konsep kunci':                    'Langkah 2 \u2014 Konsep yang menjadi dasar penyelesaian',
+  'Langkah penyelesaian':            'Langkah 3 \u2014 Menyelesaikan soal tahap demi tahap',
+  'Mengapa pilihan lain keliru':     'Langkah 4 \u2014 Mengapa pilihan lain tidak tepat',
+  'Pernyataan yang keliru dan sebabnya': 'Langkah 4 \u2014 Pernyataan yang keliru dan sebabnya',
+  'Bawa pulang':                     'Langkah 5 \u2014 Yang perlu diingat untuk soal serupa'
+};
+
+function naratifkan(bahas){
+  return bahas.replace(/<div class='sh'>(.*?)<\/div>/g, function(m, j){
+    const t = j.replace(/^\s+|\s+$/g, '');
+    return "<div class='sh'>" + (NARASI[t] || t) + "</div>";
+  });
+}
+
+function kotakKunci(s){
+  let jud, baris = '';
+  if(s.bentuk.indexOf('Kategori') > -1){
+    jud = 'KUNCI JAWABAN \u2014 dibaca berurutan dari pernyataan pertama';
+    s.kunci.forEach(function(k, i){
+      baris += '<li><b>' + (k ? 'Benar' : 'Salah') + '.</b> ' + s.pernyataan[i] + '</li>';
+    });
+  } else if(s.bentuk.indexOf('MCMA') > -1){
+    const hh = s.kunci.map(function(i){ return HURUF_KJ[i]; }).join(', ');
+    jud = 'KUNCI JAWABAN \u2014 pilihan ' + hh + ' (seluruhnya harus dipilih agar butir dinilai benar)';
+    s.kunci.forEach(function(i){
+      baris += '<li><b>' + HURUF_KJ[i] + '.</b> ' + s.opsi[i] + '</li>';
+    });
+  } else {
+    jud = 'KUNCI JAWABAN \u2014 pilihan ' + HURUF_KJ[s.kunci];
+    baris = '<li><b>' + HURUF_KJ[s.kunci] + '.</b> ' + s.opsi[s.kunci] + '</li>';
+  }
+  return '<div class="kjbox"><p class="kjjud">' + jud + '</p><ul>' + baris + '</ul></div>';
+}
+
+function grade(){
+  if(checked) return;
+  const kosong = SOAL.filter(s=>!answered(s)).length;
+  // Dicatat SEBELUM input dinonaktifkan, sebab sesudahnya kondisi terisi tidak lagi terbaca
+  const TAKJAWAB = {};
+  SOAL.forEach(s=>{ if(!answered(s)) TAKJAWAB[s.no] = true; });
+  checked = true;
+  clearInterval(timerId);
+  let benar = 0;
+  const res = [];
+  SOAL.forEach(s=>{
+    const v = document.getElementById('v'+s.no);
+    let ok = false;
+    if(s.bentuk.indexOf('Kategori')>-1){
+      ok = true;
+      s.kunci.forEach((k,i)=>{
+        const pick = document.querySelector('input[name="q'+s.no+'r'+i+'"]:checked');
+        const val = pick ? (pick.value==='B') : null;
+        const tr = document.querySelector('#q'+s.no+' tr[data-row="'+i+'"]');
+        if(val===k){ tr.classList.add('ok'); } else { tr.classList.add('no'); ok = false; }
+        tr.querySelectorAll('input').forEach(x=>x.disabled=true);
+      });
+    } else {
+      const multi = s.bentuk.indexOf('MCMA')>-1;
+      const key = multi ? s.kunci.slice().sort() : [s.kunci];
+      const picks = [...document.querySelectorAll('input[name="q'+s.no+'"]:checked')].map(x=>+x.value).sort();
+      ok = picks.length===key.length && picks.every((p,i)=>p===key[i]);
+      document.querySelectorAll('#q'+s.no+' .opt').forEach((lbl,i)=>{
+        lbl.classList.remove('pick');
+        if(key.indexOf(i)>-1) lbl.classList.add('ok');
+        else if(picks.indexOf(i)>-1) lbl.classList.add('no');
+        lbl.querySelector('input').disabled = true;
+      });
+    }
+    HASIL[s.no] = ok;
+    if(ok) benar++;
+    v.className = 'verdict show ' + (ok?'good':'bad');
+    v.innerHTML = '<b>'+(ok?'Jawaban benar':'Jawaban belum tepat')+'</b>'+
+                  kotakKunci(s) +
+                  '<p class="kjpengantar">Uraian berikut menelusuri soal ini dari awal sampai '+
+                  'kesimpulannya dalam lima langkah yang berurutan.</p>' +
+                  naratifkan(s.bahas);
+    res.push({s:s, ok:ok});
+  });
+
+  const nilai = Math.round(benar/25*100);
+  const gEl = grup(res, s=>s.elemen), gBt = grup(res, s=>SHORT[s.bentuk]);
+  const gLv = grup(res, s=>s.level), gSk = grup(res, s=>s.skill);
+  const wEl = terlemah(gEl), bEl = terkuat(gEl), wSk = terlemah(gSk), bSk = terkuat(gSk);
+
+  let pred, pcls, kalimat;
+  if(nilai>=85){ pred='Sangat Baik'; pcls='p1'; kalimat='Penguasaanmu sudah merata di hampir semua muatan. Fokus berikutnya bukan menambah materi baru, melainkan menjaga kecepatan dan ketelitian agar tidak ada butir yang hilang karena terburu-buru.'; }
+  else if(nilai>=70){ pred='Baik'; pcls='p2'; kalimat='Fondasinya sudah kokoh. Yang memisahkanmu dari nilai tinggi tinggal beberapa kebocoran yang sangat spesifik, bukan pemahaman yang rapuh.'; }
+  else if(nilai>=55){ pred='Cukup'; pcls='p3'; kalimat='Sebagian besar konsep sudah kamu pegang, tetapi masih terputus di beberapa bab. Menambal bab yang bocor akan menaikkan nilai jauh lebih cepat daripada mengulang semua materi dari awal.'; }
+  else if(nilai>=40){ pred='Perlu Penguatan'; pcls='p4'; kalimat='Ada beberapa bab dasar yang belum kokoh, dan satu bab dasar yang goyah biasanya berdampak ke banyak nomor sekaligus. Kabar baiknya, jumlah bab dasar itu sedikit.'; }
+  else { pred='Perlu Pendampingan'; pcls='p4'; kalimat='Hasil ini menunjukkan fondasinya perlu dibangun ulang, dimulai dari konsep mol dan larutan. Ini hal yang wajar untuk tryout pertama, dan justru inilah gunanya diagnostik dilakukan lebih awal.'; }
+
+  const salahDi = el => res.filter(r=>!r.ok && r.s.elemen===el).map(r=>r.s.no);
+  const daftarSalah = salahDi(wEl);
+  const pgP = gBt['PG'] ? pct(gBt['PG']) : 0;
+  const kxTot = [0,0];
+  ['PG Kompleks','PG Kategori'].forEach(k=>{ if(gBt[k]){ kxTot[0]+=gBt[k][0]; kxTot[1]+=gBt[k][1]; } });
+  const kxP = kxTot[1] ? pct(kxTot) : 0;
+  let formatPar;
+  if(pgP - kxP >= 25) formatPar = 'Ada satu pola yang perlu kamu sadari. Pada pilihan ganda biasa ketepatanmu '+pgP+'%, tetapi pada soal kompleks dan kategori turun menjadi '+kxP+'%. Selisih sebesar ini biasanya bukan soal materi, melainkan cara mengerjakan: pada dua format itu setiap pernyataan harus dinilai sendiri-sendiri sampai tuntas, dan satu pernyataan yang salah menggugurkan seluruh butir. Jangan berhenti begitu menemukan satu pernyataan yang benar.';
+  else if(kxP - pgP >= 25) formatPar = 'Menarik, ketepatanmu justru lebih tinggi pada soal kompleks dan kategori ('+kxP+'%) dibandingkan pilihan ganda biasa ('+pgP+'%). Artinya penalaranmu baik, tetapi ada butir hitungan tunggal yang lepas karena ketelitian. Periksa ulang langkah aritmetika dan satuan, bukan konsepnya.';
+  else formatPar = 'Ketepatanmu relatif seimbang di ketiga format soal (PG '+pgP+'%, kompleks dan kategori '+kxP+'%), jadi format bukan sumber kebocoran utamamu. Yang menentukan hasil adalah penguasaan materinya.';
+
+  let fbM = '<p>Dari 25 butir, kamu menjawab benar <b>'+benar+' butir</b>, setara nilai <b>'+nilai+'</b>. '+kalimat+'</p>';
+  fbM += '<p>Yang sudah kuat: <b>'+bEl+'</b> dengan ketepatan '+pct(gEl[bEl])+'%. Secara keterampilan, kamu paling nyaman pada '+NAMA_SKILL[bSk].toLowerCase()+'.</p>';
+  if(benar===25){
+    fbM += '<p>Tidak ada muatan yang tertinggal: seluruh 25 butir terjawab benar. Yang perlu dijaga sekarang bukan lagi cakupan materi, melainkan konsistensi di bawah tekanan waktu dan ketahanan pada soal yang stimulusnya lebih panjang.</p>';
+  } else
+  fbM += '<p>Yang paling perlu ditambal: <b>'+wEl+'</b>, benar '+gEl[wEl][0]+' dari '+gEl[wEl][1]+' butir'+
+    (daftarSalah.length ? ' (nomor yang belum tepat: '+daftarSalah.join(', ')+')' : '')+
+    '. Muatan ini menyumbang '+gEl[wEl][1]+' dari 25 butir, sehingga setiap perbaikan di sini berdampak paling besar terhadap nilai akhirmu.</p>';
+  fbM += '<p>'+formatPar+'</p>';
+  if(kosong>0) fbM += '<p>Ada <b>'+kosong+' butir</b> yang belum terisi. Di TKA tidak ada pengurangan nilai untuk jawaban salah, jadi mengosongkan jawaban selalu merugikan. Biasakan menyisakan tiga menit terakhir khusus untuk mengisi semua nomor yang tertinggal.</p>';
+  fbM += '<p>Langkah berikutnya yang paling menentukan: buka pembahasan setiap nomor yang salah di bawah, lalu tuliskan penyebabnya dalam satu kata &mdash; konsep, salah baca, satuan, atau waktu. Empat penyebab itu butuh obat yang berbeda, dan mencampurnya membuat latihan terasa berat tanpa hasil.</p>';
+
+  const ujian = new Date(2026,9,26);
+  const hari = Math.ceil((ujian - new Date())/86400000);
+  const mgg = Math.floor(hari/7);
+  const waktuTxt = hari>0 ? ('sekitar '+mgg+' minggu dari sekarang') : 'sudah berlangsung';
+
+  let fbO = '<p>Ananda baru saja mengerjakan satu paket latihan Tes Kemampuan Akademik (TKA) mata pelajaran Kimia: 25 soal dalam 50 menit, mengikuti format resmi. TKA adalah tes terstandar untuk siswa kelas akhir yang hasilnya menjadi bahan pertimbangan seleksi masuk perguruan tinggi. Pelaksanaan utama TKA SMA tahun ini dijadwalkan 26 Oktober hingga 8 November 2026, '+waktuTxt+'.</p>';
+  fbO += '<p>Hasilnya: <b>'+benar+' benar dari 25 soal</b>, setara nilai <b>'+nilai+'</b> dengan predikat '+pred+'. Angka ini sebaiknya dibaca sebagai potret satu hari, bukan sebagai penilaian akhir atas kemampuan Ananda. Yang jauh lebih berguna daripada angkanya adalah pola yang terlihat di baliknya.</p>';
+  fbO += '<p><b>Yang sudah berjalan baik.</b> Ananda paling kuat pada materi '+bEl.toLowerCase()+', dan dari sisi keterampilan sudah cukup nyaman dengan '+SKILL_ORTU[bSk]+'.</p>';
+  if(benar===25) fbO += '<p><b>Yang perlu didampingi.</b> Pada paket ini tidak ada butir yang terlewat. Pendampingan berikutnya lebih tepat diarahkan pada menjaga ritme belajar dan istirahat, bukan menambah materi.</p>';
+  else fbO += '<p><b>Yang perlu didampingi.</b> Materi '+wEl.toLowerCase()+' masih menjadi titik terlemah. Dari sisi keterampilan, kesulitan terbesar ada pada '+SKILL_ORTU[wSk]+'. Ini penting dicatat karena artinya kesulitannya bukan pada rajin atau tidaknya menghafal, melainkan pada cara mengolah informasi &mdash; dan itu bisa dilatih.</p>';
+  fbO += '<p><b>Cara paling membantu di rumah.</b> Pertama, sediakan waktu tetap sekitar 45 menit setiap hari; konsistensi jauh lebih menentukan daripada belajar tiga jam sekali seminggu. Kedua, minta Ananda menjelaskan ulang satu soal yang tadinya salah dengan suara keras kepada siapa pun di rumah, tanpa perlu ditanggapi &mdash; menjelaskan memaksa pemahaman keluar dari sekadar hafalan. Ketiga, tanyakan penyebab kesalahannya, bukan jumlah salahnya.</p>';
+  fbO += '<p><b>Yang sebaiknya dihindari.</b> Membandingkan nilai dengan teman sekelas, dan menambah jam belajar tanpa mengubah cara belajar. Pada tes seperti ini, tambahan jam yang tidak diarahkan justru sering menurunkan hasil karena kelelahan.</p>';
+  fbO += '<p style="color:#64748b;font-size:12.5px"><i>Catatan: paket ini adalah latihan mandiri yang disusun mengikuti kisi-kisi TKA, bukan naskah resmi Kemendikdasmen. Nilai di sini tidak dapat disetarakan langsung dengan nilai TKA yang sesungguhnya, tetapi pola kekuatan dan kelemahannya tetap informatif.</i></p>';
+
+  const rencana = [];
+  if(benar===25) rencana.push('<span class="kapan">Sekarang juga</span><b>Naikkan tingkat kesulitannya.</b> Paket ini sudah tuntas, jadi jangan berhenti di sini. Ambil paket berikutnya hari ini juga dengan soal berstimulus lebih panjang dan angka yang tidak bulat, supaya ketelitian ikut terlatih.');
+  else rencana.push('<span class="kapan">Sekarang juga</span><b>Bedah '+wEl+' selagi soalnya masih segar di ingatan.</b> Buka pembahasan '+
+    (daftarSalah.length ? 'nomor '+daftarSalah.join(', ') : 'butir-butir pada muatan ini')+', lalu tutup kembali dan kerjakan ulang dari nol tanpa melihat. Anggap tuntas hanya jika kamu bisa menuliskan seluruh langkahnya sendiri. Menunda langkah ini beberapa hari membuat kamu harus memulai dari awal lagi.');
+  rencana.push('<span class="kapan">Hari ini juga</span><b>Latih keterampilan '+NAMA_SKILL[wSk].toLowerCase()+'.</b> '+DIAG[wSk]+' Kerjakan sepuluh soal sejenis dari bab mana pun sebelum hari ini berakhir, karena yang dilatih di sini adalah caranya, bukan materinya.');
+  if(kosong>0) rencana.push('<span class="kapan">Latihan berikutnya</span><b>Perbaiki manajemen waktu.</b> Dengan 25 soal dalam 50 menit, kamu punya rata-rata 2 menit per soal. Terapkan pola dua putaran mulai latihan berikutnya: putaran pertama untuk soal konsep dan hitungan pendek, putaran kedua untuk hitungan panjang.');
+  else rencana.push('<span class="kapan">Latihan berikutnya</span><b>Jaga ritme pengerjaan.</b> Kamu sudah mengisi seluruh nomor. Pertahankan pola dua putaran agar butir hitungan panjang tidak memakan jatah waktu butir yang mudah.');
+  rencana.push('<span class="kapan">Setelah jeda 2&ndash;3 hari</span><b>Ulangi paket ini</b> dalam kondisi berwaktu penuh. Jeda singkat ini satu-satunya yang sengaja ditunda &mdash; mengulang terlalu cepat hanya menguji ingatan atas jawabannya, bukan pemahamanmu. Target realistis: naik minimal '+Math.max(2, Math.round((25-benar)*0.4))+' butir. Bandingkan pola kesalahannya, bukan hanya angkanya.');
+
+  const barisItem = res.map(r=>{
+    const s = r.s;
+    const d = WAKTU[s.no] || 0;
+    const tp = tempo(d, r.ok);
+    return '<tr><td class="c">'+s.no+'</td><td>'+s.sub+'</td><td>'+SHORT[s.bentuk]+'</td>'+
+      '<td class="c">'+s.level+'</td><td class="c">'+s.sukar+'</td><td>'+NAMA_SKILL[s.skill]+'</td>'+
+      '<td class="c"><span class="pill '+(r.ok?'yes':'nope')+'">'+(r.ok?'Benar':'Salah')+'</span></td>'+
+      '<td class="c">'+fmtWaktu(d)+'</td>'+
+      '<td class="c"><span class="tempo '+tp.kelas+'">'+tp.label+'</span></td>'+
+      '<td>'+(r.ok?'&mdash;':DIAG[s.skill])+'</td></tr>';
+  }).join('');
+
+  // ---------- ringkasan pengelolaan waktu ----------
+  const dur = res.map(r=>({no:r.s.no, d:WAKTU[r.s.no]||0, ok:r.ok, s:r.s})).filter(x=>x.d>0);
+  let ringkasWaktu = '';
+  if(dur.length){
+    const total = dur.reduce((a,b)=>a+b.d, 0);
+    const rata  = Math.round(total/dur.length);
+    const urut  = dur.slice().sort((a,b)=>b.d-a.d);
+    const lama  = urut.slice(0, Math.min(3, urut.length));
+    const cepat = urut.slice(-Math.min(3, urut.length)).reverse();
+    const boros = dur.filter(x=>!x.ok && x.d > JATAH*1.75);
+    const gegabah = dur.filter(x=>!x.ok && x.d < JATAH*0.25);
+    const totalSalah = res.filter(r=>!r.ok).length;
+
+    let catatan = [];
+    if(boros.length)
+      catatan.push('<b>'+boros.length+' butir memakan waktu panjang tetapi tetap salah</b> (nomor '+
+        boros.map(x=>x.no).join(', ')+'). Pada butir seperti ini, melanjutkan justru merugikan &mdash; '+
+        'lebih baik ditandai ragu-ragu lalu ditinggalkan dulu, dan waktunya dipakai untuk butir yang lebih terjangkau.');
+    if(gegabah.length)
+      catatan.push('<b>'+gegabah.length+' butir dijawab sangat cepat tetapi salah</b> (nomor '+
+        gegabah.map(x=>x.no).join(', ')+'). Pola ini biasanya menandakan soal belum dibaca sampai tuntas '+
+        'atau pengecoh langsung terpilih. Menambah beberapa detik saja untuk memeriksa ulang sering sudah cukup.');
+    if(rata > JATAH)
+      catatan.push('Rata-rata pengerjaanmu <b>'+fmtWaktu(rata)+' per butir</b>, di atas jatah rata-rata '+
+        fmtWaktu(JATAH)+'. Pada ujian sesungguhnya, tempo ini berisiko membuat butir terakhir tidak sempat dikerjakan.');
+    else if(rata < JATAH*0.5)
+      catatan.push('Rata-rata pengerjaanmu <b>'+fmtWaktu(rata)+' per butir</b>, jauh di bawah jatah '+
+        fmtWaktu(JATAH)+'. Kamu masih punya banyak sisa waktu &mdash; pakailah untuk memeriksa ulang butir yang ditandai ragu-ragu.');
+    else
+      catatan.push('Rata-rata pengerjaanmu <b>'+fmtWaktu(rata)+' per butir</b>, masih sejalan dengan jatah rata-rata '+
+        fmtWaktu(JATAH)+'. Ritme seperti ini yang perlu dipertahankan.');
+    if(!boros.length && !gegabah.length && totalSalah)
+      catatan.push('Kesalahanmu tidak berpola pada waktu &mdash; tidak ada butir yang salah karena terlalu lama '+
+        'maupun terlalu terburu-buru. Artinya yang perlu diperbaiki adalah penguasaan materinya, bukan pengelolaan waktunya.');
+
+    ringkasWaktu =
+      '<div class="rp"><h3>Pengelolaan waktu</h3>'+
+      '<p class="sub">Waktu dihitung sejak sebuah nomor ditampilkan sampai berpindah ke nomor lain. '+
+      'Nomor yang dibuka berulang kali dijumlahkan seluruh kunjungannya. Jatah rata-rata '+fmtWaktu(JATAH)+' per butir.</p>'+
+      '<div class="wgrid">'+
+        '<div class="wcard"><span class="wnum">'+fmtWaktu(rata)+'</span><span class="wlab">rata-rata per butir</span></div>'+
+        '<div class="wcard"><span class="wnum">'+fmtWaktu(urut[0].d)+'</span><span class="wlab">terlama &mdash; nomor '+urut[0].no+'</span></div>'+
+        '<div class="wcard"><span class="wnum">'+fmtWaktu(urut[urut.length-1].d)+'</span><span class="wlab">tercepat &mdash; nomor '+urut[urut.length-1].no+'</span></div>'+
+        '<div class="wcard"><span class="wnum">'+dur.length+'</span><span class="wlab">butir tercatat waktunya</span></div>'+
+      '</div>'+
+      '<table class="item" style="margin-top:14px"><tr><th>Tiga butir terlama</th><th>Waktu</th><th>Hasil</th></tr>'+
+        lama.map(x=>'<tr><td>Nomor '+x.no+' &middot; '+x.s.sub+'</td><td class="c">'+fmtWaktu(x.d)+
+          '</td><td class="c"><span class="pill '+(x.ok?'yes':'nope')+'">'+(x.ok?'Benar':'Salah')+'</span></td></tr>').join('')+
+      '</table>'+
+      '<table class="item" style="margin-top:10px"><tr><th>Tiga butir tercepat</th><th>Waktu</th><th>Hasil</th></tr>'+
+        cepat.map(x=>'<tr><td>Nomor '+x.no+' &middot; '+x.s.sub+'</td><td class="c">'+fmtWaktu(x.d)+
+          '</td><td class="c"><span class="pill '+(x.ok?'yes':'nope')+'">'+(x.ok?'Benar':'Salah')+'</span></td></tr>').join('')+
+      '</table>'+
+      '<div class="wcat">'+catatan.map(x=>'<p>'+x+'</p>').join('')+'</div></div>';
+  }
+
+  // ================= REKOMENDASI TINDAK LANJUT =================
+  // Dikelompokkan per subelemen agar rekomendasinya menunjuk subtopik, bukan muatan besar
+  const gSub = {};
+  res.forEach(r=>{
+    const k = r.s.sub;
+    if(!gSub[k]) gSub[k] = {benar:0, total:0, salah:[], kosong:[], skill:{}};
+    gSub[k].total++;
+    if(r.ok) gSub[k].benar++;
+    else {
+      gSub[k].salah.push(r.s.no);
+      if(!TAKJAWAB[r.s.no]) gSub[k].skill[r.s.skill] = (gSub[k].skill[r.s.skill]||0) + 1;
+      else gSub[k].kosong.push(r.s.no);
+    }
+  });
+  const daftarSub = Object.keys(gSub).map(k=>{
+    const g = gSub[k];
+    return {sub:k, benar:g.benar, total:g.total, persen:Math.round(g.benar/g.total*100),
+            salah:g.salah, kosong:g.kosong, skill:g.skill, rugi:g.total - g.benar};
+  });
+
+  // --- titik kekuatan: ketepatan minimal 80% ---
+  const kuat = daftarSub.filter(x=>x.persen >= 80).sort((a,b)=> b.persen - a.persen || b.total - a.total);
+  // --- area prioritas: diurutkan menurut BANYAKNYA butir yang hilang, baru persentase ---
+  const lemah = daftarSub.filter(x=>x.persen < 80).sort((a,b)=> b.rugi - a.rugi || a.persen - b.persen).slice(0, 3);
+
+  let blokKuat;
+  if(kuat.length){
+    blokKuat = '<p class="rekintro">Subtopik berikut ketepatanmu sudah 80% atau lebih. Materi ini <b>tidak perlu '+
+      'dipelajari ulang</b> &mdash; cukup dijaga dengan latihan pemeliharaan agar tidak memudar menjelang ujian.</p>'+
+      '<ul class="reklist kuat">'+
+      kuat.map(x=>'<li><span class="rekbadge ok">'+x.persen+'%</span><b>'+x.sub+'</b> &mdash; benar '+
+        x.benar+' dari '+x.total+' butir. Cukup kerjakan dua sampai tiga soal sejenis setiap pekan sebagai pemeliharaan.</li>').join('')+
+      '</ul>';
+  } else {
+    blokKuat = '<p class="rekintro">Belum ada subtopik yang mencapai ketepatan 80% pada pengerjaan ini. '+
+      'Bukan berarti tidak ada yang kamu kuasai &mdash; tiap subtopik hanya diwakili sedikit butir, sehingga satu '+
+      'kesalahan saja sudah menurunkan persentasenya tajam. Yang paling mendekati adalah <b>'+
+      (daftarSub.slice().sort((a,b)=>b.persen-a.persen)[0].sub)+'</b> dengan ketepatan '+
+      (daftarSub.slice().sort((a,b)=>b.persen-a.persen)[0].persen)+'%.</p>';
+  }
+
+  let blokLemah;
+  if(lemah.length){
+    blokLemah = '<p class="rekintro">Tiga subtopik berikut menyumbang butir hilang terbanyak. Diurutkan menurut '+
+      '<b>banyaknya butir yang hilang</b>, bukan menurut persentase &mdash; sebab subtopik dengan banyak butir '+
+      'berdampak lebih besar terhadap nilai akhir meskipun persentasenya tidak paling rendah.</p>'+
+      '<ul class="reklist lemah">'+
+      lemah.map((x,i)=>{
+        const rinci = [];
+        if(x.salah.length) rinci.push(x.salah.length+' butir belum tepat (nomor '+x.salah.join(', ')+')');
+        if(x.kosong.length) rinci.push(x.kosong.length+' di antaranya tidak terjawab');
+        const catatan = x.total === 1
+          ? ' <span class="rekcat">Subtopik ini hanya diwakili satu butir, jadi angkanya belum tentu mewakili penguasaanmu &mdash; periksa dengan latihan tambahan sebelum menyimpulkan.</span>'
+          : '';
+        return '<li><span class="rekbadge no">Prioritas '+(i+1)+'</span><b>'+x.sub+'</b> &mdash; benar '+
+          x.benar+' dari '+x.total+' butir ('+x.persen+'%). '+rinci.join('; ')+'.'+catatan+'</li>';
+      }).join('')+'</ul>';
+  } else {
+    blokLemah = '<p class="rekintro">Tidak ada subtopik yang ketepatannya di bawah 80%. Seluruh materi sudah '+
+      'terkuasai merata, sehingga tidak ada area yang perlu diprioritaskan secara khusus.</p>';
+  }
+
+  let blokSaran = '';
+  if(lemah.length){
+    blokSaran = '<ol class="reksaran">'+ lemah.map(x=>{
+      const sk = Object.keys(x.skill).sort((a,b)=>x.skill[b]-x.skill[a])[0];
+      const tambahan = sk ? ' '+SARAN_SKILL[sk] : '';
+      return '<li><b>'+x.sub+'.</b> '+saranSub(x.sub)+tambahan+'</li>';
+    }).join('') + '</ol>';
+  } else {
+    blokSaran = '<p class="rekintro">Karena tidak ada area prioritas, saran strategisnya sederhana: pertahankan '+
+      'ritme latihan dan naikkan tingkat kesulitan soalnya, bukan menambah jumlahnya.</p>';
+  }
+
+  const rekomendasi =
+    '<div class="rp"><h3>Rekomendasi tindak lanjut</h3>'+
+    '<p class="sub">Disusun per subtopik, bukan per muatan besar, supaya sasaran belajarnya cukup sempit untuk '+
+    'benar-benar dikerjakan. Persentase di bawah dihitung dari sedikit butir per subtopik, sehingga berguna untuk '+
+    'melihat arah &mdash; bukan sebagai ukuran penguasaan yang pasti.</p>'+
+    '<div class="rekbagi"><h4 class="rekjud ok">Titik kekuatan</h4>'+blokKuat+'</div>'+
+    '<div class="rekbagi"><h4 class="rekjud no">Area prioritas</h4>'+blokLemah+'</div>'+
+    '<div class="rekbagi"><h4 class="rekjud st">Saran strategis</h4>'+blokSaran+'</div></div>';
+
+  const nm = (document.getElementById('nama').value || 'Peserta').trim();
+  const kl = (document.getElementById('kelas').value || '').trim();
+  const tgl = new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+
+  const mnt = Math.floor(TERPAKAI/60), dtk = TERPAKAI % 60;
+  const durasiTxt = mnt + ' menit ' + (dtk < 10 ? '0' : '') + dtk + ' detik';
+  const spanduk = DIHENTIKAN
+    ? '<div class="spanduk"><b>Ujian diakhiri secara otomatis</b><p>Anda meninggalkan halaman ujian sebanyak dua kali, '+
+      'sehingga sesi dihentikan sesuai aturan dan jawaban dinilai apa adanya. Nomor yang belum terisi dihitung salah. '+
+      'Hasil di bawah tetap sahih sebagai bahan evaluasi, hanya perlu dibaca dengan mengingat bahwa sebagian nomor belum sempat dikerjakan.</p></div>'
+    : '';
+  const integ = pelanggaran === 0
+    ? '<div class="integ">Sesi berlangsung tanpa gangguan. Tidak terdeteksi perpindahan tab maupun jendela selama ujian, '+
+      'dan seluruh pengerjaan berlangsung dalam satu sesi penuh.</div>'
+    : '<div class="integ awas">Terdeteksi <b>' + pelanggaran + ' kali</b> meninggalkan halaman ujian selama sesi berlangsung' +
+      (DIHENTIKAN ? ', sehingga ujian diakhiri secara otomatis oleh sistem.' : '.') +
+      ' Catatan ini disertakan agar hasilnya dibaca dengan konteks yang tepat.</div>';
+
+  elScore.className = 'show';
+  elScore.innerHTML = spanduk +
+   '<div class="rp rphead"><div><div class="nm">'+nm+'</div>'+
+     '<div class="mt">'+(kl? kl+' &middot; ' : '')+'Rapor Tryout TKA Kimia &middot; '+tgl+'</div>'+
+     '<span class="pred '+pcls+'">'+pred+'</span></div>'+
+     '<div style="text-align:right"><div class="num">'+nilai+'<small>/100</small></div>'+
+     '<div class="mt">'+benar+' benar dari 25 butir &middot; '+durasiTxt+'</div></div></div>'+
+
+   '<div class="rp"><h3>Catatan integritas sesi</h3>'+
+     '<p class="sub">Direkam otomatis oleh sistem selama ujian berlangsung.</p>'+integ+'</div>'+
+
+   '<div class="rp"><h3>Capaian per muatan</h3><p class="sub">Empat elemen kisi-kisi TKA Kimia. Bobot tiap elemen sengaja dibuat sesuai porsinya pada naskah 2025.</p>'+
+     Object.keys(gEl).map(k=>bar(k,gEl[k])).join('')+
+     '<h3 style="margin-top:20px">Capaian per bentuk soal</h3><p class="sub">Menunjukkan apakah nilai hilang karena materi atau karena cara mengerjakan format tertentu.</p>'+
+     Object.keys(gBt).map(k=>bar(k,gBt[k])).join('')+
+     '<h3 style="margin-top:20px">Capaian per level kognitif</h3><p class="sub">C2 pemahaman, C3 penerapan, C4 penalaran, C5 evaluasi.</p>'+
+     Object.keys(gLv).sort().map(k=>bar(k+' &middot; '+LEVELNAMA[k],gLv[k])).join('')+
+     '<h3 style="margin-top:20px">Capaian per keterampilan</h3><p class="sub">Empat keterampilan lintas bab yang paling menentukan skor TKA Kimia.</p>'+
+     Object.keys(gSk).map(k=>bar(NAMA_SKILL[k],gSk[k])).join('')+'</div>'+
+
+   '<div class="rp"><h3>Analisis butir soal</h3><p class="sub">Estimasi tingkat kesukaran di bawah ditetapkan oleh penyusun soal, bukan hasil analisis empiris. Pada analisis butir yang sesungguhnya, tingkat kesukaran dihitung dari proporsi peserta yang menjawab benar, dan daya pembeda hanya dapat dihitung bila pesertanya banyak &mdash; keduanya tidak dapat diperoleh dari satu peserta.</p>'+
+     '<div style="overflow-x:auto"><table class="item"><tr><th>No</th><th>Subelemen</th><th>Bentuk</th><th>Level</th><th>Kesukaran</th><th>Keterampilan utama</th><th>Hasil</th><th>Waktu</th><th>Tempo</th><th>Tindak lanjut</th></tr>'+barisItem+'</table></div></div>'+
+
+   ringkasWaktu+
+
+   rekomendasi+
+
+   '<div class="rp fb"><h3>Umpan balik untuk murid</h3><p class="sub">Dibaca sendiri, sebelum membuka pembahasan.</p>'+fbM+'</div>'+
+
+   '<div class="rp fb ortu"><h3>Umpan balik untuk orang tua</h3><p class="sub">Ditulis tanpa istilah teknis.</p>'+fbO+'</div>'+
+
+   '<div class="rp"><h3>Rencana tindak lanjut &mdash; kerjakan sesegera mungkin</h3>'+
+     '<p class="sub">Diurutkan menurut mendesaknya, bukan menurut urutan bab. Ingatan atas cara berpikirmu saat '+
+     'mengerjakan tadi paling utuh dalam beberapa jam pertama, dan itulah yang membuat langkah pertama harus '+
+     'dikerjakan sekarang &mdash; bukan besok atau akhir pekan nanti.</p>'+
+     '<ol class="plan">'+rencana.map(x=>'<li>'+x+'</li>').join('')+'</ol>'+
+     '<div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">'+
+     '<button class="primary" onclick="cetak(\'only-rapor\')">Unduh rapor saja</button>'+
+     '<button onclick="cetak(\'only-bahas\')">Unduh soal + pembahasan</button>'+
+     '<button onclick="cetak(\'only-soal\')">Unduh naskah soal saja</button>'+
+     '<button onclick="cetak(\'\')">Unduh semuanya</button>'+
+     '<button onclick="lihatSertifikat()">Lihat &amp; unduh sertifikat</button>'+
+     '<button onclick="tinjau(0)">Tinjau pembahasan per nomor</button></div>'+
+     '<p style="margin:11px 0 0;font-size:12px;color:#64748b">Pada dialog cetak, pilih tujuan '+
+     '<b>Save as PDF</b> atau <b>Simpan sebagai PDF</b>. Bila hasilnya masih terpotong, unduh dulu berkas HTML ini, '+
+     'buka di peramban lalu cetak dari sana &mdash; mencetak langsung dari jendela pratinjau sering hanya '+
+     'menangkap bagian yang sedang terlihat.</p></div>'+
+   '<div class="rp credit"><p>Paket soal, pembahasan, dan rubrik rapor disusun oleh <b>Rajib Pramono Hestu Widodo</b> &middot; latihan mandiri, bukan naskah resmi Kemendikdasmen</p></div>';
+
+  bangunSertifikat({nm:nm, kl:kl, tgl:tgl, benar:benar, nilai:nilai, pred:pred,
+    gEl:gEl, gBt:gBt, gLv:gLv, gSk:gSk, res:res, kosong:kosong, waktuTxt:durasiTxt,
+    bEl:bEl, wEl:wEl, bSk:bSk, wSk:wSk});
+  window.scrollTo(0,0);
+}
+
+function sidik(t){
+  let h = 7;
+  for(let i=0;i<t.length;i++) h = (h*31 + t.charCodeAt(i)) >>> 0;
+  return ('0000' + h.toString(36).toUpperCase()).slice(-4);
+}
+
+function tabelRekap(o, ubah){
+  return '<table>' + Object.keys(o).sort((a,b)=>o[b][1]-o[a][1]).map(k=>
+    '<tr><td class="a">'+ubah(k)+'</td><td class="b">'+o[k][0]+'/'+o[k][1]+' &middot; '+pct(o[k])+'%</td></tr>'
+  ).join('') + '</table>';
+}
+
+function bangunSertifikat(d){
+  const skr = new Date();
+  const nomor = 'TKA-KIM-' + PAKET + '/' + skr.getFullYear() +
+    ('0'+(skr.getMonth()+1)).slice(-2) + ('0'+skr.getDate()).slice(-2) +
+    '/' + ('00'+d.nilai).slice(-3) + '-' + sidik(d.nm + d.benar + d.waktuTxt);
+
+  const peta = d.res.map(r=>'<span class="'+(r.ok?'y':'n')+'">'+r.s.no+'</span>').join('');
+
+  let narasi = '<p><b>Kekuatan utama.</b> Capaian tertinggi berada pada muatan ' + d.bEl +
+    ' dengan ketepatan ' + pct(d.gEl[d.bEl]) + '%. Dari sisi keterampilan lintas bab, ' +
+    NAMA_SKILL[d.bSk].toLowerCase() + ' menjadi bekal yang paling dapat diandalkan.</p>';
+  if(d.benar === 25){
+    narasi += '<p><b>Area penguatan.</b> Seluruh 25 butir terjawab benar sehingga tidak ada muatan yang tertinggal. ' +
+      'Penguatan berikutnya diarahkan pada konsistensi di bawah tekanan waktu dan pada butir dengan stimulus yang lebih panjang.</p>';
+  } else {
+    const salah = d.res.filter(r=>!r.ok && r.s.elemen===d.wEl).map(r=>r.s.no);
+    narasi += '<p><b>Area penguatan.</b> Capaian terendah berada pada muatan ' + d.wEl + ', yaitu ' +
+      d.gEl[d.wEl][0] + ' benar dari ' + d.gEl[d.wEl][1] + ' butir' +
+      (salah.length ? ' dengan nomor yang belum tepat: ' + salah.join(', ') : '') +
+      '. Keterampilan lintas bab yang paling perlu dilatih adalah ' + NAMA_SKILL[d.wSk].toLowerCase() + '.</p>';
+  }
+  narasi += '<p><b>Rekomendasi lanjutan.</b> ' + DIAG[d.wSk] +
+    ' Kerjakan ulang paket ini dalam kondisi berwaktu penuh setelah materi yang lemah ditambal, lalu bandingkan pola kesalahannya, bukan sekadar angka akhirnya.</p>';
+
+  const catatanFokus = pelanggaran === 0
+    ? 'Sesi berlangsung penuh tanpa terdeteksi perpindahan tab maupun jendela.'
+    : 'Terdeteksi ' + pelanggaran + ' kali meninggalkan halaman ujian' +
+      (DIHENTIKAN ? ', dan ujian diakhiri secara otomatis oleh sistem.' : '.');
+
+  document.getElementById('sertifikat').innerHTML =
+   '<div class="srt"><div class="srt-dalam">' +
+
+   '<div class="srt-kepala">' +
+     '<svg width="54" height="54" viewBox="0 0 52 52" style="margin-bottom:6px">' +
+       '<circle cx="26" cy="26" r="24" fill="none" stroke="#0f172a" stroke-width="2"/>' +
+       '<circle cx="26" cy="26" r="19.5" fill="none" stroke="#94a3b8" stroke-width="1"/>' +
+       '<text x="26" y="25" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="800" fill="#0f172a">'+d.nilai+'</text>' +
+       '<text x="26" y="35" text-anchor="middle" font-family="system-ui,sans-serif" font-size="6.5" fill="#64748b">DARI 100</text>' +
+     '</svg>' +
+     '<div class="jenis">Sertifikat Penyelesaian Tryout</div>' +
+     '<h2>Tryout TKA Kimia &mdash; Paket ' + PAKET + '</h2>' +
+     '<p class="sub">Mata Pelajaran Pilihan &middot; SMA/MA/SMK &middot; 25 butir dalam 50 menit</p>' +
+   '</div>' +
+
+   '<div class="srt-untuk"><div class="kpd">Diberikan kepada</div>' +
+     '<div class="nm">' + d.nm + '</div>' +
+     (d.kl ? '<div class="kl">' + d.kl + '</div>' : '') +
+     '<p class="ket">yang telah menyelesaikan paket tryout Tes Kemampuan Akademik mata pelajaran Kimia, ' +
+     'mencakup seluruh 25 indikator kisi-kisi, pada ' + d.tgl + ' dengan hasil sebagai berikut.</p></div>' +
+
+   '<div class="srt-skor">' +
+     '<div class="angka">' + d.nilai + '<small>/100</small></div>' +
+     '<div class="rinci"><b>Predikat ' + d.pred + '</b><br>' +
+       'Jawaban benar: ' + d.benar + ' dari 25 butir<br>' +
+       'Waktu terpakai: ' + d.waktuTxt + '<br>' +
+       'Butir tidak terisi: ' + d.kosong + '</div>' +
+   '</div>' +
+
+   '<h3>Rincian capaian</h3>' +
+   '<div class="srt-kolom">' +
+     '<div><b style="font-size:12px">Menurut muatan</b>' + tabelRekap(d.gEl, k=>k) + '</div>' +
+     '<div><b style="font-size:12px">Menurut bentuk soal</b>' + tabelRekap(d.gBt, k=>k) + '</div>' +
+     '<div><b style="font-size:12px">Menurut level kognitif</b>' + tabelRekap(d.gLv, k=>k+' &middot; '+LEVELNAMA[k]) + '</div>' +
+     '<div><b style="font-size:12px">Menurut keterampilan</b>' + tabelRekap(d.gSk, k=>NAMA_SKILL[k]) + '</div>' +
+   '</div>' +
+
+   '<h3>Peta butir</h3>' +
+   '<div class="peta">' + peta + '</div>' +
+   '<p style="font-size:11px;color:#64748b;margin:8px 0 0">Hijau menandakan butir yang dijawab benar, merah menandakan butir yang belum tepat.</p>' +
+
+   '<h3>Ringkasan hasil belajar</h3>' +
+   '<div class="srt-nar">' + narasi + '</div>' +
+
+   '<h3>Catatan integritas sesi</h3>' +
+   '<div class="' + (pelanggaran ? 'integ awas' : 'integ') + '">' + catatanFokus + '</div>' +
+
+   '<div class="srt-kaki">' +
+     '<div class="kiri">Nomor sertifikat<br><span class="kode">' + nomor + '</span><br>Diterbitkan ' + d.tgl + '</div>' +
+     '<div class="ttd"><div class="garis"></div><b>Rajib Pramono Hestu Widodo</b><br>Penyusun paket soal</div>' +
+   '</div>' +
+
+   '<p class="srt-cat">Sertifikat ini diterbitkan oleh paket latihan mandiri dan <b>bukan</b> dokumen resmi Kemendikdasmen. ' +
+   'Nilai di dalamnya tidak dapat disetarakan dengan nilai TKA yang sesungguhnya, dan dimaksudkan semata-mata sebagai catatan kemajuan belajar.</p>' +
+
+   '</div></div>' +
+
+   '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+     '<button class="primary" onclick="cetak(\'only-sertifikat\')">Unduh sertifikat sebagai PDF</button>' +
+     '<button onclick="kembaliRapor()">Kembali ke rapor</button></div>' +
+   '<p style="margin:10px 0 0;font-size:12px;color:#64748b">Pada dialog cetak, pilih tujuan <b>Save as PDF</b> atau <b>Simpan sebagai PDF</b>.</p>';
+}
+
+
+function cetak(mode){
+  const b = document.body;
+  const bersih = ()=>b.classList.remove('only-rapor','only-soal','only-bahas');
+  bersih();
+  if(mode) b.classList.add(mode);
+  window.addEventListener('afterprint', bersih, {once:true});
+  setTimeout(bersih, 5000);
+  setTimeout(()=>window.print(), 80);
+}
+function unduhRapor(){ cetak('only-rapor'); }
+
+
+
+// ==================== LAPISAN PERBESAR ====================
+// Gambar dan tabel pada stimulus sering terlalu kecil dibaca di kolom sempit.
+// Lapisan ini menampilkan salinannya pada layar penuh dengan pengatur ukuran.
+let zSkala = 1;
+const zLangkah = [1, 1.25, 1.5, 2, 2.5, 3, 4, 5];
+
+function zTerapkan(){
+  const zin = document.getElementById('zin'), zsize = document.getElementById('zsize');
+  // Lebar dinyatakan dalam persen terhadap wadah, sehingga tidak perlu mengukur
+  // lebar jendela sama sekali. Pada 100% gambar sudah memenuhi seluruh lebar layar.
+  zsize.style.width = (zSkala * 100) + '%';
+  // ukuran huruf ikut membesar agar tabel dan teks stimulus juga terbaca
+  zin.style.fontSize = (13 * zSkala).toFixed(1) + 'px';
+  document.getElementById('zpersen').textContent = Math.round(zSkala * 100) + '%';
+  document.getElementById('zkecil').disabled = (zSkala <= zLangkah[0]);
+  document.getElementById('zbesar').disabled = (zSkala >= zLangkah[zLangkah.length - 1]);
+}
+
+function zGeser(arah){
+  let i = 0, beda = Infinity;
+  zLangkah.forEach(function(v, k){ const d = Math.abs(v - zSkala); if(d < beda){ beda = d; i = k; } });
+  i = Math.min(zLangkah.length - 1, Math.max(0, i + arah));
+  zSkala = zLangkah[i];
+  zTerapkan();
+}
+
+function zSesuaikan(){
+  zSkala = 1;
+  zTerapkan();
+}
+
+function bukaZoom(el, label){
+  const lay = document.getElementById('zoomlayer'), zin = document.getElementById('zin');
+  zin.innerHTML = el.innerHTML;
+  // hapus lencana yang ikut tersalin
+  const bd = zin.querySelector('.zbadge'); if(bd) bd.remove();
+  document.getElementById('zjudul').innerHTML =
+    (label || 'Tampilan diperbesar') + '<span>Gunakan tombol di kanan untuk mengatur ukuran</span>';
+  lay.classList.add('on');
+  zSesuaikan();
+  lay.scrollTop = 0;
+  lay.scrollLeft = 0;
+  document.getElementById('ztutup').focus();
+}
+
+function tutupZoom(){
+  const lay = document.getElementById('zoomlayer');
+  if(!lay.classList.contains('on')) return;
+  lay.classList.remove('on');
+  document.getElementById('zin').innerHTML = '';
+  if(zTerakhir && zTerakhir.focus) zTerakhir.focus();
+}
+
+let zTerakhir = null;
+
+// Menandai gambar dan tabel pada stimulus agar dapat diperbesar
+function pasangZoom(induk){
+  if(!induk) return;
+  // NodeList.forEach tidak tersedia pada sebagian peramban lama, jadi diubah dulu menjadi larik
+  const sasaran = Array.prototype.slice.call(
+    induk.querySelectorAll('.stimbox .fig, .stimbox table, .stimbox'));
+  sasaran.forEach(function(el){
+    if(el.classList.contains('zoomable')) return;
+    // kotak stimulus hanya diberi tombol bila memang tidak memuat gambar maupun tabel
+    if(el.classList.contains('stimbox') && (el.querySelector('.fig') || el.querySelector('table'))) return;
+    if(el.classList.contains('stimbox') && el.textContent.trim().length < 160) return;
+    el.classList.add('zoomable');
+    el.setAttribute('tabindex', '0');
+    el.setAttribute('role', 'button');
+    const jenis = el.classList.contains('fig') ? 'Gambar'
+                : (el.tagName === 'TABLE' ? 'Tabel' : 'Teks stimulus');
+    el.setAttribute('aria-label', jenis + ' — ketuk untuk memperbesar');
+    const b = document.createElement('span');
+    b.className = 'zbadge';
+    b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" ' +
+      'stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="21" y2="21"/>' +
+      '<line x1="10.5" y1="7.6" x2="10.5" y2="13.4"/><line x1="7.6" y1="10.5" x2="13.4" y2="10.5"/></svg>Perbesar';
+    if(el.tagName === 'TABLE'){
+      // tabel tidak dapat memuat anak bebas, jadi dibungkus lebih dulu
+      const bungkus = document.createElement('div');
+      bungkus.style.position = 'relative';
+      el.parentNode.insertBefore(bungkus, el);
+      bungkus.appendChild(el);
+      el.classList.remove('zoomable');
+      el.removeAttribute('tabindex'); el.removeAttribute('role');
+      bungkus.className = 'zoomable';
+      bungkus.setAttribute('tabindex', '0');
+      bungkus.setAttribute('role', 'button');
+      bungkus.setAttribute('aria-label', 'Tabel — ketuk untuk memperbesar');
+      bungkus.appendChild(b);
+      bungkus.addEventListener('click', function(){ zTerakhir = bungkus; bukaZoom(bungkus, 'Tabel'); });
+      bungkus.addEventListener('keydown', function(e){
+        if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); zTerakhir = bungkus; bukaZoom(bungkus, 'Tabel'); }
+      });
+      return;
+    }
+    el.appendChild(b);
+    el.addEventListener('click', function(){ zTerakhir = el; bukaZoom(el, jenis); });
+    el.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); zTerakhir = el; bukaZoom(el, jenis); }
+    });
+  });
+}
+
+document.getElementById('zbesar').onclick = function(){ zGeser(1); };
+document.getElementById('zkecil').onclick = function(){ zGeser(-1); };
+document.getElementById('zreset').onclick = function(){ zSesuaikan(); };
+document.getElementById('ztutup').onclick = tutupZoom;
+document.getElementById('zoomlayer').addEventListener('click', function(e){
+  if(e.target === this || e.target.id === 'zwrap' || e.target.id === 'zsize') tutupZoom();
+});
+document.addEventListener('keydown', function(e){
+  const lay = document.getElementById('zoomlayer');
+  if(!lay.classList.contains('on')) return;
+  if(e.key === 'Escape'){ e.preventDefault(); tutupZoom(); }
+  else if(e.key === '+' || e.key === '='){ e.preventDefault(); zGeser(1); }
+  else if(e.key === '-' || e.key === '_'){ e.preventDefault(); zGeser(-1); }
+});
+window.addEventListener('resize', function(){
+  if(document.getElementById('zoomlayer').classList.contains('on')) zTerapkan();
+});
+
+function tick(){
+  left--;
+  if(left<=0){ left=0; if(!checked) selesai(); }
+  const m = String(Math.floor(left/60)).padStart(2,'0');
+  const d = String(left%60).padStart(2,'0');
+  elClock.textContent = m+':'+d;
+  elClock.classList.toggle('kritis', left<=300);
+}
+
+document.getElementById('start').onclick = ()=>{
+  document.getElementById('awal').classList.add('off');
+  document.getElementById('ujian').classList.remove('off');
+  tampil(0);
+  ujianBerjalan = true;
+  document.body.classList.add('cbt');
+  tandaiFokus();
+  masukLayarPenuh();
+  if(timerId) clearInterval(timerId);
+  timerId = setInterval(tick, 1000);
+};
+document.getElementById('tutupTirai').onclick = ()=>{
+  document.getElementById('tirai').classList.remove('on');
+};
+document.getElementById('fs').onclick = alihLayarPenuh;
+['fullscreenchange','webkitfullscreenchange','msfullscreenchange'].forEach(ev=>
+  document.addEventListener(ev, ()=>{ tenangkanDeteksi(1200); perbaruiTombolPenuh(); }));
+document.addEventListener('visibilitychange', ()=>{ if(document.hidden) tinggalkanHalaman(); });
+window.addEventListener('blur', tinggalkanHalaman);
+document.getElementById('prev').onclick = ()=>tampil(kini-1);
+document.getElementById('next').onclick = ()=>tampil(kini+1);
+document.getElementById('ragu').onchange = e=>{
+  const no = SOAL[kini].no;
+  RAGU[no] = e.target.checked;
+  segarkan();
+};
+document.getElementById('check').onclick = selesai;
+document.addEventListener('keydown', e=>{
+  if(document.getElementById('ujian').classList.contains('off')) return;
+  if(e.target.tagName==='INPUT') return;
+  if(e.key==='ArrowLeft') tampil(kini-1);
+  if(e.key==='ArrowRight') tampil(kini+1);
+});
+
+// Lapisan zoom & tirai dipindah ke dalam area ujian agar tetap tampil saat layar penuh
+(function(){const w=document.getElementById('tryoutWrap');['zoomlayer','tirai'].forEach(id=>{const e=document.getElementById(id);if(e&&w)w.appendChild(e);});})();
+render();
+segarkan();
+perbaruiTombolPenuh();
+
+</script>
+</body>
+</html>
